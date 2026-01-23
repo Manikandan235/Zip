@@ -39,8 +39,8 @@ export default function Hero() {
 
     return (
         <section ref={heroRef} className="relative min-h-[90vh] flex items-center pt-16 bg-background overflow-hidden">
-            <div className="container mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-                <div ref={textRef} className="space-y-8 z-10 opacity-0">
+            <div className="container mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                <div ref={textRef} className="space-y-8 z-10 opacity-0 text-center md:text-left flex flex-col items-center md:items-start">
                     <div className="inline-block px-4 py-2 bg-secondary text-accent rounded-full text-xs font-bold tracking-widest uppercase">
                         New Collection 2024
                     </div>
@@ -69,12 +69,12 @@ export default function Hero() {
                     </div>
                 </div>
 
-                <div ref={imageRef} className="relative h-[600px] w-full hidden md:block opacity-0">
-                    <div className="absolute inset-0 bg-secondary/50 rounded-[3rem] transform rotate-3"></div>
+                <div ref={imageRef} className="relative h-[400px] md:h-[600px] w-full opacity-0">
+                    <div className="absolute inset-0 bg-secondary/50 rounded-[2rem] md:rounded-[3rem] transform rotate-3"></div>
                     <div className="absolute inset-0 flex items-center justify-center">
-                        <div className="w-full h-full relative rounded-[2.5rem] overflow-hidden shadow-2xl border-8 border-background">
+                        <div className="w-full h-full relative rounded-[1.5rem] md:rounded-[2.5rem] overflow-hidden shadow-2xl border-4 md:border-8 border-background">
                             <Image
-                                src="/hero-image.png"
+                                src="/product.jpeg"
                                 alt="Modern Lifestyle"
                                 fill
                                 className="object-cover"

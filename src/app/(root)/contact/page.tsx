@@ -6,7 +6,7 @@ const ContactPage = () => {
             <div className="container mx-auto px-6 max-w-4xl">
                 <div className="text-center mb-16 space-y-4">
                     <p className="text-primary font-bold tracking-[0.3em] uppercase text-xs">Get In Touch</p>
-                    <h1 className="text-6xl font-bold text-accent tracking-tighter brand-text italic">Contact Us</h1>
+                    <h1 className="text-4xl md:text-6xl font-bold text-accent tracking-tighter brand-text italic">Contact Us</h1>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-16">
