@@ -1,21 +1,24 @@
-import { getProducts, createProduct } from "@/services/products";
+import { getProducts, createProduct } from "@/lib/services/products";
 import { NextResponse } from "next/server";
+import { withApiErrorHandling } from "@/lib/middlewares";
 
-export async function GET() {
-    try {
-        const allProducts = await getProducts();
-        return NextResponse.json(allProducts);
-    } catch (error) {
-        return NextResponse.json({ error: "Failed to fetch products" }, { status: 500 });
-    }
-}
+export const GET = withApiErrorHandling(async () => {
+    const { data: allProducts, error } = await getProducts();
 
-export async function POST(request: Request) {
-    try {
-        const body = await request.json();
-        const newProduct = await createProduct(body);
-        return NextResponse.json(newProduct);
-    } catch (error) {
-        return NextResponse.json({ error: "Failed to create product" }, { status: 500 });
+    if (error) {
+        return NextResponse.json({ error }, { status: 500 });
     }
-}
+
+    return NextResponse.json(allProducts || []);
+});
+
+export const POST = withApiErrorHandling(async (request: Request) => {
+    const body = await request.json();
+    const { data: newProduct, error } = await createProduct(body);
+
+    if (error) {
+        return NextResponse.json({ error }, { status: 500 });
+    }
+
+    return NextResponse.json(newProduct);
+});

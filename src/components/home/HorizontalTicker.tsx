@@ -1,10 +1,10 @@
 'use client';
 
 import { useRef } from 'react';
-import { gsap, useGSAP } from '@/lib/gsap';
+import { gsap, useGSAP } from '@/lib/utils/gsap';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Product } from '@/db/schema';
+import { Product } from '@/lib/db/schema';
 
 interface HorizontalTickerProps {
     products: Product[];

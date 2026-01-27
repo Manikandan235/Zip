@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { getFeaturedProducts } from "@/services/products";
+import { getFeaturedProducts } from "@/lib/services/products";
 import ProductCard from "@/components/ui/ProductCard";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 
 export default async function FeaturedProducts() {
-    const products = await getFeaturedProducts();
+    const { data: products = [] } = await getFeaturedProducts();
 
     return (
         <section className="py-24 bg-background overflow-hidden">

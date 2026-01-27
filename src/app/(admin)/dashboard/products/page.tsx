@@ -1,10 +1,10 @@
-import { getProducts } from '@/services/products';
+import { getProducts } from '@/lib/services/products';
 import { Plus, Search, Edit2, Trash2, ExternalLink } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 
 export default async function AdminProductsPage() {
-    const allProducts = await getProducts();
+    const { data: allProducts = [] } = await getProducts();
 
     return (
         <div className="space-y-8">

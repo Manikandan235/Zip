@@ -1,6 +1,6 @@
 import ProductForm from '@/components/admin/ProductForm';
-import { getCategories } from '@/services/categories';
-import { getProductById } from '@/services/products';
+import { getCategories } from '@/lib/services/categories';
+import { getProductById } from '@/lib/services/products';
 import { notFound } from 'next/navigation';
 
 interface EditProductPageProps {

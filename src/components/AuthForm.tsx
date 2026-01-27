@@ -2,7 +2,7 @@
 
 import React, { useRef } from 'react';
 import { Mail, Lock, User, ArrowRight } from 'lucide-react';
-import { useGSAP, gsap } from '@/lib/gsap';
+import { useGSAP, gsap } from '@/lib/utils/gsap';
 
 interface AuthFormProps {
     type: 'sign-in' | 'sign-up';

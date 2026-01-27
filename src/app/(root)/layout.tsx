@@ -7,6 +7,7 @@ export default function ShopLayout({
 }: {
     children: React.ReactNode;
 }) {
+    // Layout is now synchronous/fast because Header handles its own Suspense
     return (
         <>
             <Header />

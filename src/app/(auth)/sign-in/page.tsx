@@ -4,7 +4,7 @@ import React, { useRef } from 'react';
 import Link from 'next/link';
 import AuthForm from '@/components/AuthForm';
 import SocialProviders from '@/components/SocialProviders';
-import { useGSAP, gsap } from '@/lib/gsap';
+import { useGSAP, gsap } from '@/lib/utils/gsap';
 
 export default function SignInPage() {
     const containerRef = useRef<HTMLDivElement>(null);

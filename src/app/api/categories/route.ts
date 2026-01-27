@@ -1,11 +1,13 @@
-import { getCategories } from "@/services/categories";
+import { getCategories } from "@/lib/services/categories";
 import { NextResponse } from "next/server";
+import { withApiErrorHandling } from "@/lib/middlewares";
 
-export async function GET() {
-    try {
-        const allCategories = await getCategories();
-        return NextResponse.json(allCategories);
-    } catch (error) {
-        return NextResponse.json({ error: "Failed to fetch categories" }, { status: 500 });
+export const GET = withApiErrorHandling(async () => {
+    const { data: allCategories, error } = await getCategories();
+
+    if (error) {
+        return NextResponse.json({ error }, { status: 500 });
     }
-}
+
+    return NextResponse.json(allCategories || []);
+});

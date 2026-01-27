@@ -1,12 +1,5 @@
-import { boolean, integer, pgTable, text, timestamp, uuid, decimal } from "drizzle-orm/pg-core";
-
-export const categories = pgTable("categories", {
-    id: uuid("id").defaultRandom().primaryKey(),
-    name: text("name").notNull(),
-    slug: text("slug").unique().notNull(),
-    description: text("description"),
-    createdAt: timestamp("created_at").defaultNow(),
-});
+import { pgTable, text, timestamp, uuid, decimal, boolean, integer } from "drizzle-orm/pg-core";
+import { categories } from "./category";
 
 export const products = pgTable("products", {
     id: uuid("id").defaultRandom().primaryKey(),
@@ -20,7 +13,5 @@ export const products = pgTable("products", {
     createdAt: timestamp("created_at").defaultNow(),
 });
 
-export type Category = typeof categories.$inferSelect;
-export type NewCategory = typeof categories.$inferInsert;
 export type Product = typeof products.$inferSelect;
 export type NewProduct = typeof products.$inferInsert;

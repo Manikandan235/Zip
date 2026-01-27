@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useRef } from 'react';
-import { gsap, useGSAP, ScrollTrigger } from '@/lib/gsap';
+import { gsap, useGSAP, ScrollTrigger } from '@/lib/utils/gsap';
 
 interface ScrollRevealProps {
     children: React.ReactNode;

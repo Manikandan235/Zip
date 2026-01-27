@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useRef } from 'react';
-import { useGSAP, gsap } from '@/lib/gsap';
+import { useGSAP, gsap } from '@/lib/utils/gsap';
 
 export default function PageWrapper({ children }: { children: React.ReactNode }) {
     const mainRef = useRef<HTMLDivElement>(null);

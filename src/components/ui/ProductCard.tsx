@@ -2,9 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Product } from "@/db/schema";
+import { Product } from "@/lib/db/schema";
 import { useRef } from "react";
-import { gsap } from "@/lib/gsap";
+import { gsap } from "@/lib/utils/gsap";
 
 export default function ProductCard({ product }: { product: Product }) {
     const cardRef = useRef<HTMLAnchorElement>(null);

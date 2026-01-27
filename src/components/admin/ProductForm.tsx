@@ -6,7 +6,7 @@ import { Upload, ChevronRight, Save, X, Loader2 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 
-import { Product, Category } from '@/db/schema';
+import { Product, Category } from '@/lib/db/schema';
 
 interface ProductFormProps {
     initialData?: Product;
