@@ -1,8 +1,9 @@
 'use client';
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
+import { gsap, useGSAP } from "@/lib/gsap";
 import { ShoppingCart, User, Menu, X, Search, ChevronDown, Heart } from "lucide-react";
 import { Category } from "@/db/schema";
 
@@ -10,6 +11,14 @@ export default function Header() {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
     const [categories, setCategories] = useState<Category[]>([]);
+    const headerRef = useRef<HTMLElement>(null);
+
+    useGSAP(() => {
+        gsap.fromTo('.nav-link-item',
+            { y: -10, opacity: 0 },
+            { y: 0, opacity: 1, stagger: 0.1, duration: 0.6, ease: 'back.out(1.7)', delay: 0.5 }
+        );
+    }, { scope: headerRef });
 
     useEffect(() => {
         fetch('/api/categories')
@@ -43,10 +52,10 @@ export default function Header() {
     return (
         <>
             <motion.header
-                initial={{ y: -100 }}
-                animate={{ y: 0 }}
-                transition={{ duration: 0.6, ease: "circOut" }}
-                className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-500 ${scrolled ? 'bg-background/95 shadow-xl shadow-accent/5 py-3' : 'bg-background/80 backdrop-blur-md py-4'
+                ref={headerRef}
+                className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-500 text-accent ${scrolled
+                    ? 'bg-background/70 backdrop-blur-xl shadow-xl shadow-accent/5 py-3'
+                    : 'bg-background py-6 shadow-none'
                     }`}
             >
                 <div className="container mx-auto px-4 md:px-6 flex items-center justify-between">
@@ -55,9 +64,9 @@ export default function Header() {
                         <motion.div
                             whileHover={{ scale: 1.05 }}
                             whileTap={{ scale: 0.95 }}
-                            className="text-xl md:text-2xl font-bold tracking-tighter text-accent flex items-center"
+                            className="text-xl md:text-2xl font-bold tracking-tighter flex items-center"
                         >
-                            MY<span className="text-primary group-hover:text-accent transition-colors duration-300">STORE</span>
+                            MY<span className="text-accent group-hover:text-primary transition-colors duration-300">STORE</span>
                         </motion.div>
                     </Link>
 
@@ -67,7 +76,7 @@ export default function Header() {
                             <Link
                                 key={link.name}
                                 href={link.href}
-                                className="relative text-sm font-semibold text-accent/80 hover:text-primary transition-colors group py-1"
+                                className="nav-link-item relative text-sm font-semibold hover:text-primary transition-colors group py-1"
                             >
                                 {link.name}
                                 <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full" />
@@ -75,8 +84,8 @@ export default function Header() {
                         ))}
 
                         {/* Desktop Categories Dropdown */}
-                        <div className="relative group/cat">
-                            <button className="text-sm font-semibold text-accent/80 hover:text-primary transition-colors flex items-center gap-1 uppercase tracking-wider py-1">
+                        <div className="nav-link-item relative group/cat">
+                            <button className="text-sm font-semibold hover:text-primary transition-colors flex items-center gap-1 uppercase tracking-wider py-1">
                                 Categories <ChevronDown className="w-4 h-4 group-hover/cat:rotate-180 transition-transform duration-300" />
                             </button>
                             <div className="absolute top-full left-0 pt-4 opacity-0 pointer-events-none group-hover/cat:opacity-100 group-hover/cat:pointer-events-auto transition-all duration-300 w-56">
@@ -104,7 +113,7 @@ export default function Header() {
                         <motion.button
                             whileHover={{ scale: 1.1 }}
                             whileTap={{ scale: 0.9 }}
-                            className="p-2 hover:bg-secondary/50 rounded-full transition-colors hidden sm:block text-accent"
+                            className="p-2 hover:bg-secondary/20 rounded-full transition-colors hidden sm:block"
                             aria-label="Search"
                         >
                             <Search className="w-5 h-5" />
@@ -113,7 +122,7 @@ export default function Header() {
                             <motion.div
                                 whileHover={{ scale: 1.1 }}
                                 whileTap={{ scale: 0.9 }}
-                                className="p-2 hover:bg-secondary/50 rounded-full transition-colors hidden sm:block text-accent"
+                                className="p-2 hover:bg-secondary/20 rounded-full transition-colors hidden sm:block"
                             >
                                 <User className="w-5 h-5" />
                             </motion.div>
@@ -122,7 +131,7 @@ export default function Header() {
                             <motion.div
                                 whileHover={{ scale: 1.1 }}
                                 whileTap={{ scale: 0.9 }}
-                                className="p-2 hover:bg-secondary/50 rounded-full transition-colors text-accent"
+                                className="p-2 hover:bg-secondary/20 rounded-full transition-colors"
                             >
                                 <Heart className="w-5 h-5 group-hover:fill-primary group-hover:text-primary transition-colors" />
                                 <span className="absolute top-1 right-1 bg-primary text-background text-[10px] font-bold w-4 h-4 flex items-center justify-center rounded-full border-2 border-background ring-2 ring-primary/20">0</span>
@@ -132,7 +141,7 @@ export default function Header() {
                             <motion.div
                                 whileHover={{ scale: 1.1 }}
                                 whileTap={{ scale: 0.9 }}
-                                className="p-2 hover:bg-secondary/50 rounded-full transition-colors text-accent"
+                                className="p-2 hover:bg-secondary/20 rounded-full transition-colors"
                             >
                                 <ShoppingCart className="w-5 h-5" />
                                 <span className="absolute top-1 right-1 bg-primary text-background text-[10px] font-bold w-4 h-4 flex items-center justify-center rounded-full border-2 border-background ring-2 ring-primary/20">0</span>
@@ -142,7 +151,7 @@ export default function Header() {
                         {/* Mobile Hamburger */}
                         <motion.button
                             whileTap={{ scale: 0.9 }}
-                            className="p-2 md:hidden hover:bg-secondary/50 rounded-full transition-colors text-accent"
+                            className="p-2 md:hidden hover:bg-secondary/20 rounded-full transition-colors"
                             onClick={() => setIsMenuOpen(true)}
                             aria-label="Open menu"
                         >

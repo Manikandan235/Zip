@@ -5,8 +5,12 @@ import {
     Box,
     ArrowUpRight,
     ArrowDownRight,
-    Clock
+    Clock,
+    ShoppingBag,
+    Tag,
+    Settings
 } from 'lucide-react';
+import Link from 'next/link';
 
 const stats = [
     { name: 'Total Revenue', value: '$45,231.89', change: '+20.1%', trend: 'up', icon: DollarSign, color: 'bg-emerald-50 text-emerald-600' },
@@ -51,6 +55,31 @@ export default function AdminDashboard() {
                 ))}
             </div>
 
+            {/* Quick Navigation */}
+            <div>
+                <h2 className="text-xl font-bold text-accent mb-6">Quick Navigation</h2>
+                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+                    {[
+                        { name: 'Products', icon: ShoppingBag, href: '/dashboard/products', color: 'bg-primary/10 text-primary' },
+                        { name: 'Categories', icon: Tag, href: '/dashboard/categories', color: 'bg-secondary/50 text-accent/70' },
+                        { name: 'Orders', icon: ShoppingCart, href: '/dashboard/orders', color: 'bg-accent/5 text-accent/70' },
+                        { name: 'Customers', icon: Users, href: '/dashboard/users', color: 'bg-secondary/30 text-accent/70' },
+                        { name: 'Settings', icon: Settings, href: '/dashboard/settings', color: 'bg-secondary/20 text-accent/70' },
+                    ].map((item) => (
+                        <Link
+                            key={item.name}
+                            href={item.href}
+                            className="bg-white p-6 rounded-3xl border border-secondary/30 shadow-sm hover:shadow-xl hover:scale-[1.02] active:scale-95 transition-all text-center group"
+                        >
+                            <div className={`w-12 h-12 rounded-2xl ${item.color} flex items-center justify-center mx-auto mb-4 transition-transform group-hover:rotate-12`}>
+                                <item.icon className="w-6 h-6" />
+                            </div>
+                            <span className="font-bold text-accent group-hover:text-primary transition-colors">{item.name}</span>
+                        </Link>
+                    ))}
+                </div>
+            </div>
+
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                 {/* Recent Orders Table */}
                 <div className="lg:col-span-2 bg-white rounded-3xl border border-secondary/30 shadow-sm overflow-hidden">
@@ -78,8 +107,8 @@ export default function AdminDashboard() {
                                         <td className="px-6 py-4 text-sm font-semibold text-accent">{order.amount}</td>
                                         <td className="px-6 py-4">
                                             <span className={`px-3 py-1 rounded-full text-xs font-bold ${order.status === 'Delivered' ? 'bg-emerald-100 text-emerald-700' :
-                                                    order.status === 'Processing' ? 'bg-blue-100 text-blue-700' :
-                                                        'bg-orange-100 text-orange-700'
+                                                order.status === 'Processing' ? 'bg-blue-100 text-blue-700' :
+                                                    'bg-orange-100 text-orange-700'
                                                 }`}>
                                                 {order.status}
                                             </span>

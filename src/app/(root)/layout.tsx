@@ -1,5 +1,6 @@
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import PageWrapper from "@/components/layout/PageWrapper";
 
 export default function ShopLayout({
     children,
@@ -9,7 +10,9 @@ export default function ShopLayout({
     return (
         <>
             <Header />
-            {children}
+            <PageWrapper>
+                {children}
+            </PageWrapper>
             <Footer />
         </>
     );

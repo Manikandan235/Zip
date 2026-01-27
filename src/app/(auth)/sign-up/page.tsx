@@ -1,27 +1,31 @@
 'use client';
 
-import React from 'react';
+import React, { useRef } from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
 import AuthForm from '@/components/AuthForm';
 import SocialProviders from '@/components/SocialProviders';
+import { useGSAP, gsap } from '@/lib/gsap';
 
 export default function SignUpPage() {
+    const containerRef = useRef<HTMLDivElement>(null);
+
     const handleSignUp = (e: React.FormEvent) => {
         e.preventDefault();
         // Auth logic goes here
     };
 
+    useGSAP(() => {
+        gsap.fromTo(containerRef.current,
+            { opacity: 0, y: 20 },
+            { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }
+        );
+    }, { scope: containerRef });
+
     return (
-        <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: "easeOut" }}
-            className="space-y-8"
-        >
-            <div className="space-y-2">
-                <h1 className="text-4xl font-bold text-accent tracking-tight brand-text italic">Create Account</h1>
-                <p className="text-accent/60 text-sm">Join our community and elevate your daily lifestyle.</p>
+        <div ref={containerRef} className="space-y-10 opacity-0 relative">
+            <div className="space-y-3">
+                <h1 className="text-5xl font-bold text-accent tracking-tighter brand-text italic">Create Account</h1>
+                <p className="text-accent/60 text-lg font-medium">Join our community and elevate your lifestyle.</p>
             </div>
 
             <AuthForm type="sign-up" onSubmit={handleSignUp} />
@@ -43,6 +47,6 @@ export default function SignUpPage() {
                     Sign in to account
                 </Link>
             </p>
-        </motion.div>
+        </div>
     );
 }

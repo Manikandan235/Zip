@@ -12,7 +12,7 @@ export default function ProfilePage() {
 
     if (!isLoggedIn) {
         return (
-            <div className="min-h-[80vh] flex items-center justify-center px-4 py-20 bg-background">
+            <div className="min-h-[80vh] flex items-center justify-center px-4 pt-40 pb-20 bg-background">
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -85,7 +85,7 @@ export default function ProfilePage() {
     }
 
     return (
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 bg-background">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-40 pb-20 bg-background">
             <div className="flex flex-col md:flex-row gap-12">
                 {/* Sidebar */}
                 <aside className="w-full md:w-64 space-y-8">
@@ -108,8 +108,8 @@ export default function ProfilePage() {
                             <button
                                 key={item.label}
                                 className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all ${item.active
-                                        ? 'bg-accent text-background font-bold shadow-lg shadow-accent/20'
-                                        : 'text-foreground/60 hover:bg-secondary/30'
+                                    ? 'bg-accent text-background font-bold shadow-lg shadow-accent/20'
+                                    : 'text-foreground/60 hover:bg-secondary/30'
                                     }`}
                             >
                                 <item.icon className="w-5 h-5" />

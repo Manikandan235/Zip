@@ -10,90 +10,76 @@ export default function AuthLayout({
     children: React.ReactNode;
 }) {
     return (
-        <main className="min-h-screen bg-background flex flex-col lg:flex-row overflow-hidden font-primary">
-            {/* Left Side: Visual/Branding (Hidden on mobile) */}
-            <div className="hidden lg:flex w-1/2 relative bg-secondary/20 items-center justify-center p-24 overflow-hidden border-r border-accent/5">
-                <div className="absolute inset-0 z-0 overflow-hidden">
+        <main className="min-h-screen bg-background flex items-stretch overflow-hidden font-primary selection:bg-primary/30">
+            {/* Left Column: Brand Story & Atmosphere */}
+            <div className="hidden lg:flex flex-col w-[45%] relative bg-[#F4EDE4] p-16 justify-between overflow-hidden">
+                {/* Architectural Background Elements */}
+                <div className="absolute inset-0 z-0">
+                    <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_20%_30%,rgba(104,59,43,0.05),transparent_70%)]" />
                     <motion.div
-                        initial={{ opacity: 0, scale: 0.8 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ duration: 2, ease: "easeOut" }}
-                        className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/10 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2"
-                    />
-                    <motion.div
-                        initial={{ opacity: 0, scale: 0.8 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ duration: 2, ease: "easeOut", delay: 0.5 }}
-                        className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-accent/5 rounded-full blur-[120px] translate-y-1/2 -translate-x-1/2"
+                        initial={{ opacity: 0, x: -100 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ duration: 1.5, ease: "easeOut" }}
+                        className="absolute -bottom-20 -left-20 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[100px]"
                     />
                 </div>
 
-                <div className="relative z-10 space-y-12">
-                    <motion.div
-                        initial={{ y: 20, opacity: 0 }}
-                        animate={{ y: 0, opacity: 1 }}
-                        transition={{ duration: 0.8, ease: "easeOut" }}
-                    >
-                        <Link href="/" className="text-4xl brand-text tracking-tighter inline-block hover:scale-105 transition-transform duration-300">
-                            MY<span className="text-primary italic">STORE</span>
-                        </Link>
-                    </motion.div>
+                <div className="relative z-10">
+                    <Link href="/" className="group flex items-center gap-3">
+                        <div className="w-10 h-10 bg-accent rounded-xl flex items-center justify-center text-background font-bold text-xl group-hover:scale-105 transition-transform duration-500">
+                            M
+                        </div>
+                        <span className="text-2xl font-bold tracking-tighter text-accent brand-text">MY<span className="text-primary italic">STORE</span></span>
+                    </Link>
+                </div>
 
-                    <div className="space-y-6 max-w-md">
-                        <motion.h2
-                            initial={{ y: 20, opacity: 0 }}
-                            animate={{ y: 0, opacity: 1 }}
-                            transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
-                            className="text-5xl font-bold text-accent leading-[1.1] tracking-tighter italic brand-text"
-                        >
-                            Elevate your daily living.
-                        </motion.h2>
-                        <motion.p
-                            initial={{ y: 20, opacity: 0 }}
-                            animate={{ y: 0, opacity: 1 }}
-                            transition={{ duration: 0.8, ease: "easeOut", delay: 0.3 }}
-                            className="text-accent/60 text-lg leading-relaxed"
-                        >
-                            Join a community of individuals who appreciate the finer details of modern lifestyle essentials.
-                        </motion.p>
+                <div className="relative z-10 max-w-md space-y-8">
+                    <motion.div
+                        initial={{ opacity: 0, y: 30 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.8, delay: 0.3 }}
+                    >
+                        <h2 className="text-6xl font-bold text-accent leading-[0.95] tracking-tighter brand-text mb-6">
+                            The Art of <br />
+                            <span className="text-primary italic font-serif">Minimalist</span> Living.
+                        </h2>
+                        <p className="text-accent/60 text-lg leading-relaxed font-medium">
+                            Step into a curated world where luxury meets simplicity. Your journey to a more refined lifestyle starts here.
+                        </p>
+                    </motion.div>
+                </div>
+
+                <div className="relative z-10 flex items-center gap-12 text-accent/40 font-bold uppercase tracking-[0.2em] text-[10px]">
+                    <div className="flex flex-col gap-1">
+                        <span className="text-primary text-2xl font-bold tracking-tight">01.</span>
+                        <span>Curated</span>
                     </div>
-
-                    <motion.div
-                        initial={{ y: 20, opacity: 0 }}
-                        animate={{ y: 0, opacity: 1 }}
-                        transition={{ duration: 0.8, ease: "easeOut", delay: 0.5 }}
-                        className="pt-12 grid grid-cols-2 gap-8 border-t border-accent/10"
-                    >
-                        <div>
-                            <p className="text-3xl font-bold text-primary">50k+</p>
-                            <p className="text-[10px] uppercase tracking-[0.2em] font-bold text-accent/40 mt-1">Verified Members</p>
-                        </div>
-                        <div>
-                            <p className="text-3xl font-bold text-primary">24/7</p>
-                            <p className="text-[10px] uppercase tracking-[0.2em] font-bold text-accent/40 mt-1">Concierge Support</p>
-                        </div>
-                    </motion.div>
+                    <div className="flex flex-col gap-1">
+                        <span className="text-primary text-2xl font-bold tracking-tight">02.</span>
+                        <span>Timeless</span>
+                    </div>
+                    <div className="flex flex-col gap-1">
+                        <span className="text-primary text-2xl font-bold tracking-tight">03.</span>
+                        <span>Refined</span>
+                    </div>
                 </div>
             </div>
 
-            {/* Right Side: Auth Forms */}
-            <div className="flex-1 flex flex-col justify-center items-center p-6 md:p-12 lg:p-24 relative overflow-y-auto bg-background">
+            {/* Right Column: Interactive Form Space */}
+            <div className="flex-1 flex flex-col justify-center items-center p-6 md:p-12 lg:p-24 bg-background relative overflow-y-auto">
                 <motion.div
-                    initial={{ scale: 0.95, opacity: 0 }}
+                    initial={{ scale: 0.98, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
                     transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                    className="w-full max-w-[420px] space-y-10 py-12"
+                    className="w-full max-w-[480px] relative z-10"
                 >
-                    <div className="lg:hidden text-center mb-12">
-                        <Link href="/" className="text-3xl brand-text tracking-tighter">
+                    <div className="lg:hidden text-center mb-16">
+                        <Link href="/" className="text-3xl font-bold tracking-tighter text-accent inline-block">
                             MY<span className="text-primary italic">STORE</span>
                         </Link>
                     </div>
                     {children}
                 </motion.div>
-
-                {/* Mobile/Small Screen Decorative Element */}
-                <div className="lg:hidden absolute bottom-0 left-1/2 -translate-x-1/2 w-full h-1 bg-gradient-to-r from-transparent via-primary/20 to-transparent"></div>
             </div>
         </main>
     );

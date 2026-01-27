@@ -1,57 +1,78 @@
 import { db } from "@/db";
-import { categories, products } from "@/db/schema";
+import { products, categories } from "@/db/schema";
 import { NextResponse } from "next/server";
 
-export async function POST() {
+export async function GET() {
     try {
-        // Basic seed data
-        const categoryData = [
-            { name: "Accessories", slug: "accessories", description: "Watches, belts, and more" },
-            { name: "Electronics", slug: "electronics", description: "Gadgets and devices" },
-            { name: "Bags", slug: "bags", description: "Backpacks, handbags, and luggage" },
-        ];
+        // 1. Check if categories already exist
+        const existingCategories = await db.select().from(categories);
+        let catIds: string[] = [];
 
-        const insertedCategories = await db.insert(categories).values(categoryData).returning();
+        if (existingCategories.length === 0) {
+            const createdCategories = await db.insert(categories).values([
+                { name: "Timepieces", slug: "timepieces", description: "Minimalist and luxury watches" },
+                { name: "Audio", slug: "audio", description: "Premium sound equipment" },
+                { name: "Essentials", slug: "essentials", description: "Daily luxury items" },
+            ]).returning();
+            catIds = createdCategories.map(c => c.id);
+        } else {
+            catIds = existingCategories.map(c => c.id);
+        }
 
-        const productData = [
-            {
-                name: "Minimalist Watch",
-                price: "129.00",
-                description: "A sleek and modern minimalist watch.",
-                categoryId: insertedCategories.find(c => c.slug === "accessories")?.id,
-                image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=1000&auto=format&fit=crop",
-                featured: true,
-                stock: 50,
-            },
-            {
-                name: "Leather Backpack",
-                price: "199.00",
-                description: "Premium leather backpack for daily use.",
-                categoryId: insertedCategories.find(c => c.slug === "bags")?.id,
-                image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?q=80&w=1000&auto=format&fit=crop",
-                featured: true,
-                stock: 30,
-            },
-            {
-                name: "Wireless Headphones",
-                price: "249.00",
-                description: "High-quality wireless headphones with noise cancellation.",
-                categoryId: insertedCategories.find(c => c.slug === "electronics")?.id,
-                image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=1000&auto=format&fit=crop",
-                featured: true,
-                stock: 100,
-            },
-        ];
+        // 2. Check if products already exist
+        const existingProducts = await db.select().from(products);
+        if (existingProducts.length === 0) {
+            await db.insert(products).values([
+                {
+                    name: "Heritage Chronograph",
+                    description: "A timeless masterpiece with sapphire crystal.",
+                    price: "599.00",
+                    image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&q=80",
+                    categoryId: catIds[0],
+                    featured: true,
+                    stock: 10
+                },
+                {
+                    name: "Sonic One Headphones",
+                    description: "Studio quality audio in a minimalist design.",
+                    price: "299.00",
+                    image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&q=80",
+                    categoryId: catIds[1],
+                    featured: true,
+                    stock: 25
+                },
+                {
+                    name: "Leather Journal",
+                    description: "Italian leather bound journal for your thoughts.",
+                    price: "85.00",
+                    image: "https://images.unsplash.com/photo-1544816153-12ad5d71431a?auto=format&fit=crop&q=80",
+                    categoryId: catIds[2],
+                    featured: true,
+                    stock: 50
+                },
+                {
+                    name: "Polaroid Specter",
+                    description: "Instant memories in a classic frame.",
+                    price: "120.00",
+                    image: "https://images.unsplash.com/photo-1526170315873-3a9d66ee7a94?auto=format&fit=crop&q=80",
+                    categoryId: catIds[2],
+                    featured: true,
+                    stock: 15
+                },
+                {
+                    name: "Sleek Desk Lamp",
+                    description: "Minimalist lighting for your workspace.",
+                    price: "145.00",
+                    image: "https://images.unsplash.com/photo-1534073828943-f801091bb18c?auto=format&fit=crop&q=80",
+                    categoryId: catIds[2],
+                    featured: true,
+                    stock: 20
+                }
+            ]);
+        }
 
-        const insertedProducts = await db.insert(products).values(productData).returning();
-
-        return NextResponse.json({
-            message: "Database seeded successfully",
-            categories: insertedCategories,
-            products: insertedProducts
-        });
-    } catch (error) {
-        console.error("Seeding error:", error);
-        return NextResponse.json({ error: "Failed to seed database" }, { status: 500 });
+        return NextResponse.json({ message: "Seeded successfully!" });
+    } catch (error: any) {
+        return NextResponse.json({ error: error.message }, { status: 500 });
     }
 }

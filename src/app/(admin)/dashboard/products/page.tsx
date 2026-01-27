@@ -14,7 +14,7 @@ export default async function AdminProductsPage() {
                     <p className="text-accent/50">Manage your store&apos;s items, pricing, and stock.</p>
                 </div>
                 <Link
-                    href="/products/new"
+                    href="/dashboard/products/new"
                     className="flex items-center gap-2 bg-primary text-background px-6 py-3 rounded-2xl font-bold hover:bg-accent transition-all shadow-lg shadow-primary/20 self-start"
                 >
                     <Plus className="w-5 h-5" />
@@ -100,7 +100,7 @@ export default async function AdminProductsPage() {
                                             <button className="p-2 text-accent/40 hover:text-primary hover:bg-primary/5 rounded-lg transition-all" title="View details">
                                                 <ExternalLink className="w-4 h-4" />
                                             </button>
-                                            <Link href={`/products/${product.id}/edit`} className="p-2 text-accent/40 hover:text-blue-500 hover:bg-blue-50 rounded-lg transition-all" title="Edit">
+                                            <Link href={`/dashboard/products/${product.id}/edit`} className="p-2 text-accent/40 hover:text-blue-500 hover:bg-blue-50 rounded-lg transition-all" title="Edit">
                                                 <Edit2 className="w-4 h-4" />
                                             </Link>
                                             <button className="p-2 text-accent/40 hover:text-rose-500 hover:bg-rose-50 rounded-lg transition-all" title="Delete">

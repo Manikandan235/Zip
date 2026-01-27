@@ -1,93 +1,89 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
-import gsap from 'gsap';
+import { useRef } from 'react';
+import { gsap, useGSAP } from '@/lib/gsap';
 import Link from 'next/link';
 import Image from 'next/image';
 
 export default function Hero() {
     const heroRef = useRef(null);
-    const textRef = useRef(null);
+    const contentRef = useRef(null);
     const imageRef = useRef(null);
 
-    useEffect(() => {
-        // Fallback: Ensure content is visible if animation fails
-        const timer = setTimeout(() => {
-            if (textRef.current) gsap.set(textRef.current, { opacity: 1, y: 0 });
-            if (imageRef.current) gsap.set(imageRef.current, { opacity: 1, x: 0 });
-        }, 3000);
-
+    useGSAP(() => {
         const tl = gsap.timeline({
-            defaults: { ease: 'power3.out', duration: 1 }
+            defaults: { ease: 'power4.out', duration: 1.5 }
         });
 
-        // Use .set to ensure immediate state before animation
-        gsap.set([textRef.current, imageRef.current], { opacity: 0 });
+        // Initialize states
+        gsap.set(contentRef.current, { opacity: 0, y: 50 });
+        gsap.set(imageRef.current, { scale: 1.1, filter: 'brightness(0.3)' });
 
-        tl.fromTo(textRef.current,
-            { y: 50, opacity: 0 },
-            { y: 0, opacity: 1 }
-        )
-            .fromTo(imageRef.current,
-                { x: 50, opacity: 0 },
-                { x: 0, opacity: 1 },
-                '-=0.7'
-            );
-
-        return () => clearTimeout(timer);
-    }, []);
+        tl.to(imageRef.current, {
+            scale: 1,
+            filter: 'brightness(0.5)',
+            duration: 2.5,
+        })
+            .to(contentRef.current, {
+                opacity: 1,
+                y: 0,
+            }, "-=2");
+    }, { scope: heroRef });
 
     return (
-        <section ref={heroRef} className="relative min-h-[90vh] flex items-center pt-16 bg-background overflow-hidden">
-            <div className="container mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
-                <div ref={textRef} className="space-y-8 z-10 opacity-0 text-center md:text-left flex flex-col items-center md:items-start">
-                    <div className="inline-block px-4 py-2 bg-secondary text-accent rounded-full text-xs font-bold tracking-widest uppercase">
+        <section ref={heroRef} className="relative h-screen flex items-center justify-center overflow-hidden bg-accent pt-20">
+            {/* Full Width Background Image Overlay for Contrast */}
+            <div className="absolute inset-0 z-[2] bg-black/40" />
+            <div className="absolute inset-x-0 top-0 h-40 z-[2] bg-gradient-to-b from-black/60 to-transparent" />
+
+            {/* Full Width Background Image */}
+            <div ref={imageRef} className="absolute inset-0 z-0 w-full h-full">
+                <Image
+                    src="/product.jpeg"
+                    alt="Luxury Retail Interior"
+                    fill
+                    className="object-cover"
+                    priority
+                />
+            </div>
+
+            {/* Content Overlay */}
+            <div ref={contentRef} className="container mx-auto px-6 text-center z-10">
+                <div className="space-y-8 max-w-4xl mx-auto">
+                    <div className="inline-block px-6 py-2 bg-primary/20 backdrop-blur-md text-primary border border-primary/30 rounded-full text-xs font-bold tracking-[0.3em] uppercase">
                         New Collection 2024
                     </div>
-                    <h1 className="text-5xl md:text-7xl font-bold leading-tight tracking-tight text-accent">
+                    <h1 className="text-6xl md:text-9xl font-bold leading-tight tracking-tighter text-white">
                         Elevate Your <br />
                         <span className="brand-text text-primary italic">
                             Lifestyle
                         </span>
                     </h1>
-                    <p className="text-xl text-accent/70 max-w-lg">
+                    <p className="text-xl md:text-2xl text-white/80 max-w-2xl mx-auto font-medium">
                         Discover our curated selection of premium essentials designed to enhance your everyday living.
                     </p>
-                    <div className="flex flex-wrap gap-4">
+                    <div className="flex flex-wrap gap-6 justify-center pt-8">
                         <Link
                             href="/shop"
-                            className="px-8 py-4 bg-primary text-background rounded-full font-bold hover:bg-accent hover:text-background transition-all hover:scale-105 active:scale-95 shadow-lg shadow-primary/20"
+                            className="px-10 py-5 bg-primary text-background rounded-full font-bold hover:bg-white hover:text-accent transition-all hover:scale-105 active:scale-95 shadow-2xl shadow-primary/40"
                         >
-                            Shop Now
+                            Explore Collection
                         </Link>
                         <Link
                             href="/about"
-                            className="px-8 py-4 bg-background text-accent border border-secondary rounded-full font-bold hover:bg-secondary transition-all"
+                            className="px-10 py-5 bg-white/10 backdrop-blur-md text-white border border-white/20 rounded-full font-bold hover:bg-white hover:text-accent transition-all"
                         >
-                            Learn More
+                            Our Story
                         </Link>
-                    </div>
-                </div>
-
-                <div ref={imageRef} className="relative h-[400px] md:h-[600px] w-full opacity-0">
-                    <div className="absolute inset-0 bg-secondary/50 rounded-[2rem] md:rounded-[3rem] transform rotate-3"></div>
-                    <div className="absolute inset-0 flex items-center justify-center">
-                        <div className="w-full h-full relative rounded-[1.5rem] md:rounded-[2.5rem] overflow-hidden shadow-2xl border-4 md:border-8 border-background">
-                            <Image
-                                src="/product.jpeg"
-                                alt="Modern Lifestyle"
-                                fill
-                                className="object-cover"
-                                priority
-                            />
-                        </div>
                     </div>
                 </div>
             </div>
 
-            {/* Decorative gradient blur */}
-            <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none"></div>
-            <div className="absolute -top-24 -right-24 w-96 h-96 bg-secondary/20 rounded-full blur-3xl pointer-events-none"></div>
+            {/* Scroll Indicator */}
+            <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
+                <span className="text-[10px] uppercase tracking-[0.4em] font-bold text-white/40">Scroll</span>
+                <div className="w-px h-16 bg-gradient-to-b from-primary to-transparent"></div>
+            </div>
         </section>
     );
 }
