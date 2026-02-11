@@ -1,5 +1,5 @@
-import { db } from "@/lib/db";
-import { products, categories } from "@/lib/db/schema";
+import { db } from "@/db";
+import { products, categories } from "@/db/schema";
 import { NextResponse } from "next/server";
 
 export async function GET() {
@@ -76,3 +76,4 @@ export async function GET() {
         return NextResponse.json({ error: error.message }, { status: 500 });
     }
 }
+

@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import { Plus, Search, Edit2, Trash2, Tag as TagIcon } from 'lucide-react';
 import Link from 'next/link';
-import { Category } from '@/lib/db/schema';
+import { Category } from '@/db/schema';
 
 export default function AdminCategoriesPage() {
     const [categories, setCategories] = useState<Category[]>([]);
@@ -90,3 +90,4 @@ export default function AdminCategoriesPage() {
         </div>
     );
 }
+

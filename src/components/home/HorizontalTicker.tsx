@@ -1,10 +1,10 @@
 'use client';
 
 import { useRef } from 'react';
-import { gsap, useGSAP } from '@/lib/utils/gsap';
+import { gsap, useGSAP } from '@/utils/gsap';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Product } from '@/lib/db/schema';
+import { Product } from '@/db/schema';
 
 interface HorizontalTickerProps {
     products: Product[];
@@ -70,3 +70,4 @@ export default function HorizontalTicker({ products }: HorizontalTickerProps) {
         </section>
     );
 }
+

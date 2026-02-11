@@ -1,13 +1,13 @@
 "use server";
 
-import { auth } from "@/lib/db/auth";
-import { db } from "@/lib/db";
-import { guest } from "@/lib/db/schema";
+import { auth } from "@/db/auth";
+import { db } from "@/db";
+import { guest } from "@/db/schema";
 import { cookies, headers } from "next/headers";
 import { v4 as uuidv4 } from "uuid";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
-import { safeAction, safeActionNoInput } from "@/lib/middlewares";
+import { safeAction, safeActionNoInput } from "@/middlewares";
 
 const signUpSchema = z.object({
     name: z.string().min(2).optional(),
@@ -127,3 +127,4 @@ export async function mergeGuestCartWithUserCart(guestToken: string, userId: str
     // This is a placeholder for future implementation when cart table exists
     console.log(`Merging cart for guest token: ${guestToken} into user: ${userId}`);
 }
+

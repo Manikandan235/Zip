@@ -1,4 +1,4 @@
-import { getCategories } from "@/lib/services/categories";
+import { getCategories } from "@/services/categories";
 import HeaderClient from "./HeaderClient";
 import { Suspense } from "react";
 
@@ -16,4 +16,5 @@ async function HeaderFetcher() {
     const { data: categories = [] } = await getCategories();
     return <HeaderClient initialCategories={categories} />;
 }
+
 

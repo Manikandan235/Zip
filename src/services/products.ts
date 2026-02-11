@@ -1,9 +1,9 @@
 'use server'
 
-import { db } from "@/lib/db";
-import { products, NewProduct } from "@/lib/db/schema";
+import { db } from "@/db";
+import { products, NewProduct, categories } from "@/db/schema";
 import { eq, desc } from "drizzle-orm";
-import { safeActionNoInput } from "@/lib/middlewares";
+import { safeActionNoInput } from "@/middlewares";
 import { unstable_cache } from 'next/cache';
 
 export const getProducts = async () =>
@@ -46,3 +46,31 @@ export const createProduct = async (data: NewProduct) =>
         // In reality, we would call revalidateTag('products') here
         return result;
     });
+
+export const getProductsByCategorySlug = async (slug: string) =>
+    await safeActionNoInput(async () => {
+        return await unstable_cache(
+            async () => {
+                const result = await db
+                    .select({
+                        id: products.id,
+                        name: products.name,
+                        description: products.description,
+                        price: products.price,
+                        image: products.image,
+                        categoryId: products.categoryId,
+                        stock: products.stock,
+                        featured: products.featured,
+                        createdAt: products.createdAt,
+                    })
+                    .from(products)
+                    .innerJoin(categories, eq(products.categoryId, categories.id))
+                    .where(eq(categories.slug, slug))
+                    .orderBy(desc(products.createdAt));
+                return result;
+            },
+            [`products-category-${slug}`],
+            { revalidate: 3600, tags: ['products', 'categories', `products-category-${slug}`] }
+        )();
+    });
+

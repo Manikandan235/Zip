@@ -1,16 +1,22 @@
 'use client';
 
-import React, { useRef } from 'react';
-import { Mail, Lock, User, ArrowRight } from 'lucide-react';
-import { useGSAP, gsap } from '@/lib/utils/gsap';
+import React, { useRef, useState } from 'react';
+import { Mail, Lock, User, ArrowRight, Loader2 } from 'lucide-react';
+import { useGSAP, gsap } from '@/utils/gsap';
 
 interface AuthFormProps {
     type: 'sign-in' | 'sign-up';
-    onSubmit: (e: React.FormEvent) => void;
+    onSubmit: (data: any) => Promise<void>;
 }
 
 export default function AuthForm({ type, onSubmit }: AuthFormProps) {
     const formRef = useRef<HTMLFormElement>(null);
+    const [loading, setLoading] = useState(false);
+    const [formData, setFormData] = useState({
+        name: '',
+        email: '',
+        password: '',
+    });
 
     useGSAP(() => {
         if (!formRef.current) return;
@@ -24,11 +30,21 @@ export default function AuthForm({ type, onSubmit }: AuthFormProps) {
         );
     }, { scope: formRef });
 
+    const handleSubmit = async (e: React.FormEvent) => {
+        e.preventDefault();
+        setLoading(true);
+        try {
+            await onSubmit(formData);
+        } finally {
+            setLoading(false);
+        }
+    };
+
     return (
         <div className="w-full">
             <form
                 ref={formRef}
-                onSubmit={onSubmit}
+                onSubmit={handleSubmit}
                 className="space-y-6"
             >
                 {type === 'sign-up' && (
@@ -41,6 +57,8 @@ export default function AuthForm({ type, onSubmit }: AuthFormProps) {
                             <input
                                 type="text"
                                 placeholder="John Doe"
+                                value={formData.name}
+                                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                                 className="w-full pl-14 pr-6 py-4.5 bg-secondary/10 border border-secondary/20 rounded-2xl focus:outline-none focus:ring-0 focus:border-primary/40 transition-all text-accent placeholder:text-accent/20 font-medium"
                                 required
                             />
@@ -58,6 +76,8 @@ export default function AuthForm({ type, onSubmit }: AuthFormProps) {
                         <input
                             type="email"
                             placeholder="john@example.com"
+                            value={formData.email}
+                            onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                             className="w-full pl-14 pr-6 py-4.5 bg-secondary/10 border border-secondary/20 rounded-2xl focus:outline-none focus:ring-0 focus:border-primary/40 transition-all text-accent placeholder:text-accent/20 font-medium"
                             required
                         />
@@ -79,6 +99,8 @@ export default function AuthForm({ type, onSubmit }: AuthFormProps) {
                         <input
                             type="password"
                             placeholder="••••••••"
+                            value={formData.password}
+                            onChange={(e) => setFormData({ ...formData, password: e.target.value })}
                             className="w-full pl-14 pr-6 py-4.5 bg-secondary/10 border border-secondary/20 rounded-2xl focus:outline-none focus:ring-0 focus:border-primary/40 transition-all text-accent placeholder:text-accent/20 font-medium"
                             required
                         />
@@ -89,13 +111,21 @@ export default function AuthForm({ type, onSubmit }: AuthFormProps) {
                 <div className="auth-input-item opacity-0 pt-4">
                     <button
                         type="submit"
-                        className="w-full py-5 bg-accent text-background rounded-2xl font-bold transition-all shadow-xl shadow-accent/10 flex items-center justify-center gap-2 group hover:bg-primary active:scale-[0.98]"
+                        disabled={loading}
+                        className="w-full py-5 bg-accent text-background rounded-2xl font-bold transition-all shadow-xl shadow-accent/10 flex items-center justify-center gap-2 group hover:bg-primary active:scale-[0.98] disabled:opacity-70 disabled:cursor-not-allowed"
                     >
-                        <span className="tracking-tight text-lg">{type === 'sign-in' ? 'Sign In to Account' : 'Create Your Account'}</span>
-                        <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                        {loading ? (
+                            <Loader2 className="w-6 h-6 animate-spin" />
+                        ) : (
+                            <>
+                                <span className="tracking-tight text-lg">{type === 'sign-in' ? 'Sign In to Account' : 'Create Your Account'}</span>
+                                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                            </>
+                        )}
                     </button>
                 </div>
             </form>
         </div>
     );
 }
+

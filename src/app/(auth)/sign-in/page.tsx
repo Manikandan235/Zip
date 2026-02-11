@@ -2,16 +2,29 @@
 
 import React, { useRef } from 'react';
 import Link from 'next/link';
-import AuthForm from '@/components/AuthForm';
-import SocialProviders from '@/components/SocialProviders';
-import { useGSAP, gsap } from '@/lib/utils/gsap';
+import AuthForm from '@/components/auth/AuthForm';
+import SocialProviders from '@/components/auth/SocialProviders';
+import { useGSAP, gsap } from '@/utils/gsap';
+import { signIn } from '@/db/auth-client';
+import { useRouter } from 'next/navigation';
 
 export default function SignInPage() {
     const containerRef = useRef<HTMLDivElement>(null);
+    const router = useRouter();
 
-    const handleSignIn = (e: React.FormEvent) => {
-        e.preventDefault();
-        // Auth logic goes here
+    const handleSignIn = async (data: any) => {
+        const { error } = await signIn.email({
+            email: data.email,
+            password: data.password,
+            callbackURL: '/',
+        });
+
+        if (!error) {
+            router.push('/');
+            router.refresh();
+        } else {
+            console.error('Sign in failed:', error);
+        }
     };
 
     useGSAP(() => {

@@ -1,5 +1,5 @@
 import ProductForm from '@/components/admin/ProductForm';
-import { getCategories } from '@/lib/services/categories';
+import { getCategories } from '@/services/categories';
 
 export default async function NewProductPage() {
     const categories = await getCategories();
@@ -15,3 +15,4 @@ export default async function NewProductPage() {
         </div>
     );
 }
+

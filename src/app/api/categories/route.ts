@@ -1,6 +1,6 @@
-import { getCategories } from "@/lib/services/categories";
+import { getCategories } from "@/services/categories";
 import { NextResponse } from "next/server";
-import { withApiErrorHandling } from "@/lib/middlewares";
+import { withApiErrorHandling } from "@/middlewares";
 
 export const GET = withApiErrorHandling(async () => {
     const { data: allCategories, error } = await getCategories();
@@ -11,3 +11,4 @@ export const GET = withApiErrorHandling(async () => {
 
     return NextResponse.json(allCategories || []);
 });
+

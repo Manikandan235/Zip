@@ -1,4 +1,4 @@
-import { auth } from "@/lib/db/auth";
+import { auth } from "@/db/auth";
 import { headers } from "next/headers";
 
 export async function getSession() {
@@ -6,3 +6,4 @@ export async function getSession() {
         headers: await headers(),
     });
 }
+

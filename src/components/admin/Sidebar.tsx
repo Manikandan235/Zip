@@ -12,7 +12,7 @@ import {
     LogOut,
     X
 } from 'lucide-react';
-import { cn } from '@/lib/utils/cn';
+import { cn } from '@/utils/cn';
 
 const menuItems = [
     { name: 'Dashboard', icon: LayoutDashboard, href: '/dashboard' },
@@ -89,3 +89,4 @@ export default function Sidebar({ isOpen, setIsOpen }: SidebarProps) {
         </aside>
     );
 }
+

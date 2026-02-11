@@ -10,7 +10,7 @@ const montserrat = Montserrat({
 });
 
 const elegance = localFont({
-  src: "../../public/fonts/RoyaleElegance-Italic.ttf",
+  src: "../../public/fonts/RoyaleElegance-Regular.ttf",
   variable: "--font-elegance",
   display: "swap",
 });

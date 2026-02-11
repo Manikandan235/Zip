@@ -1,4 +1,4 @@
-import { getSession } from "@/lib/services/auth-server";
+import { getSession } from "@/services/auth-server";
 import { redirect } from "next/navigation";
 import CheckoutClient from "./CheckoutClient";
 
@@ -12,3 +12,4 @@ export default async function CheckoutPage() {
 
     return <CheckoutClient />;
 }
+

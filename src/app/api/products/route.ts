@@ -1,6 +1,6 @@
-import { getProducts, createProduct } from "@/lib/services/products";
+import { getProducts, createProduct } from "@/services/products";
 import { NextResponse } from "next/server";
-import { withApiErrorHandling } from "@/lib/middlewares";
+import { withApiErrorHandling } from "@/middlewares";
 
 export const GET = withApiErrorHandling(async () => {
     const { data: allProducts, error } = await getProducts();
@@ -22,3 +22,4 @@ export const POST = withApiErrorHandling(async (request: Request) => {
 
     return NextResponse.json(newProduct);
 });
+

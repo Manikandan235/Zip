@@ -1,4 +1,4 @@
-import { getProducts } from '@/lib/services/products';
+import { getProducts } from '@/services/products';
 import { Plus, Search, Edit2, Trash2, ExternalLink } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -127,3 +127,4 @@ function Box({ className }: { className?: string }) {
         </svg>
     )
 }
+

@@ -3,19 +3,33 @@
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { gsap, useGSAP } from "@/lib/utils/gsap";
+import { gsap, useGSAP } from "@/utils/gsap";
 import { ShoppingCart, User, Menu, X, Search, ChevronDown, Heart } from "lucide-react";
-import { Category } from "@/lib/db/schema";
+import type { Category } from "@/db/schema";
+
+import { useSession, signOut } from "@/db/auth-client";
 
 interface HeaderProps {
-    initialCategories?: Category[];
+    initialCategories: Category[];
 }
 
-export default function Header({ initialCategories = [] }: HeaderProps) {
+export default function HeaderClient({ initialCategories = [] }: HeaderProps) {
+    const { data: session } = useSession();
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
     const [categories, setCategories] = useState<Category[]>(initialCategories);
     const headerRef = useRef<HTMLElement>(null);
+    const [isProfileOpen, setIsProfileOpen] = useState(false);
+
+    const handleSignOut = async () => {
+        await signOut({
+            fetchOptions: {
+                onSuccess: () => {
+                    window.location.reload();
+                },
+            },
+        });
+    };
 
     useGSAP(() => {
         gsap.fromTo('.nav-link-item',
@@ -25,8 +39,10 @@ export default function Header({ initialCategories = [] }: HeaderProps) {
     }, { scope: headerRef });
 
     useEffect(() => {
-        // Only fetch if initialCategories wasn't provided or we want to refresh it
-        if (initialCategories.length === 0) {
+        if (initialCategories.length > 0) {
+            setCategories(initialCategories);
+        } else {
+            // Only fetch if initialCategories wasn't provided
             fetch('/api/categories')
                 .then(res => res.json())
                 .then(data => setCategories(data))
@@ -91,26 +107,41 @@ export default function Header({ initialCategories = [] }: HeaderProps) {
                         ))}
 
                         {/* Desktop Categories Dropdown */}
-                        <div className="nav-link-item relative group/cat">
-                            <button className="text-sm font-semibold hover:text-primary transition-colors flex items-center gap-1 uppercase tracking-wider py-1">
-                                Categories <ChevronDown className="w-4 h-4 group-hover/cat:rotate-180 transition-transform duration-300" />
+                        <div className="nav-link-item relative group/cat py-1">
+                            <button className="text-sm font-semibold hover:text-primary transition-all flex items-center gap-1 tracking-wider">
+                                Categories <ChevronDown className="w-4 h-4 group-hover/cat:rotate-180 transition-all duration-500" />
                             </button>
-                            <div className="absolute top-full left-0 pt-4 opacity-0 pointer-events-none group-hover/cat:opacity-100 group-hover/cat:pointer-events-auto transition-all duration-300 w-56">
-                                <motion.div
-                                    initial={{ opacity: 0, y: 10 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    className="bg-background border border-accent/10 shadow-2xl rounded-2xl p-3 overflow-hidden"
-                                >
-                                    {categories.map((cat, idx) => (
-                                        <Link
-                                            key={cat.id}
-                                            href={`/category/${cat.slug}`}
-                                            className="block px-4 py-3 text-sm hover:bg-secondary/30 rounded-xl transition-all font-medium text-accent hover:translate-x-1 duration-300"
-                                        >
-                                            {cat.name}
-                                        </Link>
-                                    ))}
-                                </motion.div>
+
+                            {/* Dropdown Container */}
+                            <div className="absolute top-full left-1/2 -translate-x-1/2 pt-4 opacity-0 pointer-events-none group-hover/cat:opacity-100 group-hover/cat:pointer-events-auto transition-all duration-500 z-50">
+                                <div className="bg-background border border-accent/10 shadow-[0_20px_50px_rgba(0,0,0,0.15)] rounded-[2rem] p-4 min-w-[500px] backdrop-blur-xl">
+                                    <div className="grid grid-cols-2 gap-2">
+                                        {categories.length > 0 ? (
+                                            categories.map((cat, idx) => (
+                                                <Link
+                                                    key={cat.id}
+                                                    href={`/category/${cat.slug}`}
+                                                    className="flex items-center gap-4 p-4 hover:bg-secondary/30 rounded-2xl transition-all duration-300 group/item"
+                                                >
+                                                    <div className="flex flex-col">
+                                                        <span className="text-sm font-bold text-accent italic group-hover/item:text-primary transition-colors">{cat.name}</span>
+                                                        <span className="text-[10px] text-accent/40 font-medium">Nilgiri Highlands</span>
+                                                    </div>
+                                                </Link>
+                                            ))
+                                        ) : (
+                                            <div className="col-span-2 py-8 text-center text-accent/40 text-xs font-bold uppercase tracking-widest">
+                                                Loading Collections...
+                                            </div>
+                                        )}
+                                    </div>
+
+                                    {/* Footer of dropdown */}
+                                    <div className="mt-4 pt-4 border-t border-accent/5 flex justify-between items-center px-4">
+                                        <p className="text-[10px] font-bold text-accent/30 uppercase tracking-[0.2em]">Curated Nilgiri Selection</p>
+                                        <Link href="/shop" className="text-[10px] font-bold text-primary hover:underline uppercase tracking-widest">Shop All</Link>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </nav>
@@ -125,15 +156,75 @@ export default function Header({ initialCategories = [] }: HeaderProps) {
                         >
                             <Search className="w-5 h-5" />
                         </motion.button>
-                        <Link href="/profile" aria-label="Profile">
-                            <motion.div
+
+                        {/* Profile/Auth */}
+                        <div className="relative group/profile">
+                            <motion.button
                                 whileHover={{ scale: 1.1 }}
                                 whileTap={{ scale: 0.9 }}
-                                className="p-2 hover:bg-secondary/20 rounded-full transition-colors hidden sm:block"
+                                onClick={() => setIsProfileOpen(!isProfileOpen)}
+                                className="p-2 hover:bg-secondary/20 rounded-full transition-colors hidden sm:flex items-center gap-2"
+                                aria-label="Profile"
                             >
-                                <User className="w-5 h-5" />
-                            </motion.div>
-                        </Link>
+                                {session ? (
+                                    <div className="flex items-center gap-2">
+                                        {session.user.image ? (
+                                            <img src={session.user.image} alt={session.user.name || "User"} className="w-6 h-6 rounded-full border border-primary/20" />
+                                        ) : (
+                                            <div className="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center text-[10px] font-bold text-primary italic">
+                                                {session.user.name?.[0]?.toUpperCase() || "U"}
+                                            </div>
+                                        )}
+                                    </div>
+                                ) : (
+                                    <User className="w-5 h-5" />
+                                )}
+                            </motion.button>
+
+                            <div className={`absolute top-full right-0 pt-4 transition-all duration-300 w-64 ${isProfileOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}>
+                                <div className="bg-background border border-accent/10 shadow-2xl rounded-2xl p-4 overflow-hidden">
+                                    {session ? (
+                                        <div className="space-y-4">
+                                            <div className="flex items-center gap-3 pb-4 border-b border-accent/5">
+                                                {session.user.image ? (
+                                                    <img src={session.user.image} alt={session.user.name || "User"} className="w-10 h-10 rounded-full" />
+                                                ) : (
+                                                    <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold">
+                                                        {session.user.name?.[0]?.toUpperCase() || "U"}
+                                                    </div>
+                                                )}
+                                                <div className="flex flex-col">
+                                                    <span className="font-bold text-accent truncate max-w-[140px] italic">{session.user.name}</span>
+                                                    <span className="text-[10px] text-accent/40 font-medium truncate max-w-[140px]">{session.user.email}</span>
+                                                </div>
+                                            </div>
+                                            <div className="space-y-1">
+                                                <Link href="/profile" className="block px-4 py-2 text-sm hover:bg-secondary/30 rounded-xl transition-all font-medium text-accent">Account Details</Link>
+                                                <Link href="/orders" className="block px-4 py-2 text-sm hover:bg-secondary/30 rounded-xl transition-all font-medium text-accent">Order History</Link>
+                                            </div>
+                                            <button
+                                                onClick={handleSignOut}
+                                                className="w-full mt-2 py-3 bg-accent text-background rounded-xl font-bold text-sm transition-all hover:bg-primary active:scale-[0.98]"
+                                            >
+                                                Sign Out
+                                            </button>
+                                        </div>
+                                    ) : (
+                                        <div className="space-y-4">
+                                            <div className="text-center space-y-1 pb-2">
+                                                <p className="font-bold text-accent italic">Welcome to Store</p>
+                                                <p className="text-xs text-accent/40">Sign in to sync your wishlist and cart.</p>
+                                            </div>
+                                            <div className="grid grid-cols-2 gap-2">
+                                                <Link href="/sign-in" className="py-2.5 bg-accent text-background text-center rounded-xl font-bold text-xs hover:bg-accent/90 transition-all">Sign In</Link>
+                                                <Link href="/sign-up" className="py-2.5 bg-secondary/30 text-accent text-center rounded-xl font-bold text-xs hover:bg-secondary/50 transition-all">Sign Up</Link>
+                                            </div>
+                                        </div>
+                                    )}
+                                </div>
+                            </div>
+                        </div>
+
                         <Link href="/wishlist" className="relative group" aria-label="Wishlist">
                             <motion.div
                                 whileHover={{ scale: 1.1 }}
@@ -252,7 +343,7 @@ export default function Header({ initialCategories = [] }: HeaderProps) {
                                 initial={{ y: 20, opacity: 0 }}
                                 animate={{ y: 0, opacity: 1 }}
                                 transition={{ delay: 0.5 }}
-                                className="p-8 border-t border-secondary/50 bg-secondary/5 space-y-4"
+                                className="p-8 border-t border-secondary/50 bg-secondary/5 space-y-6"
                             >
                                 <Link
                                     href="/wishlist"
@@ -262,24 +353,60 @@ export default function Header({ initialCategories = [] }: HeaderProps) {
                                     <Heart className="w-5 h-5" />
                                     Wishlist (0)
                                 </Link>
-                                <div className="grid grid-cols-2 gap-3">
-                                    <Link
-                                        href="/profile"
-                                        onClick={() => setIsMenuOpen(false)}
-                                        className="flex flex-col items-center justify-center gap-2 py-4 bg-accent text-background rounded-2xl font-bold transition-all hover:opacity-90 active:scale-[0.98] shadow-lg shadow-accent/20"
-                                    >
-                                        <User className="w-5 h-5" />
-                                        <span className="text-xs">Account</span>
-                                    </Link>
-                                    <Link
-                                        href="/cart"
-                                        onClick={() => setIsMenuOpen(false)}
-                                        className="flex flex-col items-center justify-center gap-2 py-4 bg-primary text-background rounded-2xl font-bold transition-all hover:opacity-90 active:scale-[0.98] shadow-lg shadow-primary/20"
-                                    >
-                                        <ShoppingCart className="w-5 h-5" />
-                                        <span className="text-xs">Cart (0)</span>
-                                    </Link>
-                                </div>
+                                {session ? (
+                                    <div className="space-y-4">
+                                        <div className="flex items-center gap-4 p-4 bg-accent/5 rounded-2xl border border-accent/10">
+                                            {session.user.image ? (
+                                                <img src={session.user.image} alt={session.user.name || "User"} className="w-12 h-12 rounded-full shadow-lg" />
+                                            ) : (
+                                                <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold text-xl italic border border-primary/30">
+                                                    {session.user.name?.[0]?.toUpperCase() || "U"}
+                                                </div>
+                                            )}
+                                            <div className="flex flex-col">
+                                                <span className="font-bold text-accent italic">{session.user.name}</span>
+                                                <span className="text-xs text-accent/40">{session.user.email}</span>
+                                            </div>
+                                        </div>
+                                        <div className="grid grid-cols-2 gap-3">
+                                            <Link
+                                                href="/profile"
+                                                onClick={() => setIsMenuOpen(false)}
+                                                className="flex items-center justify-center gap-2 py-4 bg-secondary/20 text-accent rounded-2xl font-bold text-sm hover:bg-secondary/30 transition-all"
+                                            >
+                                                Profile
+                                            </Link>
+                                            <button
+                                                onClick={() => {
+                                                    handleSignOut();
+                                                    setIsMenuOpen(false);
+                                                }}
+                                                className="flex items-center justify-center gap-2 py-4 bg-accent text-background rounded-2xl font-bold text-sm hover:bg-primary transition-all shadow-lg shadow-accent/20"
+                                            >
+                                                Sign Out
+                                            </button>
+                                        </div>
+                                    </div>
+                                ) : (
+                                    <div className="grid grid-cols-2 gap-3">
+                                        <Link
+                                            href="/sign-in"
+                                            onClick={() => setIsMenuOpen(false)}
+                                            className="flex flex-col items-center justify-center gap-2 py-4 bg-accent text-background rounded-2xl font-bold transition-all hover:opacity-90 active:scale-[0.98] shadow-lg shadow-accent/20"
+                                        >
+                                            <User className="w-5 h-5" />
+                                            <span className="text-xs">Sign In</span>
+                                        </Link>
+                                        <Link
+                                            href="/cart"
+                                            onClick={() => setIsMenuOpen(false)}
+                                            className="flex flex-col items-center justify-center gap-2 py-4 bg-primary text-background rounded-2xl font-bold transition-all hover:opacity-90 active:scale-[0.98] shadow-lg shadow-primary/20"
+                                        >
+                                            <ShoppingCart className="w-5 h-5" />
+                                            <span className="text-xs">Cart (0)</span>
+                                        </Link>
+                                    </div>
+                                )}
                             </motion.div>
                         </motion.aside>
                     </div>
@@ -288,3 +415,4 @@ export default function Header({ initialCategories = [] }: HeaderProps) {
         </>
     );
 }
+

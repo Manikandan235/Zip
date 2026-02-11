@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getFeaturedProducts } from "@/lib/services/products";
+import { getFeaturedProducts } from "@/services/products";
 import ProductCard from "@/components/ui/ProductCard";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 
@@ -38,3 +38,4 @@ export default async function FeaturedProducts() {
         </section>
     );
 }
+

@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef } from 'react';
-import { gsap, useGSAP } from '@/lib/utils/gsap';
+import { gsap, useGSAP } from '@/utils/gsap';
 import Link from 'next/link';
 import Image from 'next/image';
 
@@ -87,3 +87,4 @@ export default function Hero() {
         </section>
     );
 }
+
