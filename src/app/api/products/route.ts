@@ -1,25 +1,23 @@
-import { getProducts, createProduct } from "@/services/products";
-import { NextResponse } from "next/server";
+import { getProducts, createProduct, getFeaturedProducts } from "@/services/products";
 import { withApiErrorHandling } from "@/middlewares";
+import { NextResponse } from "next/server";
 
-export const GET = withApiErrorHandling(async () => {
-    const { data: allProducts, error } = await getProducts();
+export const GET = withApiErrorHandling(async (request: Request) => {
+    const { searchParams } = new URL(request.url);
+    const featured = searchParams.get('featured') === 'true';
+    const limit = searchParams.get('limit') ? parseInt(searchParams.get('limit')!) : undefined;
 
-    if (error) {
-        return NextResponse.json({ error }, { status: 500 });
-    }
+    const { data, error } = featured
+        ? await getFeaturedProducts(limit)
+        : await getProducts();
 
-    return NextResponse.json(allProducts || []);
+    if (error) throw new Error(error);
+    return NextResponse.json(data);
 });
 
 export const POST = withApiErrorHandling(async (request: Request) => {
     const body = await request.json();
-    const { data: newProduct, error } = await createProduct(body);
-
-    if (error) {
-        return NextResponse.json({ error }, { status: 500 });
-    }
-
-    return NextResponse.json(newProduct);
+    const { data, error } = await createProduct(body);
+    if (error) throw new Error(error);
+    return NextResponse.json(data, { status: 201 });
 });
-

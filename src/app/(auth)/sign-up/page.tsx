@@ -5,26 +5,38 @@ import Link from 'next/link';
 import AuthForm from '@/components/auth/AuthForm';
 import SocialProviders from '@/components/auth/SocialProviders';
 import { useGSAP, gsap } from '@/utils/gsap';
-import { signUp } from '@/db/auth-client';
+import { signUp } from '@/services/auth';
 import { useRouter } from 'next/navigation';
 
 export default function SignUpPage() {
     const containerRef = useRef<HTMLDivElement>(null);
     const router = useRouter();
+    const [error, setError] = React.useState<string>();
 
     const handleSignUp = async (data: any) => {
-        const { error } = await signUp.email({
-            email: data.email,
-            password: data.password,
-            name: data.name,
-            callbackURL: '/',
-        });
+        setError(undefined);
 
-        if (!error) {
-            router.push('/');
-            router.refresh();
-        } else {
-            console.error('Sign up failed:', error);
+        try {
+            const formData = {
+                email: data.email,
+                password: data.password,
+                name: data.name,
+            };
+
+            const response = await signUp(formData);
+
+            if (response?.error) {
+                setError(response.error);
+                console.error('Sign up failed:', response.error);
+            } else if (response?.data) {
+                // Success - redirect is usually handled by Better Auth or router
+                // Since we're using a server action that calls auth.api, session is set via cookies automatically
+                router.push('/');
+                router.refresh();
+            }
+        } catch (err) {
+            setError("An unexpected error occurred.");
+            console.error(err);
         }
     };
 
@@ -42,7 +54,7 @@ export default function SignUpPage() {
                 <p className="text-accent/60 text-lg font-medium">Join our community and elevate your lifestyle.</p>
             </div>
 
-            <AuthForm type="sign-up" onSubmit={handleSignUp} />
+            <AuthForm type="sign-up" onSubmit={handleSignUp} error={error} />
 
             <div className="relative">
                 <div className="absolute inset-0 flex items-center">

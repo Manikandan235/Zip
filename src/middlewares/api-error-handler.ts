@@ -4,13 +4,14 @@ import { z } from "zod";
 /**
  * A wrapper for API route handlers to provide consistent error catching and responses.
  */
-export function withApiErrorHandling(
-    handler: (request: Request, context: any) => Promise<NextResponse>
+export function withApiErrorHandling<T = any>(
+    handler: (request: Request, context: T) => Promise<NextResponse>
 ) {
-    return async (request: Request, context: any) => {
+    return async (request: Request, context: T) => {
         try {
             return await handler(request, context);
-        } catch (error: any) {
+        } catch (error: unknown) {
+            const err = error as { message?: string; status?: number };
             console.error(`API Error [${request.method}] ${request.url}:`, error);
 
             if (error instanceof z.ZodError) {
@@ -24,8 +25,8 @@ export function withApiErrorHandling(
             }
 
             // Database errors, auth errors, etc.
-            const message = error.message || "Internal Server Error";
-            const status = error.status || 500;
+            const message = err.message || "Internal Server Error";
+            const status = err.status || 500;
 
             return NextResponse.json(
                 { error: message },

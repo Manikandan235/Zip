@@ -6,13 +6,13 @@ export type ActionResponse<T> = {
     validationErrors?: Record<string, string[] | undefined>;
 };
 
-const DEFAULT_TIMEOUT = 5000; // 5 seconds
+const DEFAULT_TIMEOUT = 20000; // 20 seconds
 
 /**
  * A helper to wrap a promise with a timeout.
  */
 async function withTimeout<T>(promise: Promise<T>, ms: number = DEFAULT_TIMEOUT): Promise<T> {
-    let timeoutId: any;
+    let timeoutId: NodeJS.Timeout | undefined;
     const timeoutPromise = new Promise<T>((_, reject) => {
         timeoutId = setTimeout(() => {
             reject(new Error(`Operation timed out after ${ms}ms`));
@@ -52,13 +52,15 @@ export function safeAction<TInput, TOutput>(
             return {
                 data: result,
             };
-        } catch (error: any) {
+        } catch (error: unknown) {
             // 3. Global Error Logging
             console.error("Action Error:", error);
 
+            const errorMessage = error instanceof Error ? error.message : "An unexpected error occurred. Please try again.";
+
             // 4. Return Normalized Error
             return {
-                error: error.message || "An unexpected error occurred. Please try again.",
+                error: errorMessage,
             };
         }
     };
@@ -73,10 +75,10 @@ export async function safeActionNoInput<TOutput>(
     try {
         const result = await withTimeout(action());
         return { data: result };
-    } catch (error: any) {
+    } catch (error: unknown) {
         console.error("Action Error:", error);
         return {
-            error: error.message || "An unexpected error occurred. Please try again.",
+            error: error instanceof Error ? error.message : "An unexpected error occurred. Please try again.",
         };
     }
 }

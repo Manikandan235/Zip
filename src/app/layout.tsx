@@ -16,9 +16,11 @@ const elegance = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "MyStore - Premium Lifestyle Essentials",
-  description: "Curated collection of premium lifestyle products.",
+  title: "Sagar Nilgiri Products - Authentic Nilgiri Specialties",
+  description: "Exclusive Nilgiri products including Oils, Tea, Spices, and Artisan Chocolates since 1967.",
 };
+
+import { PremiumBackground } from "@/components/ui/PremiumBackground";
 
 export default function RootLayout({
   children,
@@ -28,8 +30,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${montserrat.variable} ${elegance.variable} antialiased`}
+        className={`${montserrat.variable} ${elegance.variable} antialiased selection:bg-primary/30`}
       >
+        <PremiumBackground />
         {children}
       </body>
     </html>

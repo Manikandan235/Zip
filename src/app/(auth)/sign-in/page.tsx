@@ -5,25 +5,36 @@ import Link from 'next/link';
 import AuthForm from '@/components/auth/AuthForm';
 import SocialProviders from '@/components/auth/SocialProviders';
 import { useGSAP, gsap } from '@/utils/gsap';
-import { signIn } from '@/db/auth-client';
+import { signIn } from '@/services/auth';
 import { useRouter } from 'next/navigation';
 
 export default function SignInPage() {
     const containerRef = useRef<HTMLDivElement>(null);
     const router = useRouter();
+    const [error, setError] = React.useState<string>();
 
     const handleSignIn = async (data: any) => {
-        const { error } = await signIn.email({
-            email: data.email,
-            password: data.password,
-            callbackURL: '/',
-        });
+        setError(undefined);
 
-        if (!error) {
-            router.push('/');
-            router.refresh();
-        } else {
-            console.error('Sign in failed:', error);
+        try {
+            const formData = {
+                email: data.email,
+                password: data.password,
+            };
+
+            const response = await signIn(formData);
+
+            if (response?.error) {
+                setError(response.error);
+                console.error('Sign in failed:', response.error);
+            } else if (response?.data) {
+                const target = response.data.redirectUrl || '/';
+                router.push(target);
+                router.refresh();
+            }
+        } catch (err) {
+            setError("An unexpected error occurred.");
+            console.error(err);
         }
     };
 
@@ -41,7 +52,7 @@ export default function SignInPage() {
                 <p className="text-accent/60 text-lg font-medium">Please enter your details to sign in.</p>
             </div>
 
-            <AuthForm type="sign-in" onSubmit={handleSignIn} />
+            <AuthForm type="sign-in" onSubmit={handleSignIn} error={error} />
 
             <div className="relative">
                 <div className="absolute inset-0 flex items-center">

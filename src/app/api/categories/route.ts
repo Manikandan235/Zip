@@ -1,14 +1,16 @@
-import { getCategories } from "@/services/categories";
-import { NextResponse } from "next/server";
+import { getCategories, createCategory } from "@/services/categories";
 import { withApiErrorHandling } from "@/middlewares";
+import { NextResponse } from "next/server";
 
 export const GET = withApiErrorHandling(async () => {
-    const { data: allCategories, error } = await getCategories();
-
-    if (error) {
-        return NextResponse.json({ error }, { status: 500 });
-    }
-
-    return NextResponse.json(allCategories || []);
+    const { data, error } = await getCategories();
+    if (error) throw new Error(error);
+    return NextResponse.json(data);
 });
 
+export const POST = withApiErrorHandling(async (request: Request) => {
+    const body = await request.json();
+    const { data, error } = await createCategory(body);
+    if (error) throw new Error(error);
+    return NextResponse.json(data, { status: 201 });
+});

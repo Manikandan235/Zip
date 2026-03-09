@@ -10,10 +10,13 @@ interface EditProductPageProps {
 export default async function EditProductPage({ params }: EditProductPageProps) {
     const { id } = await params;
 
-    const [categories, product] = await Promise.all([
+    const [categoriesRes, productRes] = await Promise.all([
         getCategories(),
         getProductById(id)
     ]);
+
+    const categories = categoriesRes.data || [];
+    const product = productRes.data;
 
     if (!product) {
         notFound();

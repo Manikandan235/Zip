@@ -1,22 +1,11 @@
-import { db } from "@/db";
-import { products } from "@/db/schema";
-import { eq } from "drizzle-orm";
+import { getProductById } from "@/services/products";
+import { withApiErrorHandling } from "@/middlewares";
 import { NextResponse } from "next/server";
 
-export async function GET(
-    request: Request,
-    { params }: { params: Promise<{ id: string }> }
-) {
-    try {
-        const id = (await params).id;
-        const product = await db.select().from(products).where(eq(products.id, id));
-
-        if (!product || product.length === 0) {
-            return NextResponse.json({ error: "Product not found" }, { status: 404 });
-        }
-
-        return NextResponse.json(product[0]);
-    } catch (error) {
-        return NextResponse.json({ error: "Failed to fetch product" }, { status: 500 });
-    }
-}
+export const GET = withApiErrorHandling(async (request: Request, context: { params: Promise<{ id: string }> }) => {
+    const { id } = await context.params;
+    const { data, error } = await getProductById(id);
+    if (error) throw new Error(error);
+    if (!data) return NextResponse.json({ error: "Product not found" }, { status: 404 });
+    return NextResponse.json(data);
+});

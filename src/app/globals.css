@@ -49,3 +49,7 @@ h6 {
 .brand-text {
   font-family: var(--font-brand);
 }
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}

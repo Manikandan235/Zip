@@ -2,7 +2,7 @@ import ProductForm from '@/components/admin/ProductForm';
 import { getCategories } from '@/services/categories';
 
 export default async function NewProductPage() {
-    const categories = await getCategories();
+    const { data: categories = [] } = await getCategories();
 
     return (
         <div className="max-w-6xl mx-auto space-y-8">

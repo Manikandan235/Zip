@@ -12,17 +12,18 @@ const ContactPage = () => {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-16">
                     <div className="space-y-8">
                         <div className="space-y-2">
-                            <h3 className="text-xl font-bold text-accent">Visit Our Boutique</h3>
+                            <h3 className="text-xl font-bold text-accent">Visit Our Store</h3>
                             <p className="text-accent/70 leading-relaxed">
-                                123 Luxury Avenue,<br />
-                                Design District, NY 10001
+                                Sagar Nilgiri Products,<br />
+                                Ooty, The Nilgiris,<br />
+                                Tamil Nadu, India
                             </p>
                         </div>
                         <div className="space-y-2">
                             <h3 className="text-xl font-bold text-accent">Direct Contact</h3>
                             <p className="text-accent/70 leading-relaxed">
-                                concierge@mystore.com<br />
-                                +1 (555) 000- luxury
+                                care@sagarnilgiriproducts.com<br />
+                                +91 (0423) 244-XXXX
                             </p>
                         </div>
                     </div>

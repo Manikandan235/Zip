@@ -18,21 +18,35 @@ export default function ProductForm({ initialData, categories }: ProductFormProp
     const [loading, setLoading] = useState(false);
     const [imagePreview, setImagePreview] = useState(initialData?.image || null);
 
+    const [error, setError] = useState<string | null>(null);
+    const { upsertProductAction } = (require('@/app/(admin)/dashboard/products/actions') as typeof import('@/app/(admin)/dashboard/products/actions'));
+
     async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
         e.preventDefault();
         setLoading(true);
+        setError(null);
 
         const formData = new FormData(e.currentTarget);
-        const data = Object.fromEntries(formData.entries());
+        const data = {
+            id: initialData?.id,
+            name: formData.get('name') as string,
+            description: formData.get('description') as string,
+            price: formData.get('price') as string,
+            image: imagePreview || '',
+            categoryId: (formData.get('categoryId') as string) || null,
+            featured: formData.get('featured') === 'on',
+            stock: parseInt(formData.get('stock') as string, 10) || 0,
+        };
 
-        // Mocking the server action for now
-        console.log('Form data:', data);
+        const response = await upsertProductAction(data);
 
-        setTimeout(() => {
+        if (response.error) {
+            setError(response.error);
             setLoading(false);
-            router.push('/admin/products');
+        } else {
+            router.push('/dashboard/products');
             router.refresh();
-        }, 1000);
+        }
     }
 
     return (

@@ -13,6 +13,16 @@ export const auth = betterAuth({
             verification: schema.verification,
         },
     }),
+    user: {
+        additionalFields: {
+            role: {
+                type: 'string',
+                required: false,
+                defaultValue: 'user',
+                input: false, // Don't allow users to set their role during signup
+            },
+        },
+    },
     emailAndPassword: {
         enabled: true,
         autoSignIn: true,
@@ -22,9 +32,12 @@ export const auth = betterAuth({
             clientId: process.env.GOOGLE_CLIENT_ID || "",
             clientSecret: process.env.GOOGLE_CLIENT_SECRET || "",
         },
-        github: {
-            clientId: process.env.GITHUB_CLIENT_ID || "",
-            clientSecret: process.env.GITHUB_CLIENT_SECRET || "",
+        apple: {
+            clientId: process.env.APPLE_CLIENT_ID || "",
+            teamId: process.env.APPLE_TEAM_ID || "",
+            keyId: process.env.APPLE_KEY_ID || "",
+            privateKey: process.env.APPLE_PRIVATE_KEY || "",
+            redirectURI: process.env.APPLE_REDIRECT_URI || "",
         },
     },
 });

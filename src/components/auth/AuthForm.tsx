@@ -7,9 +7,10 @@ import { useGSAP, gsap } from '@/utils/gsap';
 interface AuthFormProps {
     type: 'sign-in' | 'sign-up';
     onSubmit: (data: any) => Promise<void>;
+    error?: string;
 }
 
-export default function AuthForm({ type, onSubmit }: AuthFormProps) {
+export default function AuthForm({ type, onSubmit, error }: AuthFormProps) {
     const formRef = useRef<HTMLFormElement>(null);
     const [loading, setLoading] = useState(false);
     const [formData, setFormData] = useState({
@@ -47,6 +48,12 @@ export default function AuthForm({ type, onSubmit }: AuthFormProps) {
                 onSubmit={handleSubmit}
                 className="space-y-6"
             >
+                {error && (
+                    <div className="p-4 rounded-xl bg-red-50 text-red-600 border border-red-100 text-sm font-medium animate-in fade-in slide-in-from-top-2">
+                        {error}
+                    </div>
+                )}
+
                 {type === 'sign-up' && (
                     <div className="space-y-2 auth-input-item opacity-0">
                         <label className="text-[10px] uppercase font-bold tracking-[0.2em] text-accent/40 px-1">Full Name</label>

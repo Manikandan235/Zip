@@ -5,10 +5,13 @@ import { gsap, useGSAP } from '@/utils/gsap';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Product } from '@/db/schema';
+import { motion } from 'framer-motion';
 
 interface HorizontalTickerProps {
     products: Product[];
 }
+
+import { Droplets, Leaf, Coffee, Sparkles } from 'lucide-react';
 
 export default function HorizontalTicker({ products }: HorizontalTickerProps) {
     const tickerRef = useRef<HTMLDivElement>(null);
@@ -19,52 +22,63 @@ export default function HorizontalTicker({ products }: HorizontalTickerProps) {
 
         const content = contentRef.current;
 
-        // Loop animation using a timeline
         const loop = gsap.to(content, {
             xPercent: -33.33,
-            duration: 20,
+            duration: 40,
             repeat: -1,
             ease: "none",
         });
 
-        // Optional: Pause on hover
         content.addEventListener('mouseenter', () => loop.pause());
         content.addEventListener('mouseleave', () => loop.play());
 
     }, { scope: tickerRef });
 
-    // Duplicate products for a seamless loop, or use mock names if empty
-    const mockItems = products.length > 0 ? products : [
-        { id: '1', name: 'Premium Watch', price: '499.00' },
-        { id: '2', name: 'Studio Audio', price: '299.00' },
-        { id: '3', name: 'Luxury Suit', price: '899.00' },
-        { id: '4', name: 'Elegant Chair', price: '1299.00' },
-        { id: '5', name: 'Silver Pen', price: '149.00' },
-    ] as any;
+    const items = [
+        { name: 'Aromatherapy Oil', icon: Droplets, color: 'text-purple-500', bg: 'bg-purple-500/10' },
+        { name: 'Essential Oil', icon: Leaf, color: 'text-emerald-500', bg: 'bg-emerald-500/10' },
+        { name: 'Homemade Chocolate', icon: Sparkles, color: 'text-rose-500', bg: 'bg-rose-500/10' },
+        { name: 'Nilgiri Spice', icon: Sparkles, color: 'text-orange-500', bg: 'bg-orange-500/10' },
+        { name: 'Tea & Coffee', icon: Coffee, color: 'text-amber-700', bg: 'bg-amber-700/10' },
+    ];
 
-    const displayProducts = [...mockItems, ...mockItems, ...mockItems];
+    const displayItems = [...items, ...items, ...items];
 
     return (
-        <section ref={tickerRef} className="py-12 bg-accent text-background overflow-hidden border-y border-white/10 relative">
-            <div className="flex items-center">
+        <section ref={tickerRef} className="py-3 bg-[#FDFBF7] overflow-hidden border-y border-primary/5 relative">
+            {/* Subtle Texture Layer */}
+            <div className="absolute inset-0 opacity-[0.02] pointer-events-none bg-[url('https://www.transparenttextures.com/patterns/natural-paper.png')]" />
+
+            <div className="flex items-center relative z-10">
                 <div
                     ref={contentRef}
-                    className="flex gap-20 whitespace-nowrap px-8 items-center w-max"
+                    className="flex gap-10 md:gap-16 whitespace-nowrap px-10 items-center w-max"
                 >
-                    {displayProducts.map((product, idx) => (
-                        <div
-                            key={`${product.id}-${idx}`}
-                            className="flex items-center gap-8 group cursor-pointer flex-shrink-0"
-                        >
-                            <span className="text-4xl md:text-6xl font-bold uppercase tracking-tighter text-white/20 group-hover:text-primary transition-colors duration-500">
-                                {product.name}
-                            </span>
-                            <span className="text-2xl font-brand italic text-primary">
-                                ${product.price}
-                            </span>
-                            <div className="w-3 h-3 rounded-full bg-primary/30" />
-                        </div>
-                    ))}
+                    {displayItems.map((item, idx) => {
+                        const Icon = item.icon;
+                        return (
+                            <div
+                                key={idx}
+                                className="flex items-center gap-6 group"
+                            >
+                                <motion.div
+                                    whileHover={{ y: -1 }}
+                                    className="flex items-center gap-4 px-4 py-1.5 rounded-xl transition-all duration-500 hover:bg-white hover:shadow-md hover:shadow-primary/5 border border-transparent hover:border-primary/10"
+                                >
+                                    <div className="relative">
+                                        <div className={`absolute inset-0 ${item.bg} blur-md rounded-full scale-0 group-hover:scale-125 transition-transform duration-500`} />
+                                        <Icon className={`w-4 h-4 text-accent/20 group-hover:${item.color} relative z-10 transition-colors duration-500`} />
+                                    </div>
+                                    <div className="flex flex-col">
+                                        <span className={`text-xl md:text-2xl font-bold tracking-tighter text-accent/40 group-hover:${item.color} transition-all duration-500 uppercase leading-none`}>
+                                            {item.name}
+                                        </span>
+                                    </div>
+                                </motion.div>
+                                <span className="text-primary/10 text-2xl font-light scale-y-110">/</span>
+                            </div>
+                        );
+                    })}
                 </div>
             </div>
         </section>

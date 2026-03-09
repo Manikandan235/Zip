@@ -13,25 +13,25 @@ import {
 import Link from 'next/link';
 
 const stats = [
-    { name: 'Total Revenue', value: '$45,231.89', change: '+20.1%', trend: 'up', icon: DollarSign, color: 'bg-emerald-50 text-emerald-600' },
-    { name: 'Total Orders', value: '356', change: '+12.5%', trend: 'up', icon: ShoppingCart, color: 'bg-blue-50 text-blue-600' },
-    { name: 'New Customers', value: '124', change: '-3.2%', trend: 'down', icon: Users, color: 'bg-orange-50 text-orange-600' },
-    { name: 'Active Products', value: '48', change: '+2', trend: 'up', icon: Box, color: 'bg-purple-50 text-purple-600' },
+    { name: 'Total Revenue', value: '₹1,45,231.00', change: '+12.5%', trend: 'up', icon: DollarSign, color: 'bg-emerald-50 text-emerald-600' },
+    { name: 'Total Orders', value: '842', change: '+18.2%', trend: 'up', icon: ShoppingCart, color: 'bg-blue-50 text-blue-600' },
+    { name: 'Hill Club Members', value: '2,104', change: '+5.4%', trend: 'up', icon: Users, color: 'bg-orange-50 text-orange-600' },
+    { name: 'Stock Items', value: '156', change: '+12', trend: 'up', icon: Box, color: 'bg-purple-50 text-purple-600' },
 ];
 
 const recentOrders = [
-    { id: '#ORD-1234', customer: 'Alice Johnson', date: 'Oct 14, 2023', amount: '$120.50', status: 'Delivered' },
-    { id: '#ORD-1235', customer: 'Bob Smith', date: 'Oct 15, 2023', amount: '$45.00', status: 'Processing' },
-    { id: '#ORD-1236', customer: 'Charlie Brown', date: 'Oct 15, 2023', amount: '$230.00', status: 'Shipped' },
-    { id: '#ORD-1237', customer: 'Diana Prince', date: 'Oct 16, 2023', amount: '$89.99', status: 'Delivered' },
+    { id: '#SN-2024-001', customer: 'Rohan Sharma', date: 'Feb 14, 2024', amount: '₹1,250.00', status: 'Delivered' },
+    { id: '#SN-2024-002', customer: 'Priya Patel', date: 'Feb 14, 2024', amount: '₹3,450.00', status: 'Processing' },
+    { id: '#SN-2024-003', customer: 'Arjun Verma', date: 'Feb 13, 2024', amount: '₹890.00', status: 'Shipped' },
+    { id: '#SN-2024-004', customer: 'Ananya Iyer', date: 'Feb 13, 2024', amount: '₹2,100.00', status: 'Delivered' },
 ];
 
 export default function AdminDashboard() {
     return (
         <div className="space-y-8">
             <div>
-                <h1 className="text-3xl font-bold text-accent">Good morning, Admin</h1>
-                <p className="text-accent/50">Here&apos;s what&apos;s happening with your store today.</p>
+                <h1 className="text-3xl font-bold text-accent italic brand-text">Vanakkam, Sagar Admin</h1>
+                <p className="text-accent/50 italic">Managing the legacy of Nilgiri treasures since 1967.</p>
             </div>
 
             {/* Stats Grid */}
@@ -57,14 +57,14 @@ export default function AdminDashboard() {
 
             {/* Quick Navigation */}
             <div>
-                <h2 className="text-xl font-bold text-accent mb-6">Quick Navigation</h2>
+                <h2 className="text-xl font-bold text-accent mb-6">Inventory Management</h2>
                 <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
                     {[
-                        { name: 'Products', icon: ShoppingBag, href: '/dashboard/products', color: 'bg-primary/10 text-primary' },
-                        { name: 'Categories', icon: Tag, href: '/dashboard/categories', color: 'bg-secondary/50 text-accent/70' },
-                        { name: 'Orders', icon: ShoppingCart, href: '/dashboard/orders', color: 'bg-accent/5 text-accent/70' },
+                        { name: 'Oils & Extracts', icon: ShoppingBag, href: '/dashboard/products', color: 'bg-primary/10 text-primary' },
+                        { name: 'Tea & Coffee', icon: Tag, href: '/dashboard/categories', color: 'bg-secondary/50 text-accent/70' },
+                        { name: 'Online Orders', icon: ShoppingCart, href: '/dashboard/orders', color: 'bg-accent/5 text-accent/70' },
                         { name: 'Customers', icon: Users, href: '/dashboard/users', color: 'bg-secondary/30 text-accent/70' },
-                        { name: 'Settings', icon: Settings, href: '/dashboard/settings', color: 'bg-secondary/20 text-accent/70' },
+                        { name: 'Store Settings', icon: Settings, href: '/dashboard/settings', color: 'bg-secondary/20 text-accent/70' },
                     ].map((item) => (
                         <Link
                             key={item.name}
@@ -74,7 +74,7 @@ export default function AdminDashboard() {
                             <div className={`w-12 h-12 rounded-2xl ${item.color} flex items-center justify-center mx-auto mb-4 transition-transform group-hover:rotate-12`}>
                                 <item.icon className="w-6 h-6" />
                             </div>
-                            <span className="font-bold text-accent group-hover:text-primary transition-colors">{item.name}</span>
+                            <span className="font-bold text-accent group-hover:text-primary transition-colors text-sm">{item.name}</span>
                         </Link>
                     ))}
                 </div>
@@ -84,7 +84,7 @@ export default function AdminDashboard() {
                 {/* Recent Orders Table */}
                 <div className="lg:col-span-2 bg-white rounded-3xl border border-secondary/30 shadow-sm overflow-hidden">
                     <div className="p-6 border-b border-secondary/10 flex items-center justify-between">
-                        <h2 className="text-xl font-bold text-accent">Recent Orders</h2>
+                        <h2 className="text-xl font-bold text-accent">Latest Shipments</h2>
                         <button className="text-primary font-semibold text-sm hover:underline">View all</button>
                     </div>
                     <div className="overflow-x-auto">
@@ -122,13 +122,13 @@ export default function AdminDashboard() {
 
                 {/* Quick Actions / Activity */}
                 <div className="bg-white rounded-3xl border border-secondary/30 shadow-sm p-6">
-                    <h2 className="text-xl font-bold text-accent mb-6">Store Activity</h2>
+                    <h2 className="text-xl font-bold text-accent mb-6">Mountain Fresh Updates</h2>
                     <div className="space-y-6">
                         {[
-                            { time: '2 min ago', activity: 'New order received from Emma Watson', type: 'order' },
-                            { time: '1 hour ago', activity: 'Product "Premium Watch" stock low', type: 'alert' },
-                            { time: '3 hours ago', activity: 'New customer registration', type: 'user' },
-                            { time: '5 hours ago', activity: 'Refund processed for #ORD-1230', type: 'refund' },
+                            { time: '2 min ago', activity: 'New order: Nilgiri Eucalyptus Oil x 5', type: 'order' },
+                            { time: '25 min ago', activity: 'Stock low: Traditional Ooty Tea (500g)', type: 'alert' },
+                            { time: '2 hours ago', activity: 'New wholesale inquiry from Bangalore', type: 'user' },
+                            { time: '4 hours ago', activity: 'Payment confirmed for #SN-2024-001', type: 'refund' },
                         ].map((item, i) => (
                             <div key={i} className="flex gap-4">
                                 <div className="relative">
@@ -137,7 +137,7 @@ export default function AdminDashboard() {
                                     </div>
                                     {i !== 3 && <div className="absolute top-10 left-5 w-[2px] h-6 bg-secondary/20"></div>}
                                 </div>
-                                <div>
+                                <div className="flex-1">
                                     <p className="text-sm text-accent font-medium leading-tight">{item.activity}</p>
                                     <p className="text-xs text-accent/40 mt-1">{item.time}</p>
                                 </div>
@@ -145,7 +145,7 @@ export default function AdminDashboard() {
                         ))}
                     </div>
                     <button className="w-full mt-8 py-3 bg-secondary/50 text-accent font-bold rounded-2xl hover:bg-secondary transition-all">
-                        View Full Activity
+                        View Full History
                     </button>
                 </div>
             </div>

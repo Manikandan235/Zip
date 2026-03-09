@@ -1,10 +1,19 @@
 import { getProducts } from '@/services/products';
-import { Plus, Search, Edit2, Trash2, ExternalLink } from 'lucide-react';
+import { getCategories } from '@/services/categories';
+import { Plus, Search, Edit2, ExternalLink } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
+import DeleteProductButton from '@/components/admin/DeleteProductButton';
 
 export default async function AdminProductsPage() {
-    const { data: allProducts = [] } = await getProducts();
+    const [productsRes, categoriesRes] = await Promise.all([
+        getProducts(),
+        getCategories()
+    ]);
+
+    const allProducts = productsRes.data || [];
+    const allCategories = categoriesRes.data || [];
+    const categoryMap = new Map(allCategories.map(c => [c.id, c.name]));
 
     return (
         <div className="space-y-8">
@@ -34,9 +43,9 @@ export default async function AdminProductsPage() {
                 </div>
                 <select className="bg-secondary/10 border border-secondary/20 px-4 py-2 rounded-xl text-sm font-medium text-accent outline-none">
                     <option>All Categories</option>
-                </select>
-                <select className="bg-secondary/10 border border-secondary/20 px-4 py-2 rounded-xl text-sm font-medium text-accent outline-none">
-                    <option>Sort By: Newest</option>
+                    {allCategories.map(cat => (
+                        <option key={cat.id} value={cat.id}>{cat.name}</option>
+                    ))}
                 </select>
             </div>
 
@@ -75,9 +84,11 @@ export default async function AdminProductsPage() {
                                         </div>
                                     </td>
                                     <td className="px-6 py-4 text-sm text-accent/70">
-                                        <span className="px-3 py-1 bg-secondary/30 rounded-full text-xs font-medium">Essentials</span>
+                                        <span className="px-3 py-1 bg-secondary/30 rounded-full text-xs font-medium">
+                                            {product.categoryId ? categoryMap.get(product.categoryId) : 'Uncategorized'}
+                                        </span>
                                     </td>
-                                    <td className="px-6 py-4 text-sm font-bold text-accent">${product.price}</td>
+                                    <td className="px-6 py-4 text-sm font-bold text-accent">₹{product.price}</td>
                                     <td className="px-6 py-4">
                                         <div className="flex flex-col gap-1">
                                             <span className="text-sm font-medium text-accent/70">{product.stock} in stock</span>
@@ -97,15 +108,13 @@ export default async function AdminProductsPage() {
                                     </td>
                                     <td className="px-6 py-4 text-right">
                                         <div className="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                                            <button className="p-2 text-accent/40 hover:text-primary hover:bg-primary/5 rounded-lg transition-all" title="View details">
+                                            <Link href={`/product/${product.id}`} className="p-2 text-accent/40 hover:text-primary hover:bg-primary/5 rounded-lg transition-all" title="View details">
                                                 <ExternalLink className="w-4 h-4" />
-                                            </button>
+                                            </Link>
                                             <Link href={`/dashboard/products/${product.id}/edit`} className="p-2 text-accent/40 hover:text-blue-500 hover:bg-blue-50 rounded-lg transition-all" title="Edit">
                                                 <Edit2 className="w-4 h-4" />
                                             </Link>
-                                            <button className="p-2 text-accent/40 hover:text-rose-500 hover:bg-rose-50 rounded-lg transition-all" title="Delete">
-                                                <Trash2 className="w-4 h-4" />
-                                            </button>
+                                            <DeleteProductButton id={product.id} />
                                         </div>
                                     </td>
                                 </tr>

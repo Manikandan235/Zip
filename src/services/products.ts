@@ -36,15 +36,10 @@ export const getFeaturedProducts = async (limit = 4) =>
         )();
     });
 
-// Action aliases for UI consistency
-export const getAllProductsAction = getProducts;
-export const getProductByIdAction = getProductById;
-
 export const createProduct = async (data: NewProduct) =>
     await safeActionNoInput(async () => {
         const result = await db.insert(products).values(data).returning();
-        // In reality, we would call revalidateTag('products') here
-        return result;
+        return result[0];
     });
 
 export const getProductsByCategorySlug = async (slug: string) =>
@@ -73,4 +68,3 @@ export const getProductsByCategorySlug = async (slug: string) =>
             { revalidate: 3600, tags: ['products', 'categories', `products-category-${slug}`] }
         )();
     });
-

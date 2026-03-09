@@ -7,9 +7,9 @@ export default function Footer() {
                 <ScrollReveal direction="up" distance={30} stagger={0.1}>
                     <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
                         <div className="space-y-4">
-                            <h3 className="text-2xl brand-text tracking-tighter">MY<span className="text-primary">STORE</span></h3>
+                            <h3 className="text-2xl font-bold italic brand-text tracking-tighter text-accent">Sagar <span className="text-primary">Nilgiri</span> Products</h3>
                             <p className="text-accent/70 text-sm leading-relaxed">
-                                Elevating daily living through curated luxury essentials since 2024.
+                                Authentic mountain treasures directly from Ooty. Fine oils, spices, and premium chocolates since 1967.
                             </p>
                         </div>
                         <div>
@@ -46,7 +46,7 @@ export default function Footer() {
 
                 <ScrollReveal direction="up" distance={20} delay={0.5}>
                     <div className="mt-16 pt-8 border-t border-secondary/50 flex flex-col md:flex-row justify-between items-center gap-4 text-xs tracking-widest uppercase opacity-50">
-                        <p>© 2024 MyStore. All rights reserved.</p>
+                        <p>© 2024 Sagar Nilgiri Products. All rights reserved.</p>
                         <div className="flex gap-8">
                             <span>Privacy Policy</span>
                             <span>Terms of Service</span>

@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import {
     LayoutDashboard,
@@ -37,11 +38,16 @@ export default function Sidebar({ isOpen, setIsOpen }: SidebarProps) {
             isOpen ? "translate-x-0" : "-translate-x-full"
         )}>
             <div className="p-6 flex items-center justify-between">
-                <Link href="/" className="flex items-center gap-2 group">
-                    <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-background font-bold text-xl transition-transform group-hover:scale-110">
-                        M
+                <Link href="/" className="flex items-center gap-3 group">
+                    <div className="relative w-10 h-10 transition-transform group-hover:scale-110">
+                        <Image
+                            src="/images/sagar-logo.png"
+                            alt="Sagar Logo"
+                            fill
+                            className="object-contain"
+                        />
                     </div>
-                    <span className="text-xl font-bold text-accent brand-text">MyStore Admin</span>
+                    <span className="text-xl font-bold text-accent brand-text">Sagar Admin</span>
                 </Link>
                 <button
                     onClick={() => setIsOpen(false)}

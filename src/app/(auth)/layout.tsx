@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { motion } from 'framer-motion';
 
 export default function AuthLayout({
@@ -25,11 +26,19 @@ export default function AuthLayout({
                 </div>
 
                 <div className="relative z-10">
-                    <Link href="/" className="group flex items-center gap-3">
-                        <div className="w-10 h-10 bg-accent rounded-xl flex items-center justify-center text-background font-bold text-xl group-hover:scale-105 transition-transform duration-500">
-                            M
+                    <Link href="/" className="group flex items-center gap-4">
+                        <div className="relative w-12 h-12 md:w-14 md:h-14">
+                            <Image
+                                src="/images/sagar-logo.png"
+                                alt="Sagar Logo"
+                                fill
+                                className="object-contain"
+                                priority
+                            />
                         </div>
-                        <span className="text-2xl font-bold tracking-tighter text-accent brand-text">MY<span className="text-primary italic">STORE</span></span>
+                        <span className="text-2xl font-bold tracking-tighter text-accent brand-text italic">
+                            SAGAR <span className="text-primary">NILGIRI</span><br /> PRODUCTS
+                        </span>
                     </Link>
                 </div>
 
@@ -40,11 +49,11 @@ export default function AuthLayout({
                         transition={{ duration: 0.8, delay: 0.3 }}
                     >
                         <h2 className="text-6xl font-bold text-accent leading-[0.95] tracking-tighter brand-text mb-6">
-                            The Art of <br />
-                            <span className="text-primary italic font-serif">Minimalist</span> Living.
+                            Treasures of <br />
+                            <span className="text-primary italic font-serif">Mountain</span> Purity.
                         </h2>
-                        <p className="text-accent/60 text-lg leading-relaxed font-medium">
-                            Step into a curated world where luxury meets simplicity. Your journey to a more refined lifestyle starts here.
+                        <p className="text-accent/60 text-lg leading-relaxed font-medium italic">
+                            "Connecting you to the hills of Ooty through authentic, hand-picked treasures since 1967."
                         </p>
                     </motion.div>
                 </div>
@@ -52,15 +61,15 @@ export default function AuthLayout({
                 <div className="relative z-10 flex items-center gap-12 text-accent/40 font-bold uppercase tracking-[0.2em] text-[10px]">
                     <div className="flex flex-col gap-1">
                         <span className="text-primary text-2xl font-bold tracking-tight">01.</span>
-                        <span>Curated</span>
+                        <span>Authentic</span>
                     </div>
                     <div className="flex flex-col gap-1">
                         <span className="text-primary text-2xl font-bold tracking-tight">02.</span>
-                        <span>Timeless</span>
+                        <span>Heritage</span>
                     </div>
                     <div className="flex flex-col gap-1">
                         <span className="text-primary text-2xl font-bold tracking-tight">03.</span>
-                        <span>Refined</span>
+                        <span>Purity</span>
                     </div>
                 </div>
             </div>
@@ -74,8 +83,8 @@ export default function AuthLayout({
                     className="w-full max-w-[480px] relative z-10"
                 >
                     <div className="lg:hidden text-center mb-16">
-                        <Link href="/" className="text-3xl font-bold tracking-tighter text-accent inline-block">
-                            MY<span className="text-primary italic">STORE</span>
+                        <Link href="/" className="text-3xl font-bold tracking-tighter text-accent inline-block italic">
+                            SAGAR <span className="text-primary">NILGIRI</span>
                         </Link>
                     </div>
                     {children}

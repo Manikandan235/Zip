@@ -4,6 +4,7 @@ import HorizontalTicker from "@/components/home/HorizontalTicker";
 import { getProducts } from "@/services/products";
 import { Suspense } from "react";
 import FeaturedProductsSkeleton from "@/components/home/FeaturedProductsSkeleton";
+import CategoryGrid from "@/components/home/CategoryGrid";
 
 export const revalidate = 3600; // revalidate at most every hour
 
@@ -18,7 +19,12 @@ export default async function Home() {
       {/* HorizontalTicker depends on products, but it can be fast if cached */}
       <HorizontalTicker products={products.slice(0, 8)} />
 
-      {/* FeaturedProducts fetches its own data, let's wrap it in Suspense to show Hero instantly */}
+      {/* Category Grid Section */}
+      <Suspense fallback={<div className="h-96 bg-secondary/10 animate-pulse" />}>
+        <CategoryGrid />
+      </Suspense>
+
+      {/* FeaturedProducts Section */}
       <Suspense fallback={<FeaturedProductsSkeleton />}>
         <FeaturedProducts />
       </Suspense>

@@ -4,22 +4,24 @@ import { useState, useEffect } from 'react';
 import { Plus, Search, Edit2, Trash2, Tag as TagIcon } from 'lucide-react';
 import Link from 'next/link';
 import { Category } from '@/db/schema';
+import { getCategories } from '@/services/categories';
 
 export default function AdminCategoriesPage() {
     const [categories, setCategories] = useState<Category[]>([]);
     const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
-        fetch('/api/categories')
-            .then(res => res.json())
-            .then(data => {
+        const fetchCategories = async () => {
+            const { data, error } = await getCategories();
+            if (data) {
                 setCategories(data);
-                setIsLoading(false);
-            })
-            .catch(err => {
-                console.error(err);
-                setIsLoading(false);
-            });
+            } else if (error) {
+                console.error(error);
+            }
+            setIsLoading(false);
+        };
+
+        fetchCategories();
     }, []);
 
     return (
@@ -29,12 +31,13 @@ export default function AdminCategoriesPage() {
                     <h1 className="text-3xl font-bold text-accent">Categories</h1>
                     <p className="text-accent/50">Organize your products into logical groups.</p>
                 </div>
-                <button
+                <Link
+                    href="/dashboard/categories/new"
                     className="flex items-center gap-2 bg-primary text-background px-6 py-3 rounded-2xl font-bold hover:bg-accent transition-all shadow-lg shadow-primary/20 self-start"
                 >
                     <Plus className="w-5 h-5" />
                     <span>Add Category</span>
-                </button>
+                </Link>
             </div>
 
             {/* Filter/Search Bar */}
@@ -63,10 +66,22 @@ export default function AdminCategoriesPage() {
                                     <TagIcon className="w-6 h-6" />
                                 </div>
                                 <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                                    <button className="p-2 text-accent/40 hover:text-blue-500 hover:bg-blue-50 rounded-lg transition-all">
+                                    <Link
+                                        href={`/dashboard/categories/${cat.id}/edit`}
+                                        className="p-2 text-accent/40 hover:text-blue-500 hover:bg-blue-50 rounded-lg transition-all"
+                                    >
                                         <Edit2 className="w-4 h-4" />
-                                    </button>
-                                    <button className="p-2 text-accent/40 hover:text-rose-500 hover:bg-rose-50 rounded-lg transition-all">
+                                    </Link>
+                                    <button
+                                        onClick={async () => {
+                                            if (confirm('Are you sure you want to delete this category?')) {
+                                                const { deleteCategoryAction } = (require('./actions') as typeof import('./actions'));
+                                                await deleteCategoryAction(cat.id);
+                                                window.location.reload();
+                                            }
+                                        }}
+                                        className="p-2 text-accent/40 hover:text-rose-500 hover:bg-rose-50 rounded-lg transition-all"
+                                    >
                                         <Trash2 className="w-4 h-4" />
                                     </button>
                                 </div>
@@ -90,4 +105,3 @@ export default function AdminCategoriesPage() {
         </div>
     );
 }
-
