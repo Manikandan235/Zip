@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ChevronRight, Star, Heart, Share2, ShieldCheck, Truck, RotateCcw, Minus, Plus } from "lucide-react";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import ProductCard from "@/components/ui/ProductCard";
+import ProductActions from "@/components/product/ProductActions";
 
 interface ProductPageProps {
     params: Promise<{ id: string }>;
@@ -96,23 +97,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
 
                             <div className="pt-6 border-t border-accent/5 space-y-8">
                                 {/* Quantity and Add to Cart */}
-                                <div className="flex flex-wrap items-center gap-6">
-                                    <div className="flex items-center bg-secondary/30 rounded-2xl border border-accent/5 p-1">
-                                        <button className="p-3 hover:text-primary transition-colors">
-                                            <Minus className="w-4 h-4" />
-                                        </button>
-                                        <span className="px-6 font-bold text-accent">1</span>
-                                        <button className="p-3 hover:text-primary transition-colors">
-                                            <Plus className="w-4 h-4" />
-                                        </button>
-                                    </div>
-                                    <button className="flex-1 min-w-[200px] bg-accent text-background py-5 rounded-2xl font-bold text-sm uppercase tracking-[0.2em] hover:bg-primary transition-all shadow-xl shadow-accent/20 active:scale-[0.98]">
-                                        Add to Cart
-                                    </button>
-                                    <button className="p-5 bg-background border border-accent/10 text-accent rounded-2xl hover:text-rose-500 hover:bg-rose-50 transition-all shadow-sm">
-                                        <Heart className="w-5 h-5" />
-                                    </button>
-                                </div>
+                                <ProductActions product={product} />
 
                                 {/* Features List */}
                                 <div className="grid grid-cols-2 gap-6 pt-6">

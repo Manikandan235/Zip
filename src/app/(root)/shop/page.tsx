@@ -18,26 +18,18 @@ export default async function ShopPage() {
         <main className="pt-32 pb-24 min-h-screen bg-[#fafafa]">
             <div className="container mx-auto px-4 md:px-6">
                 {/* Header */}
-                <div className="relative mb-16 rounded-[3rem] overflow-hidden bg-accent p-12 md:p-20 text-background shadow-2xl shadow-accent/20">
-                    <ScrollReveal direction="up" distance={30}>
-                        <div className="max-w-2xl">
-                            <nav className="flex items-center gap-2 mb-8 text-background/50 text-xs font-bold uppercase tracking-widest">
-                                <Link href="/" className="hover:text-primary transition-colors">Home</Link>
-                                <ChevronRight className="w-3 h-3" />
-                                <span className="text-primary italic">The Shop</span>
-                            </nav>
-                            <h1 className="text-6xl md:text-8xl font-bold tracking-tight mb-8 italic font-display leading-[0.8] animate-in slide-in-from-left duration-700">
-                                Mountain <br />
-                                <span className="text-primary italic">Treasures</span>
-                            </h1>
-                            <p className="text-xl text-background/70 font-medium leading-relaxed max-w-lg">
-                                Discover the full collection of authentic Nilgiri specialties, from medicinal oils to artisan chocolates.
-                            </p>
-                        </div>
+                {/* Breadcrumbs & Title */}
+                <div className="mb-12">
+                    <ScrollReveal direction="down" distance={20}>
+                        <nav className="flex items-center gap-2 mb-4 text-accent/40 text-[10px] font-bold uppercase tracking-[0.2em]">
+                            <Link href="/" className="hover:text-primary transition-colors">Home</Link>
+                            <ChevronRight className="w-3 h-3" />
+                            <span className="text-accent/60">The Shop</span>
+                        </nav>
+                        <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-accent italic font-display">
+                            Nilgiri <span className="text-primary">Treasures</span>
+                        </h1>
                     </ScrollReveal>
-
-                    {/* Decorative Elements */}
-                    <div className="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-primary/10 to-transparent" />
                 </div>
 
                 <div className="flex flex-col lg:flex-row gap-16">

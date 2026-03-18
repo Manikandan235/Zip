@@ -7,21 +7,44 @@ import { motion, AnimatePresence } from "framer-motion";
 import { gsap, useGSAP } from "@/utils/gsap";
 import { ShoppingCart, User, Menu, X, Search, ChevronDown, Heart, Droplets, Coffee, Cookie, Sparkles, Leaf, Home, LayoutGrid } from "lucide-react";
 import type { Category } from "@/db/schema";
+import ScrollReveal from "@/components/ui/ScrollReveal";
 
 import { useSession, signOut } from "@/db/auth-client";
+
+import { useRouter } from "next/navigation";
 
 interface HeaderProps {
     initialCategories: Category[];
 }
 
+import { useStore } from "@/lib/store";
+
 export default function HeaderClient({ initialCategories = [] }: HeaderProps) {
     const { data: session } = useSession();
+    const router = useRouter();
+    const { cart, wishlist } = useStore();
+    const cartCount = cart.reduce((acc, item) => acc + item.quantity, 0);
+    const wishlistCount = wishlist.length;
+
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isCategoryMenuOpen, setIsCategoryMenuOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
     const [categories, setCategories] = useState<Category[]>(initialCategories);
     const headerRef = useRef<HTMLElement>(null);
     const [isProfileOpen, setIsProfileOpen] = useState(false);
+    const [isSearchOpen, setIsSearchOpen] = useState(false);
+    const [searchQuery, setSearchQuery] = useState('');
+    const [isMounted, setIsMounted] = useState(false);
+    
+    useEffect(() => {
+        setIsMounted(true);
+        
+        const handleScroll = () => {
+            setScrolled(window.scrollY > 20);
+        };
+        window.addEventListener('scroll', handleScroll);
+        return () => window.removeEventListener('scroll', handleScroll);
+    }, []);
 
     const handleSignOut = async () => {
         await signOut({
@@ -186,17 +209,34 @@ export default function HeaderClient({ initialCategories = [] }: HeaderProps) {
                     </nav>
 
                     {/* Icons */}
-                    <div className="flex items-center gap-3 md:gap-5">
+                    <div className="flex items-center gap-1 sm:gap-4 md:gap-6">
                         <motion.button
                             whileHover={{ scale: 1.1 }}
                             whileTap={{ scale: 0.9 }}
-                            className="p-2 hover:bg-secondary/20 rounded-full transition-colors hidden sm:block"
+                            onClick={() => setIsSearchOpen(true)}
+                            className="p-2 hover:bg-secondary/20 rounded-full transition-colors flex"
                             aria-label="Search"
                         >
                             <Search className="w-5 h-5" />
                         </motion.button>
-
-                        {/* Profile/Auth */}
+                        
+                        <Link href="/wishlist" className="p-2 hover:bg-secondary/20 rounded-full transition-colors relative hidden sm:block">
+                            <Heart className="w-5 h-5" />
+                            {wishlistCount > 0 && (
+                                <span className="absolute -top-1 -right-1 w-4 h-4 bg-primary text-background text-[9px] font-bold rounded-full flex items-center justify-center border border-background">
+                                    {wishlistCount}
+                                </span>
+                            )}
+                        </Link>
+                        
+                        <Link href="/cart" className="p-2 hover:bg-secondary/20 rounded-full transition-colors relative">
+                            <ShoppingCart className="w-5 h-5" />
+                            {cartCount > 0 && (
+                                <span className="absolute -top-1 -right-1 w-4 h-4 bg-primary text-background text-[9px] font-bold rounded-full flex items-center justify-center border border-background">
+                                    {cartCount}
+                                </span>
+                            )}
+                        </Link>
                         <div className="relative group/profile">
                             <motion.button
                                 whileHover={{ scale: 1.1 }}
@@ -263,27 +303,6 @@ export default function HeaderClient({ initialCategories = [] }: HeaderProps) {
                                 </div>
                             </div>
                         </div>
-
-                        <Link href="/wishlist" className="relative group hidden sm:block" aria-label="Wishlist">
-                            <motion.div
-                                whileHover={{ scale: 1.1 }}
-                                whileTap={{ scale: 0.9 }}
-                                className="p-2 hover:bg-secondary/20 rounded-full transition-colors"
-                            >
-                                <Heart className="w-5 h-5 group-hover:fill-primary group-hover:text-primary transition-colors" />
-                                <span className="absolute top-1 right-1 bg-primary text-background text-[10px] font-bold w-4 h-4 flex items-center justify-center rounded-full border-2 border-background ring-2 ring-primary/20">0</span>
-                            </motion.div>
-                        </Link>
-                        <Link href="/cart" className="relative group" aria-label="Cart">
-                            <motion.div
-                                whileHover={{ scale: 1.1 }}
-                                whileTap={{ scale: 0.9 }}
-                                className="p-2 hover:bg-secondary/20 rounded-full transition-colors hidden sm:block"
-                            >
-                                <ShoppingCart className="w-5 h-5" />
-                                <span className="absolute top-1 right-1 bg-primary text-background text-[10px] font-bold w-4 h-4 flex items-center justify-center rounded-full border-2 border-background ring-2 ring-primary/20">0</span>
-                            </motion.div>
-                        </Link>
 
                         {/* Mobile Hamburger */}
                         <motion.button
@@ -540,6 +559,88 @@ export default function HeaderClient({ initialCategories = [] }: HeaderProps) {
                 )}
             </AnimatePresence>
 
+            {/* Global Search Overlay - True Full Screen */}
+            <AnimatePresence>
+                {isSearchOpen && (
+                    <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        className="fixed inset-0 z-[500] bg-background flex flex-col px-4 md:px-8"
+                    >
+                        {/* Header of Search - Full Window */}
+                        <div className="flex items-center justify-between py-6 md:py-10">
+                            <div className="flex items-center gap-3">
+                                <div className="w-10 h-10 relative">
+                                    <Image src="/images/sagar-logo.png" alt="Logo" fill className="object-contain" />
+                                </div>
+                                <span className="text-xl font-bold tracking-tighter text-accent italic">SEARCH</span>
+                            </div>
+                            <motion.button
+                                whileHover={{ scale: 1.1, rotate: 90 }}
+                                whileTap={{ scale: 0.9 }}
+                                onClick={() => setIsSearchOpen(false)}
+                                className="p-3 hover:bg-secondary/20 rounded-full transition-all text-accent"
+                            >
+                                <X className="w-8 h-8" />
+                            </motion.button>
+                        </div>
+                        
+                        <div className="flex-1 flex flex-col justify-center max-w-5xl mx-auto w-full pb-20">
+                            <ScrollReveal direction="up" distance={20} delay={0.1}>
+                                <form 
+                                    onSubmit={(e) => {
+                                        e.preventDefault();
+                                        if(searchQuery.trim()) {
+                                            router.push(`/shop?q=${encodeURIComponent(searchQuery.trim())}`);
+                                            setIsSearchOpen(false);
+                                        }
+                                    }}
+                                    className="relative flex items-center group mb-10"
+                                >
+                                    <Search className="absolute left-0 w-8 h-8 md:w-12 md:h-12 text-primary group-focus-within:scale-110 transition-transform duration-500" />
+                                    <input
+                                        autoFocus
+                                        type="text"
+                                        placeholder="Start typing..."
+                                        value={searchQuery}
+                                        onChange={(e) => setSearchQuery(e.target.value)}
+                                        className="w-full bg-transparent border-b-4 border-secondary/10 focus:border-primary pl-12 md:pl-20 py-6 md:py-10 text-3xl md:text-7xl font-bold text-accent outline-none placeholder:text-accent/5 transition-all"
+                                    />
+                                </form>
+                                
+                                <div className="space-y-8">
+                                    <div>
+                                        <h3 className="text-xs font-bold text-accent/30 uppercase tracking-[0.3em] mb-6">Popular Collections</h3>
+                                        <div className="flex flex-wrap gap-3 md:gap-4">
+                                            {['Essential Oil', 'Premium Chocolate', 'Ooty Tea', 'Pure Saffron', 'Spices'].map((tag) => (
+                                                <button
+                                                    key={tag}
+                                                    onClick={() => {
+                                                        setSearchQuery(tag);
+                                                        router.push(`/shop?q=${encodeURIComponent(tag)}`);
+                                                        setIsSearchOpen(false);
+                                                    }}
+                                                    className="px-6 py-3 md:px-8 md:py-4 rounded-2xl bg-secondary/5 text-sm md:text-base font-bold text-accent hover:bg-primary hover:text-background transition-all hover:scale-105 active:scale-95"
+                                                >
+                                                    {tag}
+                                                </button>
+                                            ))}
+                                        </div>
+                                    </div>
+                                    
+                                    <div className="pt-10 border-t border-secondary/5">
+                                        <p className="text-sm text-accent/40 font-medium">
+                                            Press <span className="px-2 py-1 bg-secondary/10 rounded-md text-accent font-bold">Enter</span> to search the entire Nilgiri catalog.
+                                        </p>
+                                    </div>
+                                </div>
+                            </ScrollReveal>
+                        </div>
+                    </motion.div>
+                )}
+            </AnimatePresence>
+
             {/* Mobile Bottom Navigation Bar */}
             <nav className="fixed bottom-0 left-0 right-0 z-[190] md:hidden bg-background/80 backdrop-blur-xl border-t border-accent/5 pb-safe block shadow-[0_-5px_20px_-5px_rgba(0,0,0,0.1)]">
                 <div className="flex items-center justify-around h-[60px] px-2">
@@ -548,22 +649,36 @@ export default function HeaderClient({ initialCategories = [] }: HeaderProps) {
                         <span className="text-[10px] font-bold">Home</span>
                     </Link>
                     <button
+                        onClick={() => setIsSearchOpen(true)}
+                        className="flex flex-col items-center justify-center w-full h-full gap-1 text-accent/60 hover:text-primary transition-colors active:scale-95"
+                    >
+                        <Search className="w-5 h-5" />
+                        <span className="text-[10px] font-bold">Search</span>
+                    </button>
+                    <button
                         onClick={() => setIsCategoryMenuOpen(true)}
                         className={`flex flex-col items-center justify-center w-full h-full gap-1 transition-colors active:scale-95 ${isCategoryMenuOpen ? 'text-primary' : 'text-accent/60 hover:text-primary'}`}
                     >
                         <LayoutGrid className="w-5 h-5" />
                         <span className="text-[10px] font-bold">Categories</span>
                     </button>
+                    <Link href="/wishlist" className="flex flex-col items-center justify-center w-full h-full gap-1 text-accent/60 hover:text-primary transition-colors active:scale-95 relative">
+                        <div className="relative">
+                            <Heart className="w-5 h-5" />
+                            {wishlistCount > 0 && (
+                                <span className="absolute -top-1 -right-1.5 w-3.5 h-3.5 bg-primary text-background text-[9px] font-bold rounded-full flex items-center justify-center shadow-sm">{wishlistCount}</span>
+                            )}
+                        </div>
+                        <span className="text-[10px] font-bold">Wishlist</span>
+                    </Link>
                     <Link href="/cart" className="flex flex-col items-center justify-center w-full h-full gap-1 text-accent/60 hover:text-primary transition-colors active:scale-95 relative">
                         <div className="relative">
                             <ShoppingCart className="w-5 h-5" />
-                            <span className="absolute -top-1 -right-1.5 w-3.5 h-3.5 bg-primary text-background text-[9px] font-bold rounded-full flex items-center justify-center shadow-sm">0</span>
+                            {cartCount > 0 && (
+                                <span className="absolute -top-1 -right-1.5 w-3.5 h-3.5 bg-primary text-background text-[9px] font-bold rounded-full flex items-center justify-center shadow-sm">{cartCount}</span>
+                            )}
                         </div>
                         <span className="text-[10px] font-bold">Cart</span>
-                    </Link>
-                    <Link href={session ? "/profile" : "/sign-in"} className="flex flex-col items-center justify-center w-full h-full gap-1 text-accent/60 hover:text-primary transition-colors active:scale-95">
-                        <User className="w-5 h-5" />
-                        <span className="text-[10px] font-bold">{session ? 'Profile' : 'Sign In'}</span>
                     </Link>
                 </div>
             </nav>

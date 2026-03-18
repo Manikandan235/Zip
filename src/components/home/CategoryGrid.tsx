@@ -15,38 +15,37 @@ export default async function CategoryGrid() {
     const { data: categories = [] } = await getCategories();
 
     return (
-        <section className="py-24 bg-[#FDFBF7]">
+        <section className="py-20 bg-[#FDFBF7] overflow-hidden">
             <div className="container mx-auto px-6">
-                <ScrollReveal direction="up" distance={30}>
-                    <div className="text-center mb-16">
-                        <span className="text-[10px] font-bold text-primary uppercase tracking-[0.5em] mb-4 block">Nilgiri Essentials</span>
-                        <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-accent italic">Shop by Category</h2>
+                <ScrollReveal direction="up" distance={20}>
+                    <div className="flex items-end justify-between mb-12">
+                        <div>
+                            <span className="text-[10px] font-bold text-primary uppercase tracking-[0.5em] mb-4 block">Nilgiri Essentials</span>
+                            <h2 className="text-4xl font-bold tracking-tight text-accent italic leading-none">Shop by Category</h2>
+                        </div>
+                        <Link href="/shop" className="text-xs font-bold uppercase tracking-widest text-primary/60 hover:text-primary transition-colors border-b border-primary/20 pb-1 mb-1 hidden sm:block">View All</Link>
                     </div>
                 </ScrollReveal>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div className="flex flex-wrap md:flex-nowrap items-center justify-center gap-3 sm:gap-4 md:gap-6">
                     {categories.map((category, idx) => {
                         const Icon = iconMap[category.slug] || Leaf;
                         return (
-                            <ScrollReveal key={category.id} direction="up" distance={40} delay={0.1 * idx}>
+                            <ScrollReveal key={category.id} direction="up" distance={20} delay={0.05 * idx} className="flex-1 md:flex-none w-[45%] sm:w-auto">
                                 <Link
                                     href={`/category/${category.slug}`}
-                                    className="group relative h-80 rounded-[3rem] overflow-hidden bg-white border border-accent/5 shadow-xl shadow-accent/5 flex flex-col items-center justify-center p-8 transition-all duration-700 hover:-translate-y-2 hover:shadow-2xl hover:shadow-primary/10"
+                                    className="group/card flex flex-col md:flex-row items-center gap-3 md:gap-4 px-4 md:px-6 py-4 md:py-5 rounded-2xl md:rounded-[2rem] bg-white border border-accent/5 shadow-sm hover:shadow-xl hover:shadow-primary/10 transition-all duration-500 hover:-translate-y-1 w-full"
                                 >
-                                    {/* Decorative background */}
-                                    <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
-
-                                    <div className="relative z-10 flex flex-col items-center text-center">
-                                        <div className="w-20 h-20 bg-secondary/30 rounded-[2rem] flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-primary transition-all duration-500">
-                                            <Icon className="w-10 h-10 text-primary group-hover:text-background transition-colors" />
-                                        </div>
-                                        <h3 className="text-2xl font-bold text-accent mb-3 italic tracking-tight">{category.name}</h3>
-                                        <p className="text-accent/50 text-sm font-medium px-4 line-clamp-2">{category.description}</p>
+                                    <div className="w-10 h-10 md:w-12 md:h-12 bg-secondary/20 rounded-xl md:rounded-2xl flex items-center justify-center group-hover/card:bg-primary group-hover/card:scale-110 transition-all duration-500">
+                                        <Icon className="w-5 h-5 md:w-6 md:h-6 text-primary group-hover/card:text-background transition-colors" />
                                     </div>
-
-                                    <div className="absolute bottom-8 right-8 w-12 h-12 bg-accent text-background rounded-full flex items-center justify-center opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500 shadow-lg shadow-accent/20">
-                                        <ChevronRight className="w-6 h-6" />
+                                    <div className="text-center md:text-left">
+                                        <h3 className="text-[11px] md:text-sm font-bold text-accent italic tracking-tight leading-tight group-hover/card:text-primary transition-colors uppercase md:capitalize">{category.name}</h3>
+                                        <span className="hidden md:block text-[9px] text-accent/30 font-bold uppercase tracking-widest mt-0.5">Explore</span>
                                     </div>
+                                    
+                                    {/* Sublte Glow */}
+                                    <div className="absolute inset-0 bg-primary/[0.02] opacity-0 group-hover/card:opacity-100 transition-opacity duration-500 rounded-2xl md:rounded-[2rem]" />
                                 </Link>
                             </ScrollReveal>
                         );

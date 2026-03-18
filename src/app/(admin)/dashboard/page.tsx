@@ -8,25 +8,36 @@ import {
     Clock,
     ShoppingBag,
     Tag,
-    Settings
+    Settings,
+    Layers
 } from 'lucide-react';
 import Link from 'next/link';
+import { db } from "@/db";
+import { products, categories, user } from "@/db/schema";
+import { count, desc } from "drizzle-orm";
 
-const stats = [
-    { name: 'Total Revenue', value: '₹1,45,231.00', change: '+12.5%', trend: 'up', icon: DollarSign, color: 'bg-emerald-50 text-emerald-600' },
-    { name: 'Total Orders', value: '842', change: '+18.2%', trend: 'up', icon: ShoppingCart, color: 'bg-blue-50 text-blue-600' },
-    { name: 'Hill Club Members', value: '2,104', change: '+5.4%', trend: 'up', icon: Users, color: 'bg-orange-50 text-orange-600' },
-    { name: 'Stock Items', value: '156', change: '+12', trend: 'up', icon: Box, color: 'bg-purple-50 text-purple-600' },
-];
+export default async function AdminDashboard() {
+    // Fetch real-time data from DB
+    const [productCountResult] = await db.select({ value: count() }).from(products);
+    const [categoryCountResult] = await db.select({ value: count() }).from(categories);
+    const [userCountResult] = await db.select({ value: count() }).from(user);
 
-const recentOrders = [
-    { id: '#SN-2024-001', customer: 'Rohan Sharma', date: 'Feb 14, 2024', amount: '₹1,250.00', status: 'Delivered' },
-    { id: '#SN-2024-002', customer: 'Priya Patel', date: 'Feb 14, 2024', amount: '₹3,450.00', status: 'Processing' },
-    { id: '#SN-2024-003', customer: 'Arjun Verma', date: 'Feb 13, 2024', amount: '₹890.00', status: 'Shipped' },
-    { id: '#SN-2024-004', customer: 'Ananya Iyer', date: 'Feb 13, 2024', amount: '₹2,100.00', status: 'Delivered' },
-];
+    const latestProducts = await db.select().from(products).orderBy(desc(products.createdAt)).limit(4);
 
-export default function AdminDashboard() {
+    const stats = [
+        { name: 'Total Revenue', value: '₹1,45,231.00', change: '+12.5%', trend: 'up', icon: DollarSign, color: 'bg-emerald-50 text-emerald-600' },
+        { name: 'Categories', value: categoryCountResult.value.toString(), change: '+2', trend: 'up', icon: Layers, color: 'bg-blue-50 text-blue-600' },
+        { name: 'Hill Club Members', value: userCountResult.value.toLocaleString(), change: '+12', trend: 'up', icon: Users, color: 'bg-orange-50 text-orange-600' },
+        { name: 'Stock Items', value: productCountResult.value.toString(), change: '+12', trend: 'up', icon: Box, color: 'bg-purple-50 text-purple-600' },
+    ];
+
+    const recentOrders = [
+        { id: '#SN-2024-001', customer: 'Rohan Sharma', date: 'Feb 14, 2024', amount: '₹1,250.00', status: 'Delivered' },
+        { id: '#SN-2024-002', customer: 'Priya Patel', date: 'Feb 14, 2024', amount: '₹3,450.00', status: 'Processing' },
+        { id: '#SN-2024-003', customer: 'Arjun Verma', date: 'Feb 13, 2024', amount: '₹890.00', status: 'Shipped' },
+        { id: '#SN-2024-004', customer: 'Ananya Iyer', date: 'Feb 13, 2024', amount: '₹2,100.00', status: 'Delivered' },
+    ];
+
     return (
         <div className="space-y-8">
             <div>
@@ -57,7 +68,12 @@ export default function AdminDashboard() {
 
             {/* Quick Navigation */}
             <div>
-                <h2 className="text-xl font-bold text-accent mb-6">Inventory Management</h2>
+                <div className="flex items-center justify-between mb-6">
+                    <h2 className="text-xl font-bold text-accent">Inventory Management</h2>
+                    <Link href="/dashboard/products/new" className="text-xs font-bold bg-primary text-background px-4 py-2 rounded-xl hover:bg-accent transition-all">
+                        + Add Product
+                    </Link>
+                </div>
                 <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
                     {[
                         { name: 'Oils & Extracts', icon: ShoppingBag, href: '/dashboard/products', color: 'bg-primary/10 text-primary' },
@@ -121,34 +137,34 @@ export default function AdminDashboard() {
                 </div>
 
                 {/* Quick Actions / Activity */}
-                <div className="bg-white rounded-3xl border border-secondary/30 shadow-sm p-6">
+                <div className="bg-white rounded-3xl border border-secondary/30 shadow-sm p-6 line-clamp-10">
                     <h2 className="text-xl font-bold text-accent mb-6">Mountain Fresh Updates</h2>
                     <div className="space-y-6">
-                        {[
-                            { time: '2 min ago', activity: 'New order: Nilgiri Eucalyptus Oil x 5', type: 'order' },
-                            { time: '25 min ago', activity: 'Stock low: Traditional Ooty Tea (500g)', type: 'alert' },
-                            { time: '2 hours ago', activity: 'New wholesale inquiry from Bangalore', type: 'user' },
-                            { time: '4 hours ago', activity: 'Payment confirmed for #SN-2024-001', type: 'refund' },
-                        ].map((item, i) => (
-                            <div key={i} className="flex gap-4">
-                                <div className="relative">
-                                    <div className="w-10 h-10 rounded-full bg-secondary/50 flex items-center justify-center">
-                                        <Clock className="w-5 h-5 text-accent/40" />
+                        {latestProducts.length > 0 ? (
+                            latestProducts.map((p, i) => (
+                                <div key={p.id} className="flex gap-4">
+                                    <div className="relative">
+                                        <div className="w-10 h-10 rounded-full bg-secondary/50 flex items-center justify-center">
+                                            <Box className="w-5 h-5 text-accent/40" />
+                                        </div>
+                                        {i !== latestProducts.length - 1 && <div className="absolute top-10 left-5 w-[2px] h-6 bg-secondary/20"></div>}
                                     </div>
-                                    {i !== 3 && <div className="absolute top-10 left-5 w-[2px] h-6 bg-secondary/20"></div>}
+                                    <div className="flex-1">
+                                        <p className="text-sm text-accent font-medium leading-tight">Product Added: {p.name}</p>
+                                        <p className="text-xs text-accent/40 mt-1">₹{p.price}</p>
+                                    </div>
                                 </div>
-                                <div className="flex-1">
-                                    <p className="text-sm text-accent font-medium leading-tight">{item.activity}</p>
-                                    <p className="text-xs text-accent/40 mt-1">{item.time}</p>
-                                </div>
-                            </div>
-                        ))}
+                            ))
+                        ) : (
+                            <div className="text-accent/40 text-sm italic">No recent updates.</div>
+                        )}
                     </div>
-                    <button className="w-full mt-8 py-3 bg-secondary/50 text-accent font-bold rounded-2xl hover:bg-secondary transition-all">
-                        View Full History
-                    </button>
+                    <Link href="/dashboard/products" className="block w-full text-center mt-8 py-3 bg-secondary/50 text-accent font-bold rounded-2xl hover:bg-secondary transition-all">
+                        View All Inventory
+                    </Link>
                 </div>
             </div>
         </div>
     );
 }
+

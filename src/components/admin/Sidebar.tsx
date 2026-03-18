@@ -15,13 +15,17 @@ import {
 } from 'lucide-react';
 import { cn } from '@/utils/cn';
 
+import { signOut } from '@/db/auth-client';
+import { useRouter } from 'next/navigation';
+
 const menuItems = [
     { name: 'Dashboard', icon: LayoutDashboard, href: '/dashboard' },
-    { name: 'Products', icon: ShoppingBag, href: '/products' },
-    { name: 'Categories', icon: Tag, href: '/categories' },
-    { name: 'Orders', icon: ShoppingCart, href: '/orders' },
-    { name: 'Customers', icon: Users, href: '/users' },
-    { name: 'Settings', icon: Settings, href: '/settings' },
+    { name: 'Products', icon: ShoppingBag, href: '/dashboard/products' },
+    { name: 'Categories', icon: Tag, href: '/dashboard/categories' },
+    { name: 'Orders', icon: ShoppingCart, href: '/dashboard/orders' },
+    { name: 'Customers', icon: Users, href: '/dashboard/users' },
+    { name: 'Profile', icon: Users, href: '/profile' }, // Link to main profile page
+    { name: 'Settings', icon: Settings, href: '/dashboard/settings' },
 ];
 
 interface SidebarProps {
@@ -31,6 +35,18 @@ interface SidebarProps {
 
 export default function Sidebar({ isOpen, setIsOpen }: SidebarProps) {
     const pathname = usePathname();
+    const router = useRouter();
+
+    const handleLogout = async () => {
+        await signOut({
+            fetchOptions: {
+                onSuccess: () => {
+                    router.push('/');
+                    router.refresh();
+                }
+            }
+        });
+    };
 
     return (
         <aside className={cn(
@@ -59,26 +75,23 @@ export default function Sidebar({ isOpen, setIsOpen }: SidebarProps) {
 
             <nav className="flex-1 px-4 py-4 space-y-1 overflow-y-auto">
                 {menuItems.map((item) => {
-                    const isActive = pathname === (item.href === '/dashboard' ? '/dashboard' : `/dashboard${item.href}`);
-                    // Note: The hrefs in menuItems might need adjustment depending on the actual routes
-                    // For now keeping them as provided but prepending /dashboard if they don't have it
-                    const href = item.href.startsWith('/dashboard') ? item.href : `/dashboard${item.href}`;
+                    const isActive = pathname === item.href;
 
                     return (
                         <Link
                             key={item.name}
-                            href={href}
+                            href={item.href}
                             onClick={() => setIsOpen(false)}
                             className={cn(
                                 "flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group",
-                                pathname === href
+                                isActive
                                     ? "bg-primary text-background shadow-md shadow-primary/20"
                                     : "text-accent/60 hover:bg-secondary/50 hover:text-accent"
                             )}
                         >
                             <item.icon className={cn(
                                 "w-5 h-5 transition-transform group-hover:scale-110",
-                                pathname === href ? "text-background" : "text-accent/60 group-hover:text-accent"
+                                isActive ? "text-background" : "text-accent/60 group-hover:text-accent"
                             )} />
                             <span className="font-medium">{item.name}</span>
                         </Link>
@@ -87,7 +100,10 @@ export default function Sidebar({ isOpen, setIsOpen }: SidebarProps) {
             </nav>
 
             <div className="p-4 border-t border-secondary/30">
-                <button className="flex items-center gap-3 px-4 py-3 w-full text-accent/60 hover:bg-red-50 hover:text-red-500 rounded-xl transition-all duration-200 group">
+                <button 
+                    onClick={handleLogout}
+                    className="flex items-center gap-3 px-4 py-3 w-full text-accent/60 hover:bg-red-50 hover:text-red-500 rounded-xl transition-all duration-200 group"
+                >
                     <LogOut className="w-5 h-5 transition-transform group-hover:translate-x-1" />
                     <span className="font-medium">Logout</span>
                 </button>

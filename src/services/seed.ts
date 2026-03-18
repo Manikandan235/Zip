@@ -114,41 +114,20 @@ export const seedDatabase = async () =>
                 debugLogs.push({ message: "Failed to list tables", error: e });
             }
 
-            // 0. Try to clear dependent tables (if they exist)
-            const dependentTables = ["order_items", "orders", "cart_items", "carts", "reviews", "account", "session", "user"];
-            for (const table of dependentTables) {
+            // 0. Force clear all auth and business tables
+            const tablesToClear = ["order_items", "orders", "cart_items", "carts", "reviews", "sessions", "accounts", "verifications", "users", "products", "categories"];
+            for (const table of tablesToClear) {
                 try {
-                    await db.execute(sql.raw(`DELETE FROM "${table}"`));
-                } catch (e) {
-                    // ignore
-                }
-            }
-
-            // 1. Clear existing data
-            try {
-                // Try TRUNCATE CASCADE first
-                await db.execute(sql`TRUNCATE TABLE "products" CASCADE`);
-                debugLogs.push("Truncated products");
-            } catch (e: any) {
-                debugLogs.push({ message: "Truncate products failed", error: e, code: e.code });
-                try {
-                    await db.delete(products);
-                    debugLogs.push("Deleted products");
-                } catch (delError: any) {
-                    debugLogs.push({ message: "Delete products failed", error: delError });
-                    throw new Error(`Cleanup failed: ${delError.message}`);
-                }
-            }
-
-            try {
-                await db.execute(sql`TRUNCATE TABLE "categories" CASCADE`);
-                debugLogs.push("Truncated categories");
-            } catch (e: any) {
-                try {
-                    await db.delete(categories);
-                    debugLogs.push("Deleted categories");
-                } catch (delCatError) {
-                    debugLogs.push({ message: "Delete categories failed", error: delCatError });
+                    await db.execute(sql.raw(`TRUNCATE TABLE "${table}" CASCADE`));
+                    debugLogs.push(`Truncated ${table}`);
+                } catch (e: any) {
+                    debugLogs.push({ message: `Truncate ${table} failed, trying delete`, error: e.message });
+                    try {
+                        await db.execute(sql.raw(`DELETE FROM "${table}"`));
+                        debugLogs.push(`Deleted ${table}`);
+                    } catch (delError: any) {
+                        debugLogs.push({ message: `Delete ${table} failed`, error: delError.message });
+                    }
                 }
             }
 

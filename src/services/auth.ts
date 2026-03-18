@@ -60,6 +60,7 @@ export const signUp = async (values: unknown) => {
 
 export const signIn = async (values: unknown) => {
     return safeAction(signInSchema, async (validated: z.infer<typeof signInSchema>) => {
+        console.log(`[Auth Service] Attempting sign-in for: ${validated.email}`);
         const response = await auth.api.signInEmail({
             body: {
                 email: validated.email,
@@ -67,6 +68,7 @@ export const signIn = async (values: unknown) => {
             },
             headers: await headers(),
         });
+        console.log(`[Auth Service] Response: ${!!response}, Token: ${!!response?.token}`);
 
         if (response?.token) {
             const cookieStore = await cookies();
@@ -84,7 +86,7 @@ export const signIn = async (values: unknown) => {
             // Check if user is admin - using a direct DB check as 'user' object might not have role populated depending on auth config
             const [dbUser] = await db.select().from(schema.user).where(eq(schema.user.id, response.user.id));
             if (dbUser?.role === 'admin') {
-                return { ...response, redirectUrl: "/admin/dashboard" };
+                return { ...response, redirectUrl: "/dashboard" };
             }
         }
 

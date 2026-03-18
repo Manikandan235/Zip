@@ -1,4 +1,3 @@
-
 "use server";
 import { auth } from "@/db/auth";
 import { headers } from "next/headers";
@@ -16,15 +15,20 @@ export async function checkAdmin() {
         return false;
     }
 
-    // Double check from DB if needed, or rely on session user if role is included in session
-    // Better Auth might not include custom fields in session user by default without config
-    // So fetch user to be sure
     const [dbUser] = await db.select().from(user).where(eq(user.id, session.user.id));
 
     return dbUser?.role === 'admin';
 }
 
 export async function requireAdmin() {
+    const session = await auth.api.getSession({
+        headers: await headers()
+    });
+
+    if (!session) {
+        redirect("/sign-in?callbackUrl=/dashboard");
+    }
+
     const isAdmin = await checkAdmin();
     if (!isAdmin) {
         redirect("/");

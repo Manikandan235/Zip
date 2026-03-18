@@ -4,10 +4,14 @@ import { useRef, useEffect, useState } from 'react';
 import { gsap, useGSAP } from '@/utils/gsap';
 import Link from 'next/link';
 import Image from 'next/image';
+import { useRouter } from 'next/navigation';
+import { Search } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 export default function Hero() {
     const [mounted, setMounted] = useState(false);
+    const [searchQuery, setSearchQuery] = useState('');
+    const router = useRouter();
 
     useEffect(() => {
         setMounted(true);
@@ -116,6 +120,42 @@ export default function Hero() {
                             Our Story
                         </Link>
                     </div>
+
+                    <motion.div 
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 1, delay: 1 }}
+                        className="w-full max-w-2xl mx-auto mt-8 md:mt-12 px-4"
+                    >
+                        <form 
+                            onSubmit={(e) => {
+                                e.preventDefault();
+                                if(searchQuery.trim()) {
+                                    router.push(`/shop?q=${encodeURIComponent(searchQuery.trim())}`);
+                                }
+                            }}
+                            className="relative flex flex-col md:flex-row items-center w-full md:h-16 rounded-3xl md:rounded-full bg-white/10 backdrop-blur-xl border border-white/20 shadow-2xl overflow-hidden focus-within:border-primary/50 focus-within:bg-white/20 transition-all duration-500"
+                        >
+                            <div className="flex items-center w-full h-14 md:h-full">
+                                <div className="pl-6 pr-4 text-white/50">
+                                    <Search className="w-5 h-5 md:w-6 md:h-6" />
+                                </div>
+                                <input
+                                    type="text"
+                                    placeholder="Search products..."
+                                    value={searchQuery}
+                                    onChange={(e) => setSearchQuery(e.target.value)}
+                                    className="w-full h-full bg-transparent outline-none text-white text-base md:text-lg placeholder:text-white/40 font-medium"
+                                />
+                            </div>
+                            <button 
+                                type="submit"
+                                className="w-full md:w-auto h-12 md:h-full px-8 bg-primary text-background font-bold uppercase tracking-widest text-xs md:text-sm hover:bg-white transition-all duration-500 focus:outline-none"
+                            >
+                                Search
+                            </button>
+                        </form>
+                    </motion.div>
                 </div>
             </div>
         </section>

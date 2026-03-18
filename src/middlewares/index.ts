@@ -1,3 +1,3 @@
 export * from "./safe-action";
 export * from "./api-error-handler";
-export { middleware as authMiddleware } from "./auth-middleware";
+export { proxy as authProxy } from "./auth-middleware";

@@ -53,3 +53,22 @@ h6 {
 .pb-safe {
   padding-bottom: env(safe-area-inset-bottom);
 }
+
+/* Global Interactive Elements */
+button, 
+select, 
+input[type="submit"], 
+input[type="button"],
+input[type="checkbox"],
+input[type="radio"],
+.cursor-pointer {
+  cursor: pointer;
+}
+
+a {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}

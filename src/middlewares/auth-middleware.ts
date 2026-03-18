@@ -1,15 +1,16 @@
-
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { auth } from "@/db/auth";
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
     const { pathname } = request.nextUrl;
 
-    // 1. Route Protection: Checkout requires authentication
-    if (pathname.startsWith("/checkout") || pathname.startsWith("/admin")) {
+    // 1. Route Protection: Checkout and Admin Dashboard require authentication
+    if (pathname.startsWith("/checkout") || pathname.startsWith("/admin") || pathname.startsWith("/dashboard")) {
         const session = await auth.api.getSession({
-            headers: request.headers,
+            headers: {
+                cookie: request.headers.get("cookie") || "",
+            },
         });
 
         if (!session) {
@@ -19,8 +20,10 @@ export async function middleware(request: NextRequest) {
         }
 
         // 2. Admin Route Protection
-        if (pathname.startsWith("/admin")) {
-            if ((session.user as any).role !== 'admin') {
+        if (pathname.startsWith("/admin") || pathname.startsWith("/dashboard")) {
+            const role = (session.user as any).role;
+
+            if (role !== 'admin') {
                 return NextResponse.redirect(new URL("/", request.url));
             }
         }
@@ -33,5 +36,6 @@ export const config = {
     matcher: [
         "/checkout/:path*",
         "/admin/:path*",
+        "/dashboard/:path*",
     ],
 };

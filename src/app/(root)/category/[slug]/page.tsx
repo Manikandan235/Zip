@@ -32,26 +32,25 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
         <main className="pt-32 pb-24 min-h-screen bg-[#fafafa]">
             <div className="container mx-auto px-4 md:px-6">
                 {/* Hero section for category */}
-                <div className="relative mb-12 rounded-[2.5rem] overflow-hidden bg-accent p-10 md:p-16 lg:p-20 text-background shadow-2xl shadow-accent/20">
-                    <ScrollReveal direction="up" distance={30}>
-                        <div className="relative z-10 max-w-2xl">
-                            <nav className="flex items-center gap-2 mb-6 text-background/50 text-xs font-bold uppercase tracking-widest">
-                                <Link href="/" className="hover:text-primary transition-colors">Home</Link>
-                                <ChevronRight className="w-3 h-3" />
-                                <span className="text-primary italic">Category</span>
-                            </nav>
-                            <h1 className="text-5xl md:text-7xl font-bold tracking-tight mb-6 italic font-display leading-[0.9]">
-                                {category.name}
-                            </h1>
-                            <p className="text-lg md:text-xl text-background/70 font-medium leading-relaxed max-w-xl">
-                                {category.description || `Explore our exclusive collection of handpicked ${category.name} sourced directly from the Nilgiri hills.`}
+                {/* Breadcrumbs & Title */}
+                <div className="mb-12">
+                    <ScrollReveal direction="down" distance={20}>
+                        <nav className="flex items-center gap-2 mb-4 text-accent/40 text-[10px] font-bold uppercase tracking-[0.2em]">
+                            <Link href="/" className="hover:text-primary transition-colors">Home</Link>
+                            <ChevronRight className="w-3 h-3" />
+                            <Link href="/shop" className="hover:text-primary transition-colors">Shop</Link>
+                            <ChevronRight className="w-3 h-3" />
+                            <span className="text-accent/60">{category.name}</span>
+                        </nav>
+                        <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-accent italic font-display">
+                            {category.name}
+                        </h1>
+                        {category.description && (
+                            <p className="mt-4 text-accent/50 max-w-2xl font-medium leading-relaxed">
+                                {category.description}
                             </p>
-                        </div>
+                        )}
                     </ScrollReveal>
-
-                    {/* Decorative elements */}
-                    <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-primary/20 to-transparent pointer-events-none" />
-                    <div className="absolute -bottom-20 -right-20 w-80 h-80 bg-primary/10 rounded-full blur-[100px] pointer-events-none" />
                 </div>
 
                 {/* Filter and Content */}

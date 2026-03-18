@@ -1,10 +1,11 @@
-import { authMiddleware } from "./middlewares";
+import { authProxy } from "./middlewares";
 
-export default authMiddleware;
+export default authProxy;
 
 export const config = {
     matcher: [
         "/checkout/:path*",
         "/admin/:path*",
+        "/dashboard/:path*",
     ],
 };

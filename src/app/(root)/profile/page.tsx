@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { User, Package, Heart, Settings, LogOut, ArrowRight, Sparkles, ShoppingBag, Loader2 } from 'lucide-react';
+import { User, Package, Heart, Settings, LogOut, ArrowRight, Sparkles, ShoppingBag, Loader2, LayoutDashboard } from 'lucide-react';
 import { useSession, signOut } from '@/db/auth-client';
 import { useRouter } from 'next/navigation';
 
@@ -120,6 +120,14 @@ export default function ProfilePage() {
 
     const userRole = (session.user as any).role || 'Member';
 
+    const menuItems = [
+        { icon: User, label: 'Profile Overview', active: true },
+        ...(userRole === 'admin' ? [{ icon: LayoutDashboard, label: 'Admin Dashboard', active: false, href: '/dashboard' }] : []),
+        { icon: Package, label: 'Order History', active: false },
+        { icon: Heart, label: 'My Wishlist', active: false },
+        { icon: Settings, label: 'Preferences', active: false },
+    ];
+
     return (
         <div className="min-h-screen bg-background pt-32 pb-20">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -153,23 +161,35 @@ export default function ProfilePage() {
                             </div>
 
                             <nav className="space-y-2">
-                                {[
-                                    { icon: User, label: 'Profile Overview', active: true },
-                                    { icon: Package, label: 'Order History', active: false },
-                                    { icon: Heart, label: 'My Wishlist', active: false },
-                                    { icon: Settings, label: 'Preferences', active: false },
-                                ].map((item) => (
-                                    <button
-                                        key={item.label}
-                                        className={`w-full flex items-center gap-4 px-6 py-4 rounded-2xl transition-all group ${item.active
-                                            ? 'bg-accent text-background font-bold shadow-xl shadow-accent/20 translate-x-1'
-                                            : 'text-accent/60 hover:bg-secondary/20 hover:text-accent'
-                                            }`}
-                                    >
-                                        <item.icon className={`w-5 h-5 ${item.active ? 'text-primary' : 'group-hover:text-primary transition-colors'}`} />
-                                        <span className="text-sm">{item.label}</span>
-                                    </button>
-                                ))}
+                                {menuItems.map((item) => {
+                                    const content = (
+                                        <>
+                                            <item.icon className={`w-5 h-5 ${item.active ? 'text-primary' : 'group-hover:text-primary transition-colors'}`} />
+                                            <span className="text-sm">{item.label}</span>
+                                        </>
+                                    );
+                                    const className = `w-full flex items-center gap-4 px-6 py-4 rounded-2xl transition-all group ${item.active
+                                        ? 'bg-accent text-background font-bold shadow-xl shadow-accent/20 translate-x-1'
+                                        : 'text-accent/60 hover:bg-secondary/20 hover:text-accent'
+                                        }`;
+
+                                    if (item.href) {
+                                        return (
+                                            <Link key={item.label} href={item.href} className={className}>
+                                                {content}
+                                            </Link>
+                                        );
+                                    }
+
+                                    return (
+                                        <button
+                                            key={item.label}
+                                            className={className}
+                                        >
+                                            {content}
+                                        </button>
+                                    );
+                                })}
 
                                 <div className="pt-6 mt-6 border-t border-accent/5">
                                     <button

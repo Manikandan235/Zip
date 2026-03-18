@@ -5,33 +5,31 @@ import Link from 'next/link';
 import AuthForm from '@/components/auth/AuthForm';
 import SocialProviders from '@/components/auth/SocialProviders';
 import { useGSAP, gsap } from '@/utils/gsap';
-import { signIn } from '@/services/auth';
-import { useRouter } from 'next/navigation';
+import { signIn } from '@/db/auth-client';
+import { useRouter, useSearchParams } from 'next/navigation';
 
 export default function SignInPage() {
     const containerRef = useRef<HTMLDivElement>(null);
     const router = useRouter();
+    const searchParams = useSearchParams();
+    const callbackUrl = searchParams.get('callbackUrl');
     const [error, setError] = React.useState<string>();
 
     const handleSignIn = async (data: any) => {
         setError(undefined);
 
         try {
-            const formData = {
+            const response = await signIn.email({
                 email: data.email,
                 password: data.password,
-            };
-
-            const response = await signIn(formData);
+                callbackURL: callbackUrl || '/dashboard',
+            });
 
             if (response?.error) {
-                setError(response.error);
+                setError(response.error.message || "Sign in failed");
                 console.error('Sign in failed:', response.error);
-            } else if (response?.data) {
-                const target = response.data.redirectUrl || '/';
-                router.push(target);
-                router.refresh();
             }
+            // Better Auth client handles redirection automatically if callbackURL is provided
         } catch (err) {
             setError("An unexpected error occurred.");
             console.error(err);

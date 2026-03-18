@@ -5,7 +5,7 @@ import Link from 'next/link';
 import AuthForm from '@/components/auth/AuthForm';
 import SocialProviders from '@/components/auth/SocialProviders';
 import { useGSAP, gsap } from '@/utils/gsap';
-import { signUp } from '@/services/auth';
+import { signUp } from '@/db/auth-client';
 import { useRouter } from 'next/navigation';
 
 export default function SignUpPage() {
@@ -16,27 +16,19 @@ export default function SignUpPage() {
     const handleSignUp = async (data: any) => {
         setError(undefined);
 
-        try {
-            const formData = {
-                email: data.email,
-                password: data.password,
-                name: data.name,
-            };
+        const { data: signUpData, error: signUpError } = await signUp.email({
+            email: data.email,
+            password: data.password,
+            name: data.name,
+            callbackURL: "/profile",
+        });
 
-            const response = await signUp(formData);
-
-            if (response?.error) {
-                setError(response.error);
-                console.error('Sign up failed:', response.error);
-            } else if (response?.data) {
-                // Success - redirect is usually handled by Better Auth or router
-                // Since we're using a server action that calls auth.api, session is set via cookies automatically
-                router.push('/');
-                router.refresh();
-            }
-        } catch (err) {
-            setError("An unexpected error occurred.");
-            console.error(err);
+        if (signUpError) {
+            setError(signUpError.message || "Sign up failed.");
+            console.error('Sign up failed:', signUpError);
+        } else {
+            router.push('/profile');
+            router.refresh();
         }
     };
 

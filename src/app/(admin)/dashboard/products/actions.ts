@@ -1,5 +1,7 @@
 'use server'
 
+import fs from 'fs';
+import path from 'path';
 import { z } from "zod";
 import { safeAction } from "@/middlewares";
 import { createProduct, getProductById } from "@/services/products";
@@ -40,4 +42,29 @@ export const deleteProductAction = async (id: string) => {
     await db.delete(products).where(eq(products.id, id));
     revalidatePath('/dashboard/products');
     return { success: true };
+};
+
+export const uploadImageAction = async (formData: FormData) => {
+    const file = formData.get('file');
+    if (!file || typeof file === 'string') return { error: "No file found" };
+
+    try {
+        const arrayBuffer = await file.arrayBuffer();
+        const buffer = Buffer.from(arrayBuffer);
+
+        const uploadsDir = path.join(process.cwd(), 'public', 'uploads');
+        if (!fs.existsSync(uploadsDir)) {
+            fs.mkdirSync(uploadsDir, { recursive: true });
+        }
+
+        const ext = path.extname(file.name) || '.jpg';
+        const uniqueName = Date.now() + '-' + Math.round(Math.random() * 1e9) + ext;
+        const filePath = path.join(uploadsDir, uniqueName);
+
+        fs.writeFileSync(filePath, buffer);
+
+        return { path: `/uploads/${uniqueName}` };
+    } catch (e) {
+        return { error: "Failed to upload file" };
+    }
 };

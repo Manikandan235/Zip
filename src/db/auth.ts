@@ -19,7 +19,7 @@ export const auth = betterAuth({
                 type: 'string',
                 required: false,
                 defaultValue: 'user',
-                input: false, // Don't allow users to set their role during signup
+                input: false,
             },
         },
     },
@@ -28,17 +28,18 @@ export const auth = betterAuth({
         autoSignIn: true,
     },
     socialProviders: {
-        google: {
-            clientId: process.env.GOOGLE_CLIENT_ID || "",
-            clientSecret: process.env.GOOGLE_CLIENT_SECRET || "",
-        },
-        apple: {
-            clientId: process.env.APPLE_CLIENT_ID || "",
-            teamId: process.env.APPLE_TEAM_ID || "",
-            keyId: process.env.APPLE_KEY_ID || "",
-            privateKey: process.env.APPLE_PRIVATE_KEY || "",
-            redirectURI: process.env.APPLE_REDIRECT_URI || "",
-        },
+        ...(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET ? {
+            google: {
+                clientId: process.env.GOOGLE_CLIENT_ID,
+                clientSecret: process.env.GOOGLE_CLIENT_SECRET,
+            }
+        } : {}),
+        ...(process.env.APPLE_CLIENT_ID ? {
+            apple: {
+                clientId: process.env.APPLE_CLIENT_ID,
+                redirectURI: process.env.APPLE_REDIRECT_URI || "",
+            }
+        } : {}),
     },
 });
 

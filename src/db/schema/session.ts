@@ -5,6 +5,7 @@ export const session = pgTable("sessions", {
     id: text("id").primaryKey(),
     userId: text("user_id").notNull().references(() => user.id),
     token: text("token").notNull().unique(),
+    role: text("role"),
     ipAddress: text("ip_address"),
     userAgent: text("user_agent"),
     expiresAt: timestamp("expires_at").notNull(),

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import { Upload, ChevronRight, Save, X, Loader2 } from 'lucide-react';
 import Image from 'next/image';
@@ -15,11 +15,25 @@ interface ProductFormProps {
 
 export default function ProductForm({ initialData, categories }: ProductFormProps) {
     const router = useRouter();
+    const fileInputRef = useRef<HTMLInputElement>(null);
     const [loading, setLoading] = useState(false);
     const [imagePreview, setImagePreview] = useState(initialData?.image || null);
+    const [selectedFile, setSelectedFile] = useState<File | null>(null);
 
     const [error, setError] = useState<string | null>(null);
-    const { upsertProductAction } = (require('@/app/(admin)/dashboard/products/actions') as typeof import('@/app/(admin)/dashboard/products/actions'));
+    const { upsertProductAction, uploadImageAction } = (require('@/app/(admin)/dashboard/products/actions') as typeof import('@/app/(admin)/dashboard/products/actions'));
+
+    const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const file = e.target.files?.[0];
+        if (file) {
+            setSelectedFile(file);
+            const reader = new FileReader();
+            reader.onloadend = () => {
+                setImagePreview(reader.result as string);
+            };
+            reader.readAsDataURL(file);
+        }
+    };
 
     async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
         e.preventDefault();
@@ -27,12 +41,32 @@ export default function ProductForm({ initialData, categories }: ProductFormProp
         setError(null);
 
         const formData = new FormData(e.currentTarget);
+        
+        let imageUrl = imagePreview || '';
+        
+        if (selectedFile) {
+            const formDataImage = new FormData();
+            formDataImage.append('file', selectedFile);
+            
+            const uploadResult = await uploadImageAction(formDataImage);
+            
+            if (uploadResult?.error) {
+                setError(uploadResult.error);
+                setLoading(false);
+                return;
+            }
+            
+            if (uploadResult?.path) {
+                imageUrl = uploadResult.path;
+            }
+        }
+
         const data = {
             id: initialData?.id,
             name: formData.get('name') as string,
             description: formData.get('description') as string,
             price: formData.get('price') as string,
-            image: imagePreview || '',
+            image: imageUrl,
             categoryId: (formData.get('categoryId') as string) || null,
             featured: formData.get('featured') === 'on',
             stock: parseInt(formData.get('stock') as string, 10) || 0,
@@ -48,6 +82,7 @@ export default function ProductForm({ initialData, categories }: ProductFormProp
             router.refresh();
         }
     }
+
 
     return (
         <form onSubmit={handleSubmit} className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
@@ -121,14 +156,29 @@ export default function ProductForm({ initialData, categories }: ProductFormProp
                 <div className="space-y-6">
                     <div className="bg-white p-8 rounded-3xl border border-secondary/30 shadow-sm space-y-6">
                         <h2 className="text-xl font-bold text-accent">Media</h2>
+
+                        {error && (
+                            <div className="bg-rose-50 text-rose-500 p-4 rounded-2xl text-sm font-medium border border-rose-100 italic">
+                                {error}
+                            </div>
+                        )}
+
                         <div className="space-y-4">
-                            <div className="relative aspect-square rounded-2xl bg-secondary/10 border-2 border-dashed border-secondary/30 flex flex-col items-center justify-center overflow-hidden hover:bg-secondary/20 transition-all cursor-pointer group">
+                            <div
+                                onClick={() => fileInputRef.current?.click()}
+                                className="relative aspect-square rounded-2xl bg-secondary/10 border-2 border-dashed border-secondary/30 flex flex-col items-center justify-center overflow-hidden hover:bg-secondary/20 transition-all cursor-pointer group"
+                            >
                                 {imagePreview ? (
                                     <>
                                         <Image src={imagePreview} alt="Preview" fill className="object-cover" />
                                         <button
                                             type="button"
-                                            onClick={() => setImagePreview(null)}
+                                            onClick={(e) => {
+                                                e.stopPropagation();
+                                                setImagePreview(null);
+                                                setSelectedFile(null);
+                                                if (fileInputRef.current) fileInputRef.current.value = '';
+                                            }}
                                             className="absolute top-2 right-2 p-1.5 bg-background text-accent rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-opacity"
                                         >
                                             <X className="w-4 h-4" />
@@ -141,6 +191,13 @@ export default function ProductForm({ initialData, categories }: ProductFormProp
                                     </div>
                                 )}
                                 <input
+                                    ref={fileInputRef}
+                                    type="file"
+                                    accept="image/*"
+                                    onChange={handleImageChange}
+                                    className="hidden"
+                                />
+                                <input
                                     name="image"
                                     type="hidden"
                                     value={imagePreview || ''}
@@ -148,6 +205,7 @@ export default function ProductForm({ initialData, categories }: ProductFormProp
                             </div>
                         </div>
                     </div>
+
 
                     <div className="bg-white p-8 rounded-3xl border border-secondary/30 shadow-sm space-y-6">
                         <h2 className="text-xl font-bold text-accent">Organization</h2>

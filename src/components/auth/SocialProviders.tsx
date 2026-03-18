@@ -16,7 +16,7 @@ export default function SocialProviders() {
         try {
             await signIn.social({
                 provider,
-                callbackURL: '/',
+                callbackURL: '/profile',
             });
         } catch (error) {
             console.error(`${provider} login failed:`, error);
