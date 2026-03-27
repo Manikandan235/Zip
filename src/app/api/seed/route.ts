@@ -3,6 +3,8 @@ import { db } from '@/db';
 import { products } from '@/db/schema/product';
 import { categories } from '@/db/schema/category';
 
+export const dynamic = "force-dynamic";
+
 export async function GET() {
     try {
         // Clear existing products to ensure "only" local images
@@ -41,12 +43,39 @@ export async function GET() {
                 categoryId: essentialOilCat?.id
             },
             {
-                name: "Nilgiri Herbal Blend",
-                description: "A special collection of essential oils from the heart of the Blue Mountains.",
-                price: "22.00",
-                image: "/images/product.jpeg", 
-                stock: 25,
-                featured: false,
+                name: "Eucalyptus Oil Gold",
+                description: "Pure gold-grade Nilgiri Eucalyptus oil, known for its powerful medicinal properties and refreshing aroma.",
+                price: "12.50",
+                image: "/images/essensial-oil/eucalyptus-oil.jpg",
+                stock: 85,
+                featured: true,
+                categoryId: essentialOilCat?.id
+            },
+            {
+                name: "Citronella Fresh",
+                description: "Pure Citronella oil extracted from fresh mountain grass. Excellent natural repellent and refreshing scent.",
+                price: "10.00",
+                image: "/images/essensial-oil/citronella-oil.jpg",
+                stock: 40,
+                featured: true,
+                categoryId: essentialOilCat?.id
+            },
+            {
+                name: "Wintergreen Relief",
+                description: "Nilgiri Wintergreen oil, traditionally used for muscle and joint comfort. Deeply penetrating and cooling.",
+                price: "15.75",
+                image: "/images/essensial-oil/wintergreen-oil.jpg",
+                stock: 55,
+                featured: true,
+                categoryId: essentialOilCat?.id
+            },
+            {
+                name: "Lemongrass Zen",
+                description: "Zen-quality Lemongrass oil, perfect for balancing the mind and refreshing your living space.",
+                price: "11.20",
+                image: "/images/essensial-oil/lemongrass-oil.jpg",
+                stock: 70,
+                featured: true,
                 categoryId: essentialOilCat?.id
             }
         ]);

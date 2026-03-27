@@ -29,7 +29,7 @@ export default function AdminCategoriesPage() {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
                     <h1 className="text-3xl font-bold text-accent">Categories</h1>
-                    <p className="text-accent/50">Organize your products into logical groups.</p>
+                    <p className="text-accent/80">Organize your products into logical groups.</p>
                 </div>
                 <Link
                     href="/dashboard/categories/new"
@@ -43,7 +43,7 @@ export default function AdminCategoriesPage() {
             {/* Filter/Search Bar */}
             <div className="bg-white p-4 rounded-2xl border border-secondary/30 flex items-center gap-4">
                 <div className="flex-1 flex items-center gap-3 bg-secondary/10 px-4 py-2 rounded-xl border border-secondary/20">
-                    <Search className="w-4 h-4 text-accent/40" />
+                    <Search className="w-4 h-4 text-accent/70" />
                     <input
                         type="text"
                         placeholder="Search categories..."
@@ -68,7 +68,7 @@ export default function AdminCategoriesPage() {
                                 <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                                     <Link
                                         href={`/dashboard/categories/${cat.id}/edit`}
-                                        className="p-2 text-accent/40 hover:text-blue-500 hover:bg-blue-50 rounded-lg transition-all"
+                                        className="p-2 text-accent/70 hover:text-blue-500 hover:bg-blue-50 rounded-lg transition-all"
                                     >
                                         <Edit2 className="w-4 h-4" />
                                     </Link>
@@ -80,7 +80,7 @@ export default function AdminCategoriesPage() {
                                                 window.location.reload();
                                             }
                                         }}
-                                        className="p-2 text-accent/40 hover:text-rose-500 hover:bg-rose-50 rounded-lg transition-all"
+                                        className="p-2 text-accent/70 hover:text-rose-500 hover:bg-rose-50 rounded-lg transition-all"
                                     >
                                         <Trash2 className="w-4 h-4" />
                                     </button>
@@ -88,17 +88,17 @@ export default function AdminCategoriesPage() {
                             </div>
                             <div>
                                 <h3 className="font-bold text-accent text-lg">{cat.name}</h3>
-                                <p className="text-sm text-accent/50 line-clamp-2 mt-1">{cat.description || 'No description provided.'}</p>
+                                <p className="text-sm text-accent/80 line-clamp-2 mt-1">{cat.description || 'No description provided.'}</p>
                                 <div className="mt-4 flex items-center justify-between">
                                     <span className="text-xs font-bold text-primary px-2 py-1 bg-primary/10 rounded-md uppercase tracking-wider">{cat.slug}</span>
-                                    <span className="text-xs text-accent/30 font-medium italic">Active</span>
+                                    <span className="text-xs text-accent/70 font-medium">Active</span>
                                 </div>
                             </div>
                         </div>
                     ))
                 ) : (
                     <div className="col-span-full py-20 text-center border-2 border-dashed border-secondary/20 rounded-[2rem]">
-                        <p className="text-accent/40 font-bold uppercase tracking-widest">No categories found.</p>
+                        <p className="text-accent/70 font-bold uppercase tracking-widest">No categories found.</p>
                     </div>
                 )}
             </div>

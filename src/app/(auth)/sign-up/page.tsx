@@ -42,8 +42,8 @@ export default function SignUpPage() {
     return (
         <div ref={containerRef} className="space-y-10 opacity-0 relative">
             <div className="space-y-3">
-                <h1 className="text-5xl font-bold text-accent tracking-tighter brand-text italic">Create Account</h1>
-                <p className="text-accent/60 text-lg font-medium">Join our community and elevate your lifestyle.</p>
+                <h1 className="text-5xl font-bold text-accent tracking-tighter brand-text">Create Account</h1>
+                <p className="text-accent text-lg font-medium">Join our community and elevate your lifestyle.</p>
             </div>
 
             <AuthForm type="sign-up" onSubmit={handleSignUp} error={error} />
@@ -53,13 +53,13 @@ export default function SignUpPage() {
                     <div className="w-full border-t border-secondary/30"></div>
                 </div>
                 <div className="relative flex justify-center text-[10px] uppercase font-bold tracking-[0.2em]">
-                    <span className="bg-background px-4 text-accent/40 text-center">Or register with</span>
+                    <span className="bg-background px-4 text-accent text-center">Or register with</span>
                 </div>
             </div>
 
             <SocialProviders />
 
-            <p className="text-center text-sm text-accent/60">
+            <p className="text-center text-sm text-accent">
                 Already have an account?{' '}
                 <Link href="/sign-in" className="text-primary font-bold hover:underline underline-offset-4 transition-all">
                     Sign in to account

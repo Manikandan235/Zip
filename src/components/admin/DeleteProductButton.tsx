@@ -11,7 +11,7 @@ export default function DeleteProductButton({ id }: { id: string }) {
                     await deleteProductAction(id);
                 }
             }}
-            className="p-2 text-accent/40 hover:text-rose-500 hover:bg-rose-50 rounded-lg transition-all"
+            className="p-2 text-accent/70 hover:text-rose-500 hover:bg-rose-50 rounded-lg transition-all"
             title="Delete"
         >
             <Trash2 className="w-4 h-4" />

@@ -30,20 +30,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
     return (
         <main className="pt-32 pb-24 bg-[#fafafa]">
             <div className="container mx-auto px-4 md:px-6">
-                {/* Breadcrumbs */}
-                <nav className="flex items-center gap-2 mb-12 text-accent/40 text-xs font-bold uppercase tracking-widest px-4">
-                    <Link href="/" className="hover:text-primary transition-colors">Home</Link>
-                    <ChevronRight className="w-3 h-3" />
-                    <Link href="/shop" className="hover:text-primary transition-colors">Shop</Link>
-                    {category && (
-                        <>
-                            <ChevronRight className="w-3 h-3" />
-                            <Link href={`/category/${category.slug}`} className="hover:text-primary transition-colors">{category.name}</Link>
-                        </>
-                    )}
-                    <ChevronRight className="w-3 h-3" />
-                    <span className="text-primary italic">{product.name}</span>
-                </nav>
+
 
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
                     {/* Left: Product Image */}
@@ -79,19 +66,19 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                                             <Star key={i} className="w-4 h-4 fill-current" />
                                         ))}
                                     </div>
-                                    <span className="text-xs font-bold text-accent/30 uppercase tracking-widest">(4.9 • 24 Reviews)</span>
+                                    <span className="text-xs font-bold text-accent/60 uppercase tracking-widest">(4.9 • 24 Reviews)</span>
                                 </div>
-                                <h1 className="text-4xl md:text-6xl font-bold text-accent tracking-tighter italic leading-tight">
+                                <h1 className="text-4xl md:text-6xl font-bold text-accent tracking-tighter leading-tight">
                                     {product.name}
                                 </h1>
                                 <div className="flex items-baseline gap-4">
-                                    <span className="text-3xl font-bold text-primary italic">₹{product.price}</span>
+                                    <span className="text-3xl font-bold text-primary">₹{product.price}</span>
                                     {/* Mock original price */}
-                                    <span className="text-xl text-accent/20 line-through font-medium italic">₹{(Number(product.price) * 1.2).toFixed(2)}</span>
+                                    <span className="text-xl text-accent/50 line-through font-medium">₹{(Number(product.price) * 1.2).toFixed(2)}</span>
                                 </div>
                             </div>
 
-                            <p className="text-lg text-accent/60 leading-relaxed font-medium">
+                            <p className="text-lg text-accent/90 leading-relaxed font-medium">
                                 {product.description}
                             </p>
 
@@ -136,7 +123,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                     <div className="flex items-center justify-between mb-12">
                         <div>
                             <span className="text-[10px] font-bold text-primary uppercase tracking-[0.4em] mb-2 block">Premium Curation</span>
-                            <h2 className="text-4xl font-bold text-accent tracking-tighter italic">Related Treasures</h2>
+                            <h2 className="text-4xl font-bold text-accent tracking-tighter">Related Treasures</h2>
                         </div>
                         <Link href="/shop" className="text-xs font-bold uppercase tracking-widest text-accent hover:text-primary transition-colors border-b-2 border-primary/20 pb-1">View Collection</Link>
                     </div>

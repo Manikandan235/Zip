@@ -56,9 +56,9 @@ export default function AuthForm({ type, onSubmit, error }: AuthFormProps) {
 
                 {type === 'sign-up' && (
                     <div className="space-y-2 auth-input-item opacity-0">
-                        <label className="text-[10px] uppercase font-bold tracking-[0.2em] text-accent/40 px-1">Full Name</label>
+                        <label className="text-[10px] uppercase font-bold tracking-[0.2em] text-accent px-1">Full Name</label>
                         <div className="relative group">
-                            <div className="absolute inset-y-0 left-0 pl-5 flex items-center pointer-events-none text-accent/30 group-focus-within:text-primary transition-colors duration-300">
+                            <div className="absolute inset-y-0 left-0 pl-5 flex items-center pointer-events-none text-accent group-focus-within:text-primary transition-colors duration-300">
                                 <User className="w-5 h-5" />
                             </div>
                             <input
@@ -66,7 +66,7 @@ export default function AuthForm({ type, onSubmit, error }: AuthFormProps) {
                                 placeholder="John Doe"
                                 value={formData.name}
                                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                                className="w-full pl-14 pr-6 py-4.5 bg-secondary/10 border border-secondary/20 rounded-2xl focus:outline-none focus:ring-0 focus:border-primary/40 transition-all text-accent placeholder:text-accent/20 font-medium"
+                                className="w-full pl-14 pr-6 py-4.5 bg-secondary/10 border border-secondary/20 rounded-2xl focus:outline-none focus:ring-0 focus:border-primary/40 transition-all text-accent placeholder:text-accent/70 font-medium"
                                 required
                             />
                             <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-primary transition-all duration-500 group-focus-within:w-[80%]" />
@@ -75,9 +75,9 @@ export default function AuthForm({ type, onSubmit, error }: AuthFormProps) {
                 )}
 
                 <div className="space-y-2 auth-input-item opacity-0">
-                    <label className="text-[10px] uppercase font-bold tracking-[0.2em] text-accent/40 px-1">Email Address</label>
+                    <label className="text-[10px] uppercase font-bold tracking-[0.2em] text-accent px-1">Email Address</label>
                     <div className="relative group">
-                        <div className="absolute inset-y-0 left-0 pl-5 flex items-center pointer-events-none text-accent/30 group-focus-within:text-primary transition-colors duration-300">
+                        <div className="absolute inset-y-0 left-0 pl-5 flex items-center pointer-events-none text-accent group-focus-within:text-primary transition-colors duration-300">
                             <Mail className="w-5 h-5" />
                         </div>
                         <input
@@ -85,7 +85,7 @@ export default function AuthForm({ type, onSubmit, error }: AuthFormProps) {
                             placeholder="john@example.com"
                             value={formData.email}
                             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                            className="w-full pl-14 pr-6 py-4.5 bg-secondary/10 border border-secondary/20 rounded-2xl focus:outline-none focus:ring-0 focus:border-primary/40 transition-all text-accent placeholder:text-accent/20 font-medium"
+                            className="w-full pl-14 pr-6 py-4.5 bg-secondary/10 border border-secondary/20 rounded-2xl focus:outline-none focus:ring-0 focus:border-primary/40 transition-all text-accent placeholder:text-accent/70 font-medium"
                             required
                         />
                         <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-primary transition-all duration-500 group-focus-within:w-[80%]" />
@@ -94,13 +94,13 @@ export default function AuthForm({ type, onSubmit, error }: AuthFormProps) {
 
                 <div className="space-y-2 auth-input-item opacity-0">
                     <div className="flex items-center justify-between px-1">
-                        <label className="text-[10px] uppercase font-bold tracking-[0.2em] text-accent/40">Password</label>
+                        <label className="text-[10px] uppercase font-bold tracking-[0.2em] text-accent">Password</label>
                         {type === 'sign-in' && (
                             <button type="button" className="text-[10px] uppercase font-bold tracking-[0.2em] text-primary hover:text-accent transition-colors">Forgot?</button>
                         )}
                     </div>
                     <div className="relative group">
-                        <div className="absolute inset-y-0 left-0 pl-5 flex items-center pointer-events-none text-accent/30 group-focus-within:text-primary transition-colors duration-300">
+                        <div className="absolute inset-y-0 left-0 pl-5 flex items-center pointer-events-none text-accent group-focus-within:text-primary transition-colors duration-300">
                             <Lock className="w-5 h-5" />
                         </div>
                         <input
@@ -108,7 +108,7 @@ export default function AuthForm({ type, onSubmit, error }: AuthFormProps) {
                             placeholder="••••••••"
                             value={formData.password}
                             onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                            className="w-full pl-14 pr-6 py-4.5 bg-secondary/10 border border-secondary/20 rounded-2xl focus:outline-none focus:ring-0 focus:border-primary/40 transition-all text-accent placeholder:text-accent/20 font-medium"
+                            className="w-full pl-14 pr-6 py-4.5 bg-secondary/10 border border-secondary/20 rounded-2xl focus:outline-none focus:ring-0 focus:border-primary/40 transition-all text-accent placeholder:text-accent/70 font-medium"
                             required
                         />
                         <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-primary transition-all duration-500 group-focus-within:w-[80%]" />

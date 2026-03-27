@@ -28,13 +28,13 @@ export default function SocialProviders() {
             name: 'Google',
             id: 'google' as const,
             icon: Chrome,
-            color: 'hover:text-[#4285F4] hover:bg-[#4285F4]/5 text-accent/60'
+            color: 'hover:text-[#4285F4] hover:bg-[#4285F4]/5 text-accent/80'
         },
         {
             name: 'Apple',
             id: 'apple' as const,
             icon: AppleIcon,
-            color: 'hover:text-black hover:bg-black/5 text-accent/60'
+            color: 'hover:text-black hover:bg-black/5 text-accent/80'
         },
     ];
 
@@ -52,7 +52,7 @@ export default function SocialProviders() {
                     className={`flex items-center justify-center gap-3 p-4 bg-background/40 backdrop-blur-md border border-secondary/20 rounded-2xl transition-all duration-300 group shadow-sm hover:shadow-xl hover:shadow-accent/5 ${provider.color}`}
                 >
                     <provider.icon className="w-5 h-5 transition-colors" />
-                    <span className="text-sm font-bold text-accent/80 group-hover:text-inherit">{provider.name}</span>
+                    <span className="text-sm font-bold text-accent group-hover:text-inherit">{provider.name}</span>
                 </motion.button>
             ))}
         </div>

@@ -113,9 +113,9 @@ export default function HeaderClient({ initialCategories = [] }: HeaderProps) {
                         <motion.div
                             whileHover={{ scale: 1.02 }}
                             whileTap={{ scale: 0.98 }}
-                            className="flex items-center gap-3"
+                            className="flex items-center gap-2 md:gap-3"
                         >
-                            <div className="relative w-10 h-10 md:w-12 md:h-12">
+                            <div className="relative w-8 h-8 md:w-12 md:h-12">
                                 <Image
                                     src="/images/sagar-logo.png"
                                     alt="Sagar Logo"
@@ -125,10 +125,10 @@ export default function HeaderClient({ initialCategories = [] }: HeaderProps) {
                                 />
                             </div>
                             <div className="flex flex-col">
-                                <span className="text-base md:text-lg font-bold tracking-tighter text-accent leading-none">
-                                    SAGAR <span className="text-primary italic">NILGIRI</span>
+                                <span className="text-sm md:text-lg font-bold tracking-tighter text-accent leading-none">
+                                    SAGAR NILGIRI
                                 </span>
-                                <span className="text-[9px] md:text-[10px] font-bold uppercase tracking-[0.2em] text-accent/40 leading-none mt-1">
+                                <span className="text-[8px] md:text-[10px] font-bold uppercase tracking-[0.2em] text-accent leading-none mt-1">
                                     Products
                                 </span>
                             </div>
@@ -180,7 +180,7 @@ export default function HeaderClient({ initialCategories = [] }: HeaderProps) {
 
                                                         <div className="relative z-10 flex flex-col">
                                                             <span className="text-sm font-bold text-accent group-hover/item:text-primary transition-colors tracking-tight">{cat.name}</span>
-                                                            <span className="text-[10px] text-accent/40 font-medium tracking-wide uppercase truncate max-w-[180px]">{cat.description}</span>
+                                                            <span className="text-[10px] text-accent font-medium tracking-wide uppercase truncate max-w-[180px]">{cat.description}</span>
                                                         </div>
 
                                                         <div className="ml-auto relative z-10 opacity-0 group-hover/item:opacity-100 transform translate-x-2 group-hover/item:translate-x-0 transition-all duration-500">
@@ -191,14 +191,14 @@ export default function HeaderClient({ initialCategories = [] }: HeaderProps) {
                                             })
                                         ) : (
                                             <div className="p-8 text-center">
-                                                <p className="text-xs text-accent/30 font-bold uppercase tracking-widest">No categories found</p>
+                                                <p className="text-xs text-accent/70 font-bold uppercase tracking-widest">No categories found</p>
                                             </div>
                                         )}
                                     </div>
 
                                     {/* Footer of dropdown */}
                                     <div className="mt-4 pt-4 border-t border-accent/5 px-2 flex items-center justify-between">
-                                        <span className="text-[9px] font-bold text-accent/30 uppercase tracking-[0.2em]">Curated Selection</span>
+                                        <span className="text-[9px] font-bold text-accent uppercase tracking-[0.2em]">Curated Selection</span>
                                         <Link href="/shop" className="text-[10px] font-bold text-primary hover:underline uppercase tracking-widest flex items-center gap-1">
                                             Shop All <ChevronDown className="w-3 h-3 -rotate-90" />
                                         </Link>
@@ -214,13 +214,13 @@ export default function HeaderClient({ initialCategories = [] }: HeaderProps) {
                             whileHover={{ scale: 1.1 }}
                             whileTap={{ scale: 0.9 }}
                             onClick={() => setIsSearchOpen(true)}
-                            className="p-2 hover:bg-secondary/20 rounded-full transition-colors flex"
+                            className="p-2 hover:bg-secondary/20 rounded-full transition-colors hidden md:flex text-accent"
                             aria-label="Search"
                         >
                             <Search className="w-5 h-5" />
                         </motion.button>
                         
-                        <Link href="/wishlist" className="p-2 hover:bg-secondary/20 rounded-full transition-colors relative hidden sm:block">
+                        <Link href="/wishlist" className="p-2 hover:bg-secondary/20 rounded-full transition-colors relative hidden md:flex text-accent">
                             <Heart className="w-5 h-5" />
                             {wishlistCount > 0 && (
                                 <span className="absolute -top-1 -right-1 w-4 h-4 bg-primary text-background text-[9px] font-bold rounded-full flex items-center justify-center border border-background">
@@ -229,7 +229,7 @@ export default function HeaderClient({ initialCategories = [] }: HeaderProps) {
                             )}
                         </Link>
                         
-                        <Link href="/cart" className="p-2 hover:bg-secondary/20 rounded-full transition-colors relative">
+                        <Link href="/cart" className="p-2 hover:bg-secondary/20 rounded-full transition-colors relative hidden md:flex text-accent">
                             <ShoppingCart className="w-5 h-5" />
                             {cartCount > 0 && (
                                 <span className="absolute -top-1 -right-1 w-4 h-4 bg-primary text-background text-[9px] font-bold rounded-full flex items-center justify-center border border-background">
@@ -242,7 +242,7 @@ export default function HeaderClient({ initialCategories = [] }: HeaderProps) {
                                 whileHover={{ scale: 1.1 }}
                                 whileTap={{ scale: 0.9 }}
                                 onClick={() => setIsProfileOpen(!isProfileOpen)}
-                                className="p-2 hover:bg-secondary/20 rounded-full transition-colors hidden sm:flex items-center gap-2"
+                                className="p-2 hover:bg-secondary/20 rounded-full transition-colors hidden sm:flex items-center gap-2 text-accent"
                                 aria-label="Profile"
                             >
                                 {session ? (
@@ -250,7 +250,7 @@ export default function HeaderClient({ initialCategories = [] }: HeaderProps) {
                                         {session.user.image ? (
                                             <img src={session.user.image} alt={session.user.name || "User"} className="w-6 h-6 rounded-full border border-primary/20" />
                                         ) : (
-                                            <div className="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center text-[10px] font-bold text-primary italic">
+                                            <div className="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center text-[10px] font-bold text-primary">
                                                 {session.user.name?.[0]?.toUpperCase() || "U"}
                                             </div>
                                         )}
@@ -273,8 +273,8 @@ export default function HeaderClient({ initialCategories = [] }: HeaderProps) {
                                                     </div>
                                                 )}
                                                 <div className="flex flex-col">
-                                                    <span className="font-bold text-accent truncate max-w-[140px] italic">{session.user.name}</span>
-                                                    <span className="text-[10px] text-accent/40 font-medium truncate max-w-[140px]">{session.user.email}</span>
+                                                    <span className="font-bold text-accent truncate max-w-[140px]">{session.user.name}</span>
+                                                    <span className="text-[10px] text-accent font-medium truncate max-w-[140px]">{session.user.email}</span>
                                                 </div>
                                             </div>
                                             <div className="space-y-1">
@@ -291,8 +291,8 @@ export default function HeaderClient({ initialCategories = [] }: HeaderProps) {
                                     ) : (
                                         <div className="space-y-4">
                                             <div className="text-center space-y-1 pb-2">
-                                                <p className="font-bold text-accent italic">Welcome to Sagar Nilgiri Products</p>
-                                                <p className="text-xs text-accent/40">Sign in to sync your wishlist and cart.</p>
+                                                <p className="font-bold text-accent">Welcome to Sagar Nilgiri Products</p>
+                                                <p className="text-xs text-accent">Sign in to sync your wishlist and cart.</p>
                                             </div>
                                             <div className="grid grid-cols-2 gap-2">
                                                 <Link href="/sign-in" className="py-2.5 bg-accent text-background text-center rounded-xl font-bold text-xs hover:bg-accent/90 transition-all">Sign In</Link>
@@ -307,7 +307,7 @@ export default function HeaderClient({ initialCategories = [] }: HeaderProps) {
                         {/* Mobile Hamburger */}
                         <motion.button
                             whileTap={{ scale: 0.9 }}
-                            className="p-2 md:hidden hover:bg-secondary/20 rounded-full transition-colors"
+                            className="p-2 md:hidden hover:bg-secondary/20 rounded-full transition-colors text-accent"
                             onClick={() => setIsMenuOpen(true)}
                             aria-label="Open menu"
                         >
@@ -340,7 +340,7 @@ export default function HeaderClient({ initialCategories = [] }: HeaderProps) {
                         >
                             {/* Drawer Header */}
                             <div className="p-6 border-b border-secondary/50 flex items-center justify-between bg-secondary/5">
-                                <span className="font-display font-bold text-2xl tracking-tight text-accent italic">Menu</span>
+                                <span className="font-display font-bold text-2xl tracking-tight text-accent">Menu</span>
                                 <motion.button
                                     whileTap={{ scale: 0.9 }}
                                     onClick={() => setIsMenuOpen(false)}
@@ -353,7 +353,7 @@ export default function HeaderClient({ initialCategories = [] }: HeaderProps) {
                             {/* Drawer Content */}
                             <nav className="flex-1 overflow-y-auto py-8">
                                 {/* Main Links */}
-                                <div className="px-8 mb-4 text-[11px] font-bold uppercase tracking-[0.3em] text-accent/30">Navigation</div>
+                                <div className="px-8 mb-4 text-[11px] font-bold uppercase tracking-[0.3em] text-accent">Navigation</div>
                                 <div className="mb-10 flex flex-col">
                                     {navLinks.map((link, i) => (
                                         <motion.div
@@ -375,7 +375,7 @@ export default function HeaderClient({ initialCategories = [] }: HeaderProps) {
                                 </div>
 
                                 {/* Category Links */}
-                                <div className="px-8 mb-4 text-[11px] font-bold uppercase tracking-[0.3em] text-accent/30">Curated Collections</div>
+                                <div className="px-8 mb-4 text-[11px] font-bold uppercase tracking-[0.3em] text-accent">Curated Collections</div>
                                 <div className="flex flex-col">
                                     {categories.length > 0 ? (
                                         categories.map((cat, i) => (
@@ -385,14 +385,14 @@ export default function HeaderClient({ initialCategories = [] }: HeaderProps) {
                                                 transition={{ delay: 0.1 * (navLinks.length + i) }}
                                                 key={cat.id}
                                             >
-                                                <Link
-                                                    href={`/category/${cat.slug}`}
-                                                    onClick={() => setIsMenuOpen(false)}
-                                                    className="px-8 py-3 text-base font-medium text-accent/60 hover:text-primary transition-colors flex items-center gap-2"
-                                                >
-                                                    <span className="w-1.5 h-1.5 rounded-full bg-accent/10" />
-                                                    {cat.name}
-                                                </Link>
+                                                    <Link
+                                                        href={`/category/${cat.slug}`}
+                                                        onClick={() => setIsMenuOpen(false)}
+                                                        className="px-8 py-3 text-base font-medium text-accent hover:text-primary transition-colors flex items-center gap-2"
+                                                    >
+                                                        <span className="w-1.5 h-1.5 rounded-full bg-accent" />
+                                                        {cat.name}
+                                                    </Link>
                                             </motion.div>
                                         ))
                                     ) : (
@@ -421,13 +421,13 @@ export default function HeaderClient({ initialCategories = [] }: HeaderProps) {
                                             {session.user.image ? (
                                                 <img src={session.user.image} alt={session.user.name || "User"} className="w-12 h-12 rounded-full shadow-lg" />
                                             ) : (
-                                                <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold text-xl italic border border-primary/30">
+                                                <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold text-xl border border-primary/30">
                                                     {session.user.name?.[0]?.toUpperCase() || "U"}
                                                 </div>
                                             )}
                                             <div className="flex flex-col">
-                                                <span className="font-bold text-accent italic">{session.user.name}</span>
-                                                <span className="text-xs text-accent/40">{session.user.email}</span>
+                                                <span className="font-bold text-accent">{session.user.name}</span>
+                                                <span className="text-xs text-accent">{session.user.email}</span>
                                             </div>
                                         </div>
                                         <div className="grid grid-cols-2 gap-3">
@@ -498,7 +498,7 @@ export default function HeaderClient({ initialCategories = [] }: HeaderProps) {
                         >
                             {/* Drawer Header */}
                             <div className="p-6 border-b border-secondary/50 flex items-center justify-between bg-secondary/5">
-                                <span className="font-display font-bold text-2xl tracking-tight text-accent italic">Categories</span>
+                                <span className="font-display font-bold text-2xl tracking-tight text-accent">Categories</span>
                                 <motion.button
                                     whileTap={{ scale: 0.9 }}
                                     onClick={() => setIsCategoryMenuOpen(false)}
@@ -530,8 +530,8 @@ export default function HeaderClient({ initialCategories = [] }: HeaderProps) {
                                                         onClick={() => setIsCategoryMenuOpen(false)}
                                                         className="flex flex-col items-center justify-center gap-3 p-6 bg-secondary/10 hover:bg-primary/5 rounded-2xl transition-all hover:scale-[1.02] active:scale-[0.98] border border-transparent hover:border-primary/20 group h-full"
                                                     >
-                                                        <div className="w-12 h-12 rounded-full bg-background shadow-lg flex items-center justify-center text-accent group-hover:text-primary transition-colors">
-                                                            <Icon className="w-6 h-6" />
+                                                        <div className="w-10 h-10 rounded-full bg-background shadow-lg flex items-center justify-center text-accent group-hover:text-primary transition-colors">
+                                                            <Icon className="w-5 h-5" />
                                                         </div>
                                                         <span className="font-bold text-sm text-center text-accent group-hover:text-primary transition-colors">{cat.name}</span>
                                                     </Link>
@@ -540,7 +540,7 @@ export default function HeaderClient({ initialCategories = [] }: HeaderProps) {
                                         })
                                     ) : (
                                         <div className="col-span-2 py-12 text-center">
-                                            <p className="text-sm font-bold text-accent/30 uppercase tracking-widest">No categories found</p>
+                                            <p className="text-sm font-bold text-accent/70 uppercase tracking-widest">No categories found</p>
                                         </div>
                                     )}
                                 </div>
@@ -574,7 +574,7 @@ export default function HeaderClient({ initialCategories = [] }: HeaderProps) {
                                 <div className="w-10 h-10 relative">
                                     <Image src="/images/sagar-logo.png" alt="Logo" fill className="object-contain" />
                                 </div>
-                                <span className="text-xl font-bold tracking-tighter text-accent italic">SEARCH</span>
+                                <span className="text-xl font-bold tracking-tighter text-accent">SEARCH</span>
                             </div>
                             <motion.button
                                 whileHover={{ scale: 1.1, rotate: 90 }}
@@ -605,13 +605,13 @@ export default function HeaderClient({ initialCategories = [] }: HeaderProps) {
                                         placeholder="Start typing..."
                                         value={searchQuery}
                                         onChange={(e) => setSearchQuery(e.target.value)}
-                                        className="w-full bg-transparent border-b-4 border-secondary/10 focus:border-primary pl-12 md:pl-20 py-6 md:py-10 text-3xl md:text-7xl font-bold text-accent outline-none placeholder:text-accent/5 transition-all"
+                                        className="w-full bg-transparent border-b-4 border-accent/20 focus:border-primary pl-12 md:pl-20 py-6 md:py-10 text-3xl md:text-7xl font-bold text-accent outline-none placeholder:text-accent/20 transition-all"
                                     />
                                 </form>
                                 
                                 <div className="space-y-8">
                                     <div>
-                                        <h3 className="text-xs font-bold text-accent/30 uppercase tracking-[0.3em] mb-6">Popular Collections</h3>
+                                        <h3 className="text-xs font-bold text-accent uppercase tracking-[0.3em] mb-6">Popular Collections</h3>
                                         <div className="flex flex-wrap gap-3 md:gap-4">
                                             {['Essential Oil', 'Premium Chocolate', 'Ooty Tea', 'Pure Saffron', 'Spices'].map((tag) => (
                                                 <button
@@ -630,7 +630,7 @@ export default function HeaderClient({ initialCategories = [] }: HeaderProps) {
                                     </div>
                                     
                                     <div className="pt-10 border-t border-secondary/5">
-                                        <p className="text-sm text-accent/40 font-medium">
+                                        <p className="text-sm text-accent/70 font-medium">
                                             Press <span className="px-2 py-1 bg-secondary/10 rounded-md text-accent font-bold">Enter</span> to search the entire Nilgiri catalog.
                                         </p>
                                     </div>
@@ -644,25 +644,25 @@ export default function HeaderClient({ initialCategories = [] }: HeaderProps) {
             {/* Mobile Bottom Navigation Bar */}
             <nav className="fixed bottom-0 left-0 right-0 z-[190] md:hidden bg-background/80 backdrop-blur-xl border-t border-accent/5 pb-safe block shadow-[0_-5px_20px_-5px_rgba(0,0,0,0.1)]">
                 <div className="flex items-center justify-around h-[60px] px-2">
-                    <Link href="/" className="flex flex-col items-center justify-center w-full h-full gap-1 text-accent/60 hover:text-primary transition-colors active:scale-95">
+                    <Link href="/" className="flex flex-col items-center justify-center w-full h-full gap-1 text-accent hover:text-primary transition-colors active:scale-95">
                         <Home className="w-5 h-5" />
                         <span className="text-[10px] font-bold">Home</span>
                     </Link>
                     <button
                         onClick={() => setIsSearchOpen(true)}
-                        className="flex flex-col items-center justify-center w-full h-full gap-1 text-accent/60 hover:text-primary transition-colors active:scale-95"
+                        className="flex flex-col items-center justify-center w-full h-full gap-1 text-accent hover:text-primary transition-colors active:scale-95"
                     >
                         <Search className="w-5 h-5" />
                         <span className="text-[10px] font-bold">Search</span>
                     </button>
                     <button
                         onClick={() => setIsCategoryMenuOpen(true)}
-                        className={`flex flex-col items-center justify-center w-full h-full gap-1 transition-colors active:scale-95 ${isCategoryMenuOpen ? 'text-primary' : 'text-accent/60 hover:text-primary'}`}
+                        className={`flex flex-col items-center justify-center w-full h-full gap-1 transition-colors active:scale-95 ${isCategoryMenuOpen ? 'text-primary' : 'text-accent hover:text-primary'}`}
                     >
                         <LayoutGrid className="w-5 h-5" />
                         <span className="text-[10px] font-bold">Categories</span>
                     </button>
-                    <Link href="/wishlist" className="flex flex-col items-center justify-center w-full h-full gap-1 text-accent/60 hover:text-primary transition-colors active:scale-95 relative">
+                    <Link href="/wishlist" className="flex flex-col items-center justify-center w-full h-full gap-1 text-accent hover:text-primary transition-colors active:scale-95 relative">
                         <div className="relative">
                             <Heart className="w-5 h-5" />
                             {wishlistCount > 0 && (
@@ -671,7 +671,7 @@ export default function HeaderClient({ initialCategories = [] }: HeaderProps) {
                         </div>
                         <span className="text-[10px] font-bold">Wishlist</span>
                     </Link>
-                    <Link href="/cart" className="flex flex-col items-center justify-center w-full h-full gap-1 text-accent/60 hover:text-primary transition-colors active:scale-95 relative">
+                    <Link href="/cart" className="flex flex-col items-center justify-center w-full h-full gap-1 text-accent hover:text-primary transition-colors active:scale-95 relative">
                         <div className="relative">
                             <ShoppingCart className="w-5 h-5" />
                             {cartCount > 0 && (

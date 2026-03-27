@@ -69,7 +69,7 @@ export default function Sidebar({ isOpen, setIsOpen }: SidebarProps) {
                     onClick={() => setIsOpen(false)}
                     className="p-2 hover:bg-secondary/50 rounded-full lg:hidden"
                 >
-                    <X className="w-5 h-5 text-accent/60" />
+                    <X className="w-5 h-5 text-accent/80" />
                 </button>
             </div>
 
@@ -86,12 +86,12 @@ export default function Sidebar({ isOpen, setIsOpen }: SidebarProps) {
                                 "flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group",
                                 isActive
                                     ? "bg-primary text-background shadow-md shadow-primary/20"
-                                    : "text-accent/60 hover:bg-secondary/50 hover:text-accent"
+                                    : "text-accent/80 hover:bg-secondary/50 hover:text-accent"
                             )}
                         >
                             <item.icon className={cn(
                                 "w-5 h-5 transition-transform group-hover:scale-110",
-                                isActive ? "text-background" : "text-accent/60 group-hover:text-accent"
+                                isActive ? "text-background" : "text-accent/80 group-hover:text-accent"
                             )} />
                             <span className="font-medium">{item.name}</span>
                         </Link>
@@ -102,7 +102,7 @@ export default function Sidebar({ isOpen, setIsOpen }: SidebarProps) {
             <div className="p-4 border-t border-secondary/30">
                 <button 
                     onClick={handleLogout}
-                    className="flex items-center gap-3 px-4 py-3 w-full text-accent/60 hover:bg-red-50 hover:text-red-500 rounded-xl transition-all duration-200 group"
+                    className="flex items-center gap-3 px-4 py-3 w-full text-accent/80 hover:bg-red-50 hover:text-red-500 rounded-xl transition-all duration-200 group"
                 >
                     <LogOut className="w-5 h-5 transition-transform group-hover:translate-x-1" />
                     <span className="font-medium">Logout</span>

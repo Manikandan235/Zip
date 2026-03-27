@@ -20,7 +20,7 @@ export default async function AdminProductsPage() {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
                     <h1 className="text-3xl font-bold text-accent">Products</h1>
-                    <p className="text-accent/50">Manage your store&apos;s items, pricing, and stock.</p>
+                    <p className="text-accent/80">Manage your store&apos;s items, pricing, and stock.</p>
                 </div>
                 <Link
                     href="/dashboard/products/new"
@@ -34,7 +34,7 @@ export default async function AdminProductsPage() {
             {/* Filter/Search Bar */}
             <div className="bg-white p-4 rounded-2xl border border-secondary/30 flex items-center gap-4">
                 <div className="flex-1 flex items-center gap-3 bg-secondary/10 px-4 py-2 rounded-xl border border-secondary/20">
-                    <Search className="w-4 h-4 text-accent/40" />
+                    <Search className="w-4 h-4 text-accent/70" />
                     <input
                         type="text"
                         placeholder="Search products..."
@@ -54,7 +54,7 @@ export default async function AdminProductsPage() {
                 <div className="overflow-x-auto">
                     <table className="w-full text-left">
                         <thead>
-                            <tr className="bg-secondary/10 text-accent/50 text-xs uppercase tracking-wider">
+                            <tr className="bg-secondary/10 text-accent/80 text-xs uppercase tracking-wider">
                                 <th className="px-6 py-5 font-semibold">Product</th>
                                 <th className="px-6 py-5 font-semibold">Category</th>
                                 <th className="px-6 py-5 font-semibold">Price</th>
@@ -79,7 +79,7 @@ export default async function AdminProductsPage() {
                                             </div>
                                             <div>
                                                 <p className="text-sm font-bold text-accent group-hover:text-primary transition-colors">{product.name}</p>
-                                                <p className="text-xs text-accent/40 truncate max-w-[200px]">{product.description}</p>
+                                                <p className="text-xs text-accent/70 truncate max-w-[200px]">{product.description}</p>
                                             </div>
                                         </div>
                                     </td>
@@ -108,10 +108,10 @@ export default async function AdminProductsPage() {
                                     </td>
                                     <td className="px-6 py-4 text-right">
                                         <div className="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                                            <Link href={`/product/${product.id}`} className="p-2 text-accent/40 hover:text-primary hover:bg-primary/5 rounded-lg transition-all" title="View details">
+                                            <Link href={`/product/${product.id}`} className="p-2 text-accent/70 hover:text-primary hover:bg-primary/5 rounded-lg transition-all" title="View details">
                                                 <ExternalLink className="w-4 h-4" />
                                             </Link>
-                                            <Link href={`/dashboard/products/${product.id}/edit`} className="p-2 text-accent/40 hover:text-blue-500 hover:bg-blue-50 rounded-lg transition-all" title="Edit">
+                                            <Link href={`/dashboard/products/${product.id}/edit`} className="p-2 text-accent/70 hover:text-blue-500 hover:bg-blue-50 rounded-lg transition-all" title="Edit">
                                                 <Edit2 className="w-4 h-4" />
                                             </Link>
                                             <DeleteProductButton id={product.id} />

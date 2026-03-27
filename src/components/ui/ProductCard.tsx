@@ -45,9 +45,9 @@ export default function ProductCard({ product }: { product: Product }) {
             onMouseLeave={onMouseLeave}
             className="group cursor-pointer block transition-all duration-500 ease-out h-full"
         >
-            <div className="relative h-full flex flex-col bg-white rounded-[2.5rem] overflow-hidden border border-secondary/10 group-hover:border-primary/30 transition-all duration-700 shadow-md hover:shadow-2xl">
+            <div className="relative h-full flex flex-col bg-white rounded-3xl md:rounded-[2.5rem] overflow-hidden border border-secondary/10 group-hover:border-primary/30 transition-all duration-700 shadow-md hover:shadow-2xl">
                 {product.image && (
-                    <div className="relative aspect-square w-full overflow-hidden bg-secondary/5 p-8">
+                    <div className="relative aspect-square w-full overflow-hidden bg-secondary/5 p-4 md:p-8">
                         <div ref={imageRef} className="w-full h-full relative">
                             <Image
                                 src={product.image}
@@ -60,35 +60,35 @@ export default function ProductCard({ product }: { product: Product }) {
                         {/* Wishlist Button */}
                         <button 
                             onClick={handleToggleWishlist}
-                            className={`absolute top-6 left-6 p-3 rounded-full backdrop-blur-md border transition-all duration-300 z-30 ${isWishlisted ? 'bg-primary border-primary text-background' : 'bg-white/10 border-white/20 text-white hover:bg-white hover:text-primary'}`}
+                            className={`absolute top-4 left-4 md:top-6 md:left-6 p-2.5 md:p-3 rounded-full backdrop-blur-md border transition-all duration-300 z-30 ${isWishlisted ? 'bg-primary border-primary text-background' : 'bg-white/10 border-white/20 text-white hover:bg-white hover:text-primary'}`}
                         >
-                            <Heart className={`w-5 h-5 ${isWishlisted ? 'fill-current' : ''}`} />
+                            <Heart className={`w-4 h-4 md:w-5 md:h-5 ${isWishlisted ? 'fill-current' : ''}`} />
                         </button>
                     </div>
                 )}
 
                 {/* Content Section */}
-                <div className="flex-1 p-8 flex flex-col justify-between bg-gradient-to-b from-transparent to-secondary/5">
+                <div className="flex-1 p-4 md:p-8 flex flex-col justify-between bg-gradient-to-b from-transparent to-secondary/5">
                     <div>
-                        <p className="text-[10px] font-bold text-primary uppercase tracking-[0.2em] mb-3 opacity-70">
+                        <p className="text-[9px] md:text-[10px] font-bold text-primary uppercase tracking-[0.2em] mb-2 md:mb-3 opacity-90">
                             {(product.stock ?? 0) > 0 ? 'In Stock' : 'Out of Stock'}
                         </p>
-                        <h3 className="font-bold text-xl mb-2 text-accent group-hover:text-primary transition-colors tracking-tight leading-tight">
+                        <h3 className="font-bold text-base md:text-xl mb-2 text-accent group-hover:text-primary transition-colors tracking-tight leading-tight">
                             {product.name}
                         </h3>
                     </div>
                     
-                    <div className="flex items-center justify-between gap-4 mt-4">
+                    <div className="flex items-center justify-between gap-1 md:gap-4 mt-2 md:mt-4">
                         <div className="flex flex-col">
-                            <span className="text-[10px] uppercase tracking-widest text-accent/30 font-bold mb-1">Price</span>
-                            <p className="font-bold text-accent text-2xl">${product.price}</p>
+                            <span className="text-[9px] md:text-[10px] uppercase tracking-widest text-accent/60 font-bold mb-0.5 md:mb-1">Price</span>
+                            <p className="font-bold text-accent text-lg md:text-2xl">₹{product.price}</p>
                         </div>
                         
                         <button 
                             onClick={handleAddToCart}
-                            className="bg-primary text-background p-4 rounded-2xl shadow-lg shadow-primary/20 transform group-hover:scale-110 transition-all duration-500 hover:bg-accent active:scale-95"
+                            className="bg-primary text-background p-2.5 md:p-4 rounded-xl md:rounded-2xl shadow-lg shadow-primary/20 transform group-hover:scale-110 transition-all duration-500 hover:bg-accent active:scale-95"
                         >
-                            <ShoppingBag className="w-5 h-5" />
+                            <ShoppingBag className="w-4 h-4 md:w-5 md:h-5" />
                         </button>
                     </div>
                 </div>

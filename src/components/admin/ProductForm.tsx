@@ -86,7 +86,7 @@ export default function ProductForm({ initialData, categories }: ProductFormProp
 
     return (
         <form onSubmit={handleSubmit} className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
-            <div className="flex items-center gap-2 text-sm text-accent/50 mb-4">
+            <div className="flex items-center gap-2 text-sm text-accent/70 mb-4">
                 <Link href="/admin/products" className="hover:text-primary">Products</Link>
                 <ChevronRight className="w-4 h-4" />
                 <span className="text-accent font-medium">{initialData ? 'Edit Product' : 'New Product'}</span>
@@ -126,7 +126,7 @@ export default function ProductForm({ initialData, categories }: ProductFormProp
                         <h2 className="text-xl font-bold text-accent">Pricing & Stock</h2>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div className="space-y-2">
-                                <label className="text-sm font-bold text-accent px-1">Price ($)</label>
+                                <label className="text-sm font-bold text-accent px-1">Price (₹)</label>
                                 <input
                                     name="price"
                                     type="number"
@@ -158,7 +158,7 @@ export default function ProductForm({ initialData, categories }: ProductFormProp
                         <h2 className="text-xl font-bold text-accent">Media</h2>
 
                         {error && (
-                            <div className="bg-rose-50 text-rose-500 p-4 rounded-2xl text-sm font-medium border border-rose-100 italic">
+                            <div className="bg-rose-50 text-rose-500 p-4 rounded-2xl text-sm font-medium border border-rose-100">
                                 {error}
                             </div>
                         )}
@@ -185,7 +185,7 @@ export default function ProductForm({ initialData, categories }: ProductFormProp
                                         </button>
                                     </>
                                 ) : (
-                                    <div className="flex flex-col items-center gap-2 text-accent/40">
+                                    <div className="flex flex-col items-center gap-2 text-accent/70">
                                         <Upload className="w-8 h-8" />
                                         <span className="text-xs font-medium">Click to upload image</span>
                                     </div>
@@ -232,7 +232,7 @@ export default function ProductForm({ initialData, categories }: ProductFormProp
                                 />
                                 <div className="flex flex-col">
                                     <span className="text-sm font-bold text-accent">Featured Product</span>
-                                    <span className="text-xs text-accent/50">Show on homepage</span>
+                                    <span className="text-xs text-accent/70">Show on homepage</span>
                                 </div>
                             </label>
                         </div>

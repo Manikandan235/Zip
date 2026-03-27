@@ -26,7 +26,7 @@ export default async function EditProductPage({ params }: EditProductPageProps) 
         <div className="max-w-6xl mx-auto space-y-8">
             <div className="flex flex-col gap-1">
                 <h1 className="text-3xl font-bold text-accent">Edit Product</h1>
-                <p className="text-accent/50">Update the details for &quot;{product.name}&quot;.</p>
+                <p className="text-accent/80">Update the details for &quot;{product.name}&quot;.</p>
             </div>
 
             <ProductForm initialData={product} categories={categories} />

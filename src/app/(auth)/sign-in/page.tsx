@@ -46,8 +46,8 @@ export default function SignInPage() {
     return (
         <div ref={containerRef} className="space-y-10 opacity-0 relative">
             <div className="space-y-3">
-                <h1 className="text-5xl font-bold text-accent tracking-tighter brand-text italic">Welcome Back</h1>
-                <p className="text-accent/60 text-lg font-medium">Please enter your details to sign in.</p>
+                <h1 className="text-5xl font-bold text-accent tracking-tighter brand-text">Welcome Back</h1>
+                <p className="text-accent text-lg font-medium">Please enter your details to sign in.</p>
             </div>
 
             <AuthForm type="sign-in" onSubmit={handleSignIn} error={error} />
@@ -57,13 +57,13 @@ export default function SignInPage() {
                     <div className="w-full border-t border-secondary/30"></div>
                 </div>
                 <div className="relative flex justify-center text-[10px] uppercase font-bold tracking-[0.2em]">
-                    <span className="bg-background px-4 text-accent/40 text-center">Or continue with</span>
+                    <span className="bg-background px-4 text-accent text-center">Or continue with</span>
                 </div>
             </div>
 
             <SocialProviders />
 
-            <p className="text-center text-sm text-accent/60">
+            <p className="text-center text-sm text-accent">
                 Don&apos;t have an account?{' '}
                 <Link href="/sign-up" className="text-primary font-bold hover:underline underline-offset-4 transition-all">
                     Sign up for free

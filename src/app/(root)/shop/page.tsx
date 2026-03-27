@@ -2,12 +2,21 @@ import { getProducts } from "@/services/products";
 import { getCategories } from "@/services/categories";
 import ProductCard from "@/components/ui/ProductCard";
 import ScrollReveal from "@/components/ui/ScrollReveal";
+import ShopFilters from "@/components/ui/ShopFilters";
 import Link from "next/link";
 import { ChevronRight, SlidersHorizontal } from "lucide-react";
 
-export default async function ShopPage() {
+export default async function ShopPage({
+    searchParams,
+}: {
+    searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}) {
+    const params = await searchParams;
+    const sort = typeof params.sort === 'string' ? params.sort : 'newest';
+    const query = typeof params.q === 'string' ? params.q : '';
+
     const [productsRes, categoriesRes] = await Promise.all([
-        getProducts(),
+        getProducts({ sort, query }),
         getCategories()
     ]);
 
@@ -18,79 +27,79 @@ export default async function ShopPage() {
         <main className="pt-32 pb-24 min-h-screen bg-[#fafafa]">
             <div className="container mx-auto px-4 md:px-6">
                 {/* Header */}
-                {/* Breadcrumbs & Title */}
                 <div className="mb-12">
                     <ScrollReveal direction="down" distance={20}>
-                        <nav className="flex items-center gap-2 mb-4 text-accent/40 text-[10px] font-bold uppercase tracking-[0.2em]">
-                            <Link href="/" className="hover:text-primary transition-colors">Home</Link>
-                            <ChevronRight className="w-3 h-3" />
-                            <span className="text-accent/60">The Shop</span>
-                        </nav>
-                        <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-accent italic font-display">
+
+                        <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-accent font-display">
                             Nilgiri <span className="text-primary">Treasures</span>
                         </h1>
                     </ScrollReveal>
                 </div>
 
-                <div className="flex flex-col lg:flex-row gap-16">
+                <div className="flex flex-col lg:flex-row gap-12 lg:gap-16">
                     {/* Sidebar / Filters */}
-                    <aside className="w-full lg:w-80 space-y-12">
+                    <aside className="w-full lg:w-80 space-y-8">
                         <ScrollReveal direction="right" distance={30}>
-                            <div className="p-10 bg-white rounded-[2.5rem] border border-accent/5 shadow-xl shadow-accent/5">
-                                <div className="flex items-center gap-3 mb-10 pb-6 border-b border-accent/5">
-                                    <SlidersHorizontal className="w-5 h-5 text-primary" />
-                                    <h3 className="font-bold text-accent uppercase tracking-[0.2em] text-xs">Filter by Category</h3>
+                            {/* Category Filter */}
+                            <div className="p-6 md:p-10 bg-white rounded-3xl md:rounded-[2.5rem] border border-accent/5 shadow-xl shadow-accent/5">
+                                <div className="flex items-center gap-3 mb-6 md:mb-10 pb-4 md:pb-6 border-b border-accent/5">
+                                    <SlidersHorizontal className="w-4 h-4 md:w-5 h-5 text-primary" />
+                                    <h3 className="font-bold text-accent uppercase tracking-[0.2em] text-[10px] md:text-xs">Filter by Category</h3>
                                 </div>
 
-                                <div className="space-y-2">
-                                    <Link
-                                        href="/shop"
-                                        className="flex items-center justify-between py-4 px-6 rounded-2xl bg-primary text-background shadow-lg shadow-primary/20 font-bold italic text-sm"
-                                    >
-                                        All Products
-                                        <ChevronRight className="w-4 h-4" />
-                                    </Link>
-                                    {categories.map((cat) => (
+                                    <div className="flex flex-col gap-2">
                                         <Link
-                                            key={cat.id}
-                                            href={`/category/${cat.slug}`}
-                                            className="group flex items-center justify-between py-4 px-6 rounded-2xl text-accent/60 hover:bg-secondary/30 hover:text-accent transition-all duration-300 font-bold italic text-sm"
+                                            href="/shop"
+                                            className="flex items-center justify-between py-4 px-6 rounded-2xl bg-accent text-background shadow-lg shadow-accent/20 font-bold text-sm transition-all duration-300"
                                         >
-                                            {cat.name}
-                                            <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                                            All Items
+                                            <ChevronRight className="w-4 h-4 ml-2" />
                                         </Link>
-                                    ))}
-                                </div>
+                                        {categories.map((cat) => (
+                                            <Link
+                                                key={cat.id}
+                                                href={`/category/${cat.slug}`}
+                                                className="group flex items-center justify-between py-4 px-6 rounded-2xl text-accent hover:bg-secondary/30 transition-all duration-300 font-bold text-sm"
+                                            >
+                                                {cat.name}
+                                                <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                                            </Link>
+                                        ))}
+                                    </div>
                             </div>
 
-                            {/* Promotional card */}
-                            <div className="mt-12 bg-accent rounded-[2.5rem] p-10 text-background overflow-hidden relative group">
-                                <div className="absolute top-0 right-0 w-32 h-32 bg-primary/20 rounded-full -mr-16 -mt-16 blur-3xl group-hover:scale-150 transition-transform duration-1000" />
-                                <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-primary mb-3 block">Est. 1967</span>
-                                <h4 className="text-3xl font-bold italic tracking-tighter mb-6 relative z-10">Purity from <br /> the Hills</h4>
-                                <button className="px-6 py-3 bg-white text-accent rounded-full text-[10px] font-bold uppercase tracking-widest hover:bg-primary hover:text-background transition-colors">Our Story</button>
+                            {/* Add ShopFilters (Sort & Search) */}
+                            <div className="mt-8">
+                                <ShopFilters />
                             </div>
                         </ScrollReveal>
                     </aside>
 
                     {/* Products Grid */}
                     <div className="flex-1">
-                        <div className="flex items-center justify-between mb-12">
+                        <div className="flex items-center justify-between mb-8 md:mb-12">
                             <div>
-                                <h2 className="text-[10px] font-bold text-accent/30 uppercase tracking-[0.4em] mb-1">Catalog</h2>
-                                <p className="text-sm font-medium text-accent">
-                                    Browsing <span className="text-primary font-bold">{products.length}</span> curated items
+                                <h2 className="text-[10px] font-bold text-accent uppercase tracking-[0.4em] mb-1">Catalog</h2>
+                                <p className="text-xs md:text-sm font-bold text-accent">
+                                    Browsing <span className="text-primary font-bold">{products.length}</span> luxury jewels
                                 </p>
                             </div>
                         </div>
 
-                        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-10">
-                            {products.map((product, idx) => (
-                                <ScrollReveal key={product.id} direction="up" distance={40} delay={0.05 * idx}>
-                                    <ProductCard product={product} />
-                                </ScrollReveal>
-                            ))}
-                        </div>
+                        {products.length > 0 ? (
+                            <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-4 md:gap-10">
+                                {products.map((product, idx) => (
+                                    <ScrollReveal key={product.id} direction="up" distance={20} delay={0.05 * idx}>
+                                        <ProductCard product={product} />
+                                    </ScrollReveal>
+                                ))}
+                            </div>
+                        ) : (
+                            <div className="py-24 text-center">
+                                <h3 className="text-xl font-bold text-accent mb-2">No results found</h3>
+                                <p className="text-accent/70">Try adjusting your search query or filters.</p>
+                            </div>
+                        )}
                     </div>
                 </div>
             </div>

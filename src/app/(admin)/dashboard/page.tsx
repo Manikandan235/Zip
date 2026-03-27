@@ -16,6 +16,8 @@ import { db } from "@/db";
 import { products, categories, user } from "@/db/schema";
 import { count, desc } from "drizzle-orm";
 
+export const dynamic = "force-dynamic";
+
 export default async function AdminDashboard() {
     // Fetch real-time data from DB
     const [productCountResult] = await db.select({ value: count() }).from(products);
@@ -41,8 +43,8 @@ export default async function AdminDashboard() {
     return (
         <div className="space-y-8">
             <div>
-                <h1 className="text-3xl font-bold text-accent italic brand-text">Vanakkam, Sagar Admin</h1>
-                <p className="text-accent/50 italic">Managing the legacy of Nilgiri treasures since 1967.</p>
+                <h1 className="text-2xl md:text-3xl font-bold text-accent brand-text">Vanakkam, Sagar Admin</h1>
+                <p className="text-xs md:text-sm text-accent/80">Managing the legacy of Nilgiri treasures since 1967.</p>
             </div>
 
             {/* Stats Grid */}
@@ -59,7 +61,7 @@ export default async function AdminDashboard() {
                             </div>
                         </div>
                         <div>
-                            <p className="text-sm text-accent/50 font-medium">{stat.name}</p>
+                            <p className="text-sm text-accent/80 font-medium">{stat.name}</p>
                             <p className="text-2xl font-bold text-accent">{stat.value}</p>
                         </div>
                     </div>
@@ -106,7 +108,7 @@ export default async function AdminDashboard() {
                     <div className="overflow-x-auto">
                         <table className="w-full text-left">
                             <thead>
-                                <tr className="bg-secondary/10 text-accent/50 text-xs uppercase tracking-wider">
+                                <tr className="bg-secondary/10 text-accent/80 text-xs uppercase tracking-wider">
                                     <th className="px-6 py-4 font-semibold">Order ID</th>
                                     <th className="px-6 py-4 font-semibold">Customer</th>
                                     <th className="px-6 py-4 font-semibold">Date</th>
@@ -145,18 +147,18 @@ export default async function AdminDashboard() {
                                 <div key={p.id} className="flex gap-4">
                                     <div className="relative">
                                         <div className="w-10 h-10 rounded-full bg-secondary/50 flex items-center justify-center">
-                                            <Box className="w-5 h-5 text-accent/40" />
+                                            <Box className="w-5 h-5 text-accent/70" />
                                         </div>
                                         {i !== latestProducts.length - 1 && <div className="absolute top-10 left-5 w-[2px] h-6 bg-secondary/20"></div>}
                                     </div>
                                     <div className="flex-1">
                                         <p className="text-sm text-accent font-medium leading-tight">Product Added: {p.name}</p>
-                                        <p className="text-xs text-accent/40 mt-1">₹{p.price}</p>
+                                        <p className="text-xs text-accent/70 mt-1">₹{p.price}</p>
                                     </div>
                                 </div>
                             ))
                         ) : (
-                            <div className="text-accent/40 text-sm italic">No recent updates.</div>
+                            <div className="text-accent/70 text-sm">No recent updates.</div>
                         )}
                     </div>
                     <Link href="/dashboard/products" className="block w-full text-center mt-8 py-3 bg-secondary/50 text-accent font-bold rounded-2xl hover:bg-secondary transition-all">

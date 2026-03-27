@@ -5,12 +5,10 @@ import { gsap, useGSAP } from '@/utils/gsap';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
-import { Search } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 export default function Hero() {
     const [mounted, setMounted] = useState(false);
-    const [searchQuery, setSearchQuery] = useState('');
     const router = useRouter();
 
     useEffect(() => {
@@ -42,7 +40,7 @@ export default function Hero() {
     }, { scope: heroRef });
 
     return (
-        <section ref={heroRef} className="relative h-screen flex items-center justify-center overflow-hidden bg-accent pt-20">
+        <section ref={heroRef} className="relative h-screen flex items-center justify-center overflow-hidden bg-accent pt-32 md:pt-40">
             {/* Full Width Background Image Overlay for Contrast */}
             <div className="absolute inset-0 z-[2] bg-black/40" />
             <div className="absolute inset-x-0 top-0 h-40 z-[2] bg-gradient-to-b from-black/60 to-transparent" />
@@ -96,66 +94,30 @@ export default function Hero() {
                     >
                         The Sagar Nilgiri Products
                     </motion.div>
-                    <h1 className="text-6xl md:text-[8rem] font-bold leading-[0.9] tracking-tighter text-white drop-shadow-2xl">
+                    <h1 className="text-5xl sm:text-7xl md:text-[8rem] font-bold leading-[0.9] tracking-tighter text-white drop-shadow-2xl">
                         Mountain <br />
-                        <span className="brand-text text-primary italic relative">
+                        <span className="brand-text text-primary relative">
                             Purity
                         </span>
                     </h1>
-                    <p className="text-lg md:text-xl text-white/70 max-w-2xl mx-auto font-medium leading-relaxed">
+                    <p className="text-base md:text-xl text-white/70 max-w-2xl mx-auto font-medium leading-relaxed px-4">
                         Authentic mountain treasures directly from Ooty. <br className="hidden md:block" /> Fine oils, spices, and premium chocolates since 1967.
                     </p>
-                    <div className="flex flex-wrap gap-6 justify-center pt-8">
+                    <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center pt-8 px-6">
                         <Link
                             href="/shop"
-                            className="group relative px-12 py-5 bg-primary text-background rounded-full font-bold overflow-hidden transition-all duration-500 hover:scale-105 active:scale-95 shadow-2xl shadow-primary/40"
+                            className="group relative px-8 sm:px-12 py-4 sm:py-5 bg-primary text-background rounded-full font-bold overflow-hidden transition-all duration-500 hover:scale-105 active:scale-95 shadow-2xl shadow-primary/40 text-center"
                         >
                             <span className="relative z-10">Explore Products</span>
                             <div className="absolute inset-0 bg-white translate-y-full group-hover:translate-y-0 transition-transform duration-500" />
                         </Link>
                         <Link
                             href="/about"
-                            className="px-12 py-5 bg-white/5 backdrop-blur-md text-white border border-white/20 rounded-full font-bold hover:bg-white hover:text-accent transition-all duration-500"
+                            className="px-8 sm:px-12 py-4 sm:py-5 bg-white/5 backdrop-blur-md text-white border border-white/20 rounded-full font-bold hover:bg-white hover:text-accent transition-all duration-500 text-center"
                         >
                             Our Story
                         </Link>
                     </div>
-
-                    <motion.div 
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 1, delay: 1 }}
-                        className="w-full max-w-2xl mx-auto mt-8 md:mt-12 px-4"
-                    >
-                        <form 
-                            onSubmit={(e) => {
-                                e.preventDefault();
-                                if(searchQuery.trim()) {
-                                    router.push(`/shop?q=${encodeURIComponent(searchQuery.trim())}`);
-                                }
-                            }}
-                            className="relative flex flex-col md:flex-row items-center w-full md:h-16 rounded-3xl md:rounded-full bg-white/10 backdrop-blur-xl border border-white/20 shadow-2xl overflow-hidden focus-within:border-primary/50 focus-within:bg-white/20 transition-all duration-500"
-                        >
-                            <div className="flex items-center w-full h-14 md:h-full">
-                                <div className="pl-6 pr-4 text-white/50">
-                                    <Search className="w-5 h-5 md:w-6 md:h-6" />
-                                </div>
-                                <input
-                                    type="text"
-                                    placeholder="Search products..."
-                                    value={searchQuery}
-                                    onChange={(e) => setSearchQuery(e.target.value)}
-                                    className="w-full h-full bg-transparent outline-none text-white text-base md:text-lg placeholder:text-white/40 font-medium"
-                                />
-                            </div>
-                            <button 
-                                type="submit"
-                                className="w-full md:w-auto h-12 md:h-full px-8 bg-primary text-background font-bold uppercase tracking-widest text-xs md:text-sm hover:bg-white transition-all duration-500 focus:outline-none"
-                            >
-                                Search
-                            </button>
-                        </form>
-                    </motion.div>
                 </div>
             </div>
         </section>

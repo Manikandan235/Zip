@@ -36,8 +36,8 @@ export default function AuthLayout({
                                 priority
                             />
                         </div>
-                        <span className="text-2xl font-bold tracking-tighter text-accent brand-text italic">
-                            SAGAR <span className="text-primary">NILGIRI</span><br /> PRODUCTS
+                        <span className="text-2xl font-bold tracking-tighter text-accent brand-text">
+                            SAGAR NILGIRI<br /> PRODUCTS
                         </span>
                     </Link>
                 </div>
@@ -50,15 +50,15 @@ export default function AuthLayout({
                     >
                         <h2 className="text-6xl font-bold text-accent leading-[0.95] tracking-tighter brand-text mb-6">
                             Treasures of <br />
-                            <span className="text-primary italic font-serif">Mountain</span> Purity.
+                            <span className="text-primary font-serif">Mountain</span> Purity.
                         </h2>
-                        <p className="text-accent/60 text-lg leading-relaxed font-medium italic">
+                        <p className="text-accent/80 text-lg leading-relaxed font-medium">
                             "Connecting you to the hills of Ooty through authentic, hand-picked treasures since 1967."
                         </p>
                     </motion.div>
                 </div>
 
-                <div className="relative z-10 flex items-center gap-12 text-accent/40 font-bold uppercase tracking-[0.2em] text-[10px]">
+                <div className="relative z-10 flex items-center gap-12 text-accent font-bold uppercase tracking-[0.2em] text-[10px]">
                     <div className="flex flex-col gap-1">
                         <span className="text-primary text-2xl font-bold tracking-tight">01.</span>
                         <span>Authentic</span>
@@ -83,8 +83,8 @@ export default function AuthLayout({
                     className="w-full max-w-[480px] relative z-10"
                 >
                     <div className="lg:hidden text-center mb-16">
-                        <Link href="/" className="text-3xl font-bold tracking-tighter text-accent inline-block italic">
-                            SAGAR <span className="text-primary">NILGIRI</span>
+                        <Link href="/" className="text-3xl font-bold tracking-tighter text-accent inline-block">
+                            SAGAR NILGIRI
                         </Link>
                     </div>
                     {children}

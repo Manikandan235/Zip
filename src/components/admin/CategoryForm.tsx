@@ -45,7 +45,7 @@ export default function CategoryForm({ initialData }: CategoryFormProps) {
             <div className="flex items-center gap-4 mb-2">
                 <Link
                     href="/dashboard/categories"
-                    className="p-2 hover:bg-secondary/50 rounded-full transition-colors text-accent/60"
+                    className="p-2 hover:bg-secondary/50 rounded-full transition-colors text-accent/80"
                 >
                     <ChevronLeft className="w-5 h-5" />
                 </Link>
@@ -56,7 +56,7 @@ export default function CategoryForm({ initialData }: CategoryFormProps) {
 
             <div className="bg-white p-8 rounded-3xl border border-secondary/30 shadow-sm space-y-6">
                 {error && (
-                    <div className="p-4 bg-rose-50 text-rose-500 rounded-2xl text-sm font-medium border border-rose-100 italic">
+                    <div className="p-4 bg-rose-50 text-rose-500 rounded-2xl text-sm font-medium border border-rose-100">
                         {error}
                     </div>
                 )}

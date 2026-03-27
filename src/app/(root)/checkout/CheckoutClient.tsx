@@ -57,7 +57,7 @@ export default function CheckoutClient() {
                             <div className="space-y-4">
                                 <div className="flex justify-between text-sm">
                                     <span className="text-accent/60">Subtotal</span>
-                                    <span className="font-bold text-accent">$0.00</span>
+                                    <span className="font-bold text-accent">₹0.00</span>
                                 </div>
                                 <div className="flex justify-between text-sm">
                                     <span className="text-accent/60">Shipping</span>
@@ -65,7 +65,7 @@ export default function CheckoutClient() {
                                 </div>
                                 <div className="pt-4 border-t border-secondary flex justify-between">
                                     <span className="font-bold text-accent">Total</span>
-                                    <span className="text-2xl font-bold text-primary">$0.00</span>
+                                    <span className="text-2xl font-bold text-primary">₹0.00</span>
                                 </div>
                             </div>
 

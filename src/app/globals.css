@@ -1,11 +1,11 @@
 @import "tailwindcss";
 
 :root {
-  /* Color Palette */
-  --warm-rose-beige: #d49e8d;
-  --soft-sand-beige: #ded1bd;
+  /* Color Palette - Darkened for better contrast */
+  --warm-rose-beige: #8d5c4b; /* Darker than #d49e8d */
+  --soft-sand-beige: #a8947b; /* Darker than #ded1bd */
   --ivory-white: #faf6f2;
-  --deep-cocoa-brown: #683b2b;
+  --deep-cocoa-brown: #2a1811; /* Darker than #3d231a */
 
   /* Semantic Mappings */
   --background: var(--ivory-white);
